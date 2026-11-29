@@ -12,11 +12,11 @@
 | **Owner** | TAHA ÖZKAN |
 | **Consulting Firm** | GREENPLAN ÇEVRE DAN. MÜH. MAD. SAN. TİC. LTD. ŞTİ. |
 | **District / Sector** | GÜDÜL · Hayvancılık / Kümes Hayvanları  Yetiştirme Tesisleri |
-| **Stage / Annex** | `ÇED Süreci Başlayan` · `Ek-1` |
-| **Announcement Date** | `20.11.2026` (uploaded `21/10/2026 06:01:14`) |
+| **Stage / Annex** | `HKT` · `Ek-1` |
+| **Announcement Date** | `23.11.2026` (uploaded `21/10/2026 06:01:14`) |
 
 **Statutory Deadlines (informational aid — verify with legal counsel):**
-- **Karar öncesi inceleme süreci (ÇED Yönetmeliği m. 8/16; süreç boyunca yazılı görüş verilebilir):** `see text` 
+- **Halkın Katılımı Toplantısı (HKT — ÇED Yönetmeliği m. 9):** `2026-12-10` (`11 days remaining`)
 
 ## 2. AI-Assisted Scientific Synthesis (`gemini-4-hydrogen`)
 
@@ -71,7 +71,7 @@
 
 ## Official Announcement Text
 
-> ANKARA ili GÜDÜL,  ilcesinde ANKARA il GÜDÜL,  ilce Özköy Mahallesi, 124 Ada 40  Numaralı Parsel mevkiinde TAHA ÖZKAN tarafından yapılması planlanan ETLİK PİLİÇ YETİŞTİRİCİLİĞİ KAPASİTE ARTIŞI projesi ile ilgili olarak Bakanlığımıza sunulan ÇED Başvuru Dosyası Çevresel Etki Değerlendirmesi Yönetmeliği'nin 8. maddesi doğrultusunda incelenmiş ve başvurunun ÇED Genel Formatına uygun hazırlandığı anlaşılmış olup, projeye ilişkin ÇED Süreci başlatılmıştır. Çevresel Etki Değerlendirmesi süreci tamamlanana kadar, süreç ile ilgili her türlü bilgiler ve projeye ilişkin görüş, soru ve öneriler ANKARA Valiliğine (Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü) veya Çevre, Şehircilik ve İklim Değişikliği Bakanlığına gönderilebilir.İlgililere ve kamuoyuna duyurulur.
+> ANKARA ili GÜDÜL,  ilcesinde ANKARA ili GÜDÜL ilçesi sınırları içerisinde TAHA ÖZKAN tarafından yapılması planlanan ETLİK PİLİÇ YETİŞTİRİCİLİĞİ KAPASİTE ARTIŞI projesi ile ilgili Çevresel Etki Değerlendirme süreci başlamış ve Çevresel Etki Değerlendirmesi Başvuru Dosyası halkın görüşüne açılmıştır.Söz konusu projeye ilişkin, halkı proje hakkında bilgilendirmek, görüş ve önerilerini almak amacıyla ÇED Yönetmeliğinin 9. maddesi gereğince 10/12/2026 tarihinde Halkın Katılım Toplantısı düzenlenecektir.ÇED Başvuru Dosyasını İncelemek isteyenler Bakanlık Merkezinde veya ANKARA Çevre ve Şehircilik İl Müdürlüklerinde duyuru tarihinden itibaren raporu inceleyerek, zamanlama takvimi içerisinde proje hakkında Bakanlığa veya Valiliğe görüş bildirebilirler. Halkın Katılımı Toplantısı yeri ve saati ile ilgili ÇED İzin Denetim Genel Müdürlüğü ve ANKARA Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğünden bilgi alınabilir. İlgililere ve kamuoyuna duyurulur.
 
 ## Deterministic Baseline & Red-Flag Scan
 

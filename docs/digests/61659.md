@@ -12,11 +12,11 @@
 | **Owner** | ŞEMS DOĞAL ENERJİ SANAYİ VE TİCARET ANONİM ŞİRKETİ |
 | **Consulting Firm** | ÇEVREGEN MÜHENDİSLİK DANIŞMANLIK MARKA PATENT SAN. VE TİC. LTD. ŞTİ. |
 | **District / Sector** | MECITÖZÜ · Enerji / Güneş Enerji Santralleri |
-| **Stage / Annex** | `ÇED Süreci Başlayan` · `Ek-1` |
-| **Announcement Date** | `20.11.2026` (uploaded `18/11/2026 10:21:16`) |
+| **Stage / Annex** | `HKT` · `Ek-1` |
+| **Announcement Date** | `24.11.2026` (uploaded `18/11/2026 10:21:16`) |
 
 **Statutory Deadlines (informational aid — verify with legal counsel):**
-- **Karar öncesi inceleme süreci (ÇED Yönetmeliği m. 8/16; süreç boyunca yazılı görüş verilebilir):** `see text` 
+- **Halkın Katılımı Toplantısı (HKT — ÇED Yönetmeliği m. 9):** `2026-12-22` (`23 days remaining`)
 
 ## 2. AI-Assisted Scientific Synthesis (`gemini-4-hydrogen`)
 
@@ -71,7 +71,7 @@
 
 ## Official Announcement Text
 
-> ÇORUM ili MECITÖZÜ,  ilcesinde ÇORUM il MECITÖZÜ,  ilce Alören Mahallesi, 102 Ada, 1 Parsel mevkiinde ŞEMS DOĞAL ENERJİ SANAYİ VE TİCARET ANONİM ŞİRKETİ tarafından yapılması planlanan Şems Alaca Güneş Enerji Santrali (25 MWm/25 MWe 50 ha) ve Elektrik Depolama Tesisi (25 MWh/25 MWe)  projesi ile ilgili olarak Bakanlığımıza sunulan ÇED Başvuru Dosyası Çevresel Etki Değerlendirmesi Yönetmeliği'nin 8. maddesi doğrultusunda incelenmiş ve başvurunun ÇED Genel Formatına uygun hazırlandığı anlaşılmış olup, projeye ilişkin ÇED Süreci başlatılmıştır. Çevresel Etki Değerlendirmesi süreci tamamlanana kadar, süreç ile ilgili her türlü bilgiler ve projeye ilişkin görüş, soru ve öneriler ÇORUM Valiliğine (Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü) veya Çevre, Şehircilik ve İklim Değişikliği Bakanlığına gönderilebilir.İlgililere ve kamuoyuna duyurulur.
+> ÇORUM ili MECITÖZÜ,  ilcesinde ÇORUM ili MECITÖZÜ ilçesi sınırları içerisinde ŞEMS DOĞAL ENERJİ SANAYİ VE TİCARET ANONİM ŞİRKETİ tarafından yapılması planlanan Şems Alaca Güneş Enerji Santrali (25 MWm/25 MWe 50 ha) ve Elektrik Depolama Tesisi (25 MWh/25 MWe)  projesi ile ilgili Çevresel Etki Değerlendirme süreci başlamış ve Çevresel Etki Değerlendirmesi Başvuru Dosyası halkın görüşüne açılmıştır.Söz konusu projeye ilişkin, halkı proje hakkında bilgilendirmek, görüş ve önerilerini almak amacıyla ÇED Yönetmeliğinin 9. maddesi gereğince 22/12/2026 tarihinde Halkın Katılım Toplantısı düzenlenecektir.ÇED Başvuru Dosyasını İncelemek isteyenler Bakanlık Merkezinde veya ÇORUM Çevre ve Şehircilik İl Müdürlüklerinde duyuru tarihinden itibaren raporu inceleyerek, zamanlama takvimi içerisinde proje hakkında Bakanlığa veya Valiliğe görüş bildirebilirler. Halkın Katılımı Toplantısı yeri ve saati ile ilgili ÇED İzin Denetim Genel Müdürlüğü ve ÇORUM Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğünden bilgi alınabilir. İlgililere ve kamuoyuna duyurulur.
 
 ## Deterministic Baseline & Red-Flag Scan
 

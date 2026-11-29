@@ -13,10 +13,10 @@
 | **Consulting Firm** | ÇEV  MED ÇEVRE MED.MÜH.EĞT.MAD.MAK. DAN.PAZ.SANAYİ VE TİCARET  LTD. ŞTİ. |
 | **District / Sector** | ULUKIŞLA · Hayvancılık / Kümes Hayvanları  Yetiştirme Tesisleri |
 | **Stage / Annex** | `ÇED Gerekli Değil/ÇED Olumlu` · `Ek-2` |
-| **Announcement Date** | `19.11.2026` (uploaded `22/04/2026 01:43:10`) |
+| **Announcement Date** | `25.11.2026` (uploaded `22/04/2026 01:43:10`) |
 
 **Statutory Deadlines (informational aid — verify with legal counsel):**
-- **İYUK Madde 20/A iptal davası süresi (30 takvim günü; İYUK 11 süreyi durdurmaz):** `2026-12-19` (`27 days remaining`)
+- **İYUK Madde 20/A iptal davası süresi (30 takvim günü; İYUK 11 süreyi durdurmaz):** `2026-12-25` (`26 days remaining`)
 
 ## 2. AI-Assisted Scientific Synthesis (`gemini-3.5-flash-lite`)
 

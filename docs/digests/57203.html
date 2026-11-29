@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>e-ÇED Ön Özet #57203 — KÜTAHYA / ALTINTAŞ,GEDİZ</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+:root {
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --surface-subtle: #f2f4f7;
+  --border: #e4e7ec;
+  --border-strong: #cfd5df;
+  --text: #101828;
+  --text-secondary: #344054;
+  --muted: #667085;
+  --accent: #175cd3;
+  --accent-soft: #eff8ff;
+  --red: #b42318;
+  --red-soft: #fef3f2;
+  --red-border: #fecdca;
+  --amber: #b54708;
+  --amber-soft: #fffaeb;
+  --amber-border: #fedf89;
+  --green: #067647;
+  --green-soft: #ecfdf3;
+  --green-border: #abefc6;
+  --violet: #5925dc;
+  --violet-soft: #f4f3ff;
+  --violet-border: #d9d6fe;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f131a;
+    --surface: #161b24;
+    --surface-subtle: #1d2430;
+    --border: #273040;
+    --border-strong: #39465c;
+    --text: #eaedf2;
+    --text-secondary: #c5cdd9;
+    --muted: #8a95a6;
+    --accent: #6cb0ff;
+    --accent-soft: rgba(108, 176, 255, 0.14);
+    --red: #ff857a;
+    --red-soft: rgba(248, 81, 73, 0.13);
+    --red-border: rgba(248, 81, 73, 0.36);
+    --amber: #f0b849;
+    --amber-soft: rgba(210, 153, 34, 0.13);
+    --amber-border: rgba(210, 153, 34, 0.36);
+    --green: #4cc38a;
+    --green-soft: rgba(63, 185, 80, 0.13);
+    --green-border: rgba(63, 185, 80, 0.36);
+    --violet: #bda3ff;
+    --violet-soft: rgba(158, 119, 237, 0.15);
+    --violet-border: rgba(158, 119, 237, 0.38);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f131a;
+  --surface: #161b24;
+  --surface-subtle: #1d2430;
+  --border: #273040;
+  --border-strong: #39465c;
+  --text: #eaedf2;
+  --text-secondary: #c5cdd9;
+  --muted: #8a95a6;
+  --accent: #6cb0ff;
+  --accent-soft: rgba(108, 176, 255, 0.14);
+  --red: #ff857a;
+  --red-soft: rgba(248, 81, 73, 0.13);
+  --red-border: rgba(248, 81, 73, 0.36);
+  --amber: #f0b849;
+  --amber-soft: rgba(210, 153, 34, 0.13);
+  --amber-border: rgba(210, 153, 34, 0.36);
+  --green: #4cc38a;
+  --green-soft: rgba(63, 185, 80, 0.13);
+  --green-border: rgba(63, 185, 80, 0.36);
+  --violet: #bda3ff;
+  --violet-soft: rgba(158, 119, 237, 0.15);
+  --violet-border: rgba(158, 119, 237, 0.38);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Unified Sticky Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+}
+.brand:hover { text-decoration: none; color: var(--accent); }
+.brand-scope {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.nav-link {
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.nav-link:hover { background: var(--surface-subtle); text-decoration: none; color: var(--text); }
+.nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.theme-btn {
+  margin-left: 4px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.79rem;
+  font-weight: 500;
+}
+.theme-btn:hover { border-color: var(--border-strong); color: var(--text); }
+
+/* Layout */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 22px 20px 72px; }
+.wrap.narrow { max-width: 900px; }
+h1 { margin: 0 0 6px; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.02em; }
+h2 { margin: 28px 0 10px; font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.01em; }
+h3 { margin: 16px 0 8px; font-size: 0.96rem; line-height: 1.35; }
+.sub { color: var(--muted); font-size: 0.91rem; margin: 0; }
+
+/* Compact Masthead */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 16px;
+}
+.masthead-left { max-width: 720px; }
+.masthead-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.kpi-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.84rem;
+  color: var(--muted);
+  box-shadow: var(--shadow);
+}
+.kpi-item { display: inline-flex; align-items: baseline; gap: 5px; }
+.kpi-item strong {
+  color: var(--text);
+  font-size: 0.96rem;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-item.accent strong { color: var(--accent); }
+.kpi-item.rev strong { color: var(--violet); }
+.kpi-sep { color: var(--border-strong); user-select: none; }
+
+/* Map Card */
+.map-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.map-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 9px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.map-box.collapsed .map-bar { border-bottom: none; }
+.map-box.collapsed #map { display: none; }
+.map-legend-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+#map { width: 100%; height: 320px; background: var(--surface-subtle); }
+#digest-map { width: 100%; height: 300px; background: var(--surface-subtle); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+/* Streamlined Controls */
+.controls-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.controls-row + .controls-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.advanced-row { display: none; }
+.advanced-row.open { display: flex; }
+input[type="search"], select.filter-select {
+  padding: 7px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.87rem;
+}
+input[type="search"]:focus, select.filter-select:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+input[type="search"] { flex: 1 1 240px; }
+select.filter-select { min-width: 155px; }
+button.pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+button.pill:hover { background: var(--surface-subtle); color: var(--text); }
+button.pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; }
+button.pill.rev-pill.active { background: var(--violet); border-color: var(--violet); }
+.ctrl-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+button.ghost-btn {
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.79rem;
+  font-weight: 500;
+}
+button.ghost-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-subtle); }
+
+/* Calm Two-Tier Cards */
+.list-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.cards { display: flex; flex-direction: column; gap: 10px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.12s;
+}
+.card:hover { border-color: var(--border-strong); }
+.card.urgent-edge { border-left: 3px solid var(--red); }
+.card.ek1 { border-left: 3px solid var(--accent); }
+.card.has-rev { border-left: 3px solid var(--violet); }
+.card.urgent-edge.has-rev { border-left: 3px solid var(--red); }
+
+/* Tier 1: Quiet Metadata Context Row (zero boxes!) */
+.card-ctx {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 0.79rem;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.ctx-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ctx-loc { color: var(--text-secondary); font-weight: 600; }
+.ctx-ek1 { color: var(--accent); font-weight: 600; }
+.ctx-geo { color: var(--green); font-weight: 500; }
+.ctx-sep { color: var(--border-strong); }
+.ctx-right { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.title { font-weight: 650; font-size: 1.01rem; line-height: 1.38; color: var(--text); margin: 0; }
+.title a { color: var(--text); }
+.title a:hover { color: var(--accent); text-decoration: none; }
+.owner-line { font-size: 0.82rem; color: var(--muted); margin: 3px 0 0; }
+
+/* Tier 2: Signal Pills (Status, Clock, Findings, Revision ONLY) */
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.badge.urgent { background: var(--red-soft); border-color: var(--red-border); color: var(--red); font-weight: 600; }
+.badge.warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); font-weight: 600; }
+.badge.ok { background: var(--green-soft); border-color: var(--green-border); color: var(--green); font-weight: 600; }
+.badge.info { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+.badge.rev { background: var(--violet-soft); border-color: var(--violet-border); color: var(--violet); font-weight: 600; }
+.badge.muted { color: var(--muted); }
+
+/* Calm 2-line Clamped Summary */
+.summary-clamp {
+  margin: 9px 0 0;
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.52;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.summary-clamp.muted { color: var(--muted); }
+
+.rev-inline {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--violet-soft);
+  border: 1px solid var(--violet-border);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.rev-inline strong { color: var(--violet); }
+
+/* Quiet Action Row */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: 0.82rem;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.81rem;
+}
+.btn-primary:hover { text-decoration: none; filter: brightness(1.06); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.81rem;
+  cursor: pointer;
+}
+.btn-secondary:hover { text-decoration: none; border-color: var(--border-strong); color: var(--text); }
+.quiet-link { color: var(--muted); font-weight: 500; }
+.quiet-link:hover { color: var(--accent); }
+
+/* Pagination Bar */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.pager button {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pager button:hover { border-color: var(--accent); color: var(--accent); }
+.pager .pager-all {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Digest & Guide Tables, Accordions, Callouts */
+table.kv {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.88rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+table.kv th, table.kv td {
+  border-bottom: 1px solid var(--border);
+  padding: 9px 13px;
+  text-align: left;
+  vertical-align: top;
+}
+table.kv tr:last-child th, table.kv tr:last-child td { border-bottom: none; }
+table.kv th { width: 240px; background: var(--surface-subtle); color: var(--text); font-weight: 600; }
+table.data-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.84rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+table.data-tbl th, table.data-tbl td {
+  border-bottom: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+table.data-tbl th { background: var(--surface-subtle); font-weight: 600; color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; }
+table.data-tbl tr:last-child td { border-bottom: none; }
+code {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.84em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-subtle);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+}
+.callout {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin: 14px 0;
+}
+.callout.rev { background: var(--violet-soft); border-color: var(--violet-border); }
+details.accordion {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 10px 0;
+  overflow: hidden;
+}
+details.accordion summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+}
+details.accordion summary::-webkit-details-marker { display: none; }
+details.accordion summary::after {
+  content: "+";
+  font-size: 1.1rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+details.accordion[open] summary::after { content: "−"; }
+details.accordion[open] summary { border-bottom: 1px solid var(--border); background: var(--surface-subtle); }
+.accordion-body { padding: 14px 16px; }
+.timeline {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0 0 0 18px;
+  border-left: 2px solid var(--border-strong);
+}
+.timeline li { position: relative; margin: 0 0 9px; padding-left: 8px; font-size: 0.86rem; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+.hit { margin: 8px 0; font-size: 0.87rem; line-height: 1.55; }
+.pno { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.notice {
+  margin-top: 32px;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.toc-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 20px; }
+.toc-pills a {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.81rem;
+  font-weight: 500;
+}
+.toc-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin: 14px 0 22px;
+}
+.step-num {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+pre.template-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.leaflet-popup-content { color: #101828; font-size: 0.84rem; line-height: 1.45; }
+/* Calm muted editorial map styling on free OSM tiles (markers on overlay-pane stay full color) */
+.leaflet-tile-pane {
+  filter: saturate(0.32) contrast(0.96) brightness(1.03);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) saturate(0.32) brightness(0.88) contrast(0.94);
+  }
+}
+:root[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) saturate(0.32) brightness(0.88) contrast(0.94);
+}
+@media (max-width: 700px) {
+  table.kv th { width: 140px; }
+  #map { height: 270px; }
+  .topbar-inner { padding: 9px 14px; }
+  .wrap { padding: 16px 14px 54px; }
+}
+@media print {
+  .topbar, .no-print, #digest-map, .map-box { display: none !important; }
+  body { background: #ffffff; color: #000000; font-size: 11pt; }
+  .card, table.kv, table.data-tbl, details.accordion { box-shadow: none; break-inside: avoid; }
+  details.accordion { border: 1px solid #ccc; }
+  a { color: #000000; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+      <span>Türkiye e-ÇED İzleme</span>
+      <span class="brand-scope">81 İl</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link " href="../index.html">Duyurular</a>
+      <a class="nav-link " href="../rehber.html">Kullanım Rehberi</a>
+      <a class="nav-link" href="../feed.xml">RSS</a>
+      <a class="nav-link" href="https://eced-duyuru.csb.gov.tr/eced-prod/duyurular.xhtml" target="_blank" rel="noopener">Resmi e-ÇED ↗</a>
+      <button id="theme-toggle" class="theme-btn" type="button">Tema</button>
+    </div>
+  </div>
+</nav>
+<div class="wrap narrow">
+  <header style="margin-bottom:16px;">
+    <div class="card-ctx no-print" style="margin-bottom:8px;">
+      <span><a href="../index.html">← Duyurulara dön</a> · <strong>KÜTAHYA / ALTINTAŞ,GEDİZ</strong> · Ek-1 · Enerji</span>
+      <span><code>#57203</code> · 26.11.2026</span>
+    </div>
+    <h1>R25-Kütahya-1 Rüzgar Enerji Santrali (20 adet türbin -- 140 MWm/140 MWe)</h1>
+    <p class="sub">Enerji İşleri Genel Müdürlüğü</p>
+    <div class="badges" style="margin-top:10px;">
+      <span class="badge">Nihai Karar</span>
+      <span class="badge urgent">Madde 14 Askı · 7 gün kaldı (2026-12-06)</span>
+      <span class="badge urgent">2009/7 Revizyon</span> <span class="badge rev">Portal Kaydı Değişti</span> <span class="badge warn">Eski Dosya (1+ yıl)</span>
+      
+    </div>
+    <div class="actions no-print" style="border-top:none;padding-top:4px;">
+      <a class="btn-primary" href="http://eced.csb.gov.tr/jsp/dosya/dosyaGoster.htm?tempAd=sign7016821324068369963.pdf&amp;orjinalAd=57203_Son_Sekli_Verilen_Rapor.pdf&amp;yuklemeTarihi=2026-11-19" target="_blank" rel="noopener">Resmi PDF Dosyası ↗</a>
+      <a class="btn-secondary" href="http://eced.csb.gov.tr/jsp/ek1/57203" target="_blank" rel="noopener">e-ÇED Portal Kaydı ↗</a>
+      <a class="btn-secondary" href="57203.md">Markdown (.md)</a>
+      <button type="button" class="btn-secondary" onclick="window.print()">Yazdır / PDF</button>
+    </div>
+  </header>
+
+  <table class="kv">
+    <tr><th>Hazırlayan Kuruluş</th><td>ELTEM-TEK ELEKTRİK TESİSLERİ MÜHENDİSLİK MÜTEAHHİTLİK DANIŞMANLIK VE TİCARET ANONİM ŞİRKETİ</td></tr>
+    <tr><th>Sektör / Alt Sektör</th><td>Enerji / Rüzgar Enerji Santralleri</td></tr>
+    <tr><th>Duyuru ve Yükleme</th><td>Duyuru: <code>26.11.2026</code> · Yükleme: <code>17/09/2025 05:26:37</code></td></tr>
+    <tr><th>PDF Kapsamı</th><td>216.54 MB · 1397 sayfa (1214 metin / 183 taranmış) · <a href="https://www.openstreetmap.org/?mlat=38.93166&amp;mlon=29.72333#map=12/38.93166/29.72333" target="_blank" rel="noopener">OpenStreetMap ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=38.93166,29.72333" target="_blank" rel="noopener">Google Haritalar ↗</a></td></tr>
+  </table>
+
+  <h2>Belge Bütünlüğü, Revizyon ve Süreç Geçmişi</h2>
+<p class="sub">Her PDF dosyasının SHA-256 özeti, yükleme tarihi ve teknik göstergeleri arşivlenir; 2009/7 Genelgesi kapsamındaki değişiklikler sürümler arası fark olarak kaydedilir.</p>
+<table class="data-tbl"><thead><tr><th>Sürüm</th><th>Arşiv Tarihi</th><th>Aşama</th><th>Yükleme Tarihi</th><th>Sayfa</th><th>SHA-256</th></tr></thead><tbody><tr><td><code>v1</code></td><td><code>2026-11-29T09:16:25</code></td><td>Nihai Karar</td><td><code>2026-11-19</code></td><td>1397</td><td><code>d11648c105041bef…</code></td></tr></tbody></table>
+<h3>Portal Değişiklik Kaydı</h3><table class="data-tbl"><thead><tr><th>Tespit</th><th>Değişen Alanlar</th><th>Yükleme Zamanı</th></tr></thead><tbody><tr><td><code>2026-11-27T09:03:59</code></td><td><code>detail_text</code></td><td>17/09/2025 05:26:37 → 17/09/2025 05:26:37</td></tr><tr><td><code>2026-11-28T09:08:12</code></td><td><code>detail_text</code></td><td>17/09/2025 05:26:37 → 17/09/2025 05:26:37</td></tr><tr><td><code>2026-11-28T09:08:12</code></td><td><code>detail_text</code></td><td>17/09/2025 05:26:37 → 17/09/2025 05:26:37</td></tr><tr><td><code>2026-11-29T09:11:33</code></td><td><code>detail_text</code></td><td>17/09/2025 05:26:37 → 17/09/2025 05:26:37</td></tr><tr><td><code>2026-11-29T09:11:33</code></td><td><code>detail_text</code></td><td>17/09/2025 05:26:37 → 17/09/2025 05:26:37</td></tr><tr><td><code>2026-11-29T16:00:52</code></td><td><code>detail_text</code></td><td>17/09/2025 05:26:37 → 17/09/2025 05:26:37</td></tr><tr><td><code>2026-11-29T16:00:52</code></td><td><code>detail_text</code></td><td>17/09/2025 05:26:37 → 17/09/2025 05:26:37</td></tr></tbody></table>
+
+  
+  <h2>Bilimsel Ön Değerlendirme <span class="badge">gemini-4-hydrogen</span></h2>
+  <p class="sub">Resmi PDF'ten seçilen 25 sayfa (s.1, s.2, s.3, s.4, s.5, s.6, s.7, s.8, s.9, s.10, s.11, s.15, s.17, s.20, s.23, s.24, s.26, s.33, s.37, s.38, s.43, s.49, s.51, s.80, s.103) üzerinden üretilmiştir; her bulguyu <code>[s. N]</code> kaynağından doğrulayınız.</p>
+  <section class="card ek1" style="margin-top:10px;">
+    <p style="margin-top:0;"><strong>Özet:</strong> Enerji İşleri Genel Müdürlüğü tarafından Kütahya ili Gediz ve Altıntaş ilçeleri ile Uşak ili Banaz ilçesi sınırları içindeki YEKA sahasında 20 adet 7 MWm gücünde türbinden oluşan, toplam 140 MWm / 140 MWe kurulu güce sahip R25-Kütahya-1 Rüzgar Enerji Santrali projesi planlanmaktadır. Proje bedeli 2.450.000.000,00 TL, yıllık elektrik üretimi 367,92 GWh ve proje ömrü 49 yıl olarak öngörülmüştür. Yaklaşık 21.885.881 m² büyüklüğündeki ÇED alanı ağırlıklı olarak orman, ağaçsız orman toprağı, yüksek dağ çayırları (%40,31) ve mera alanlarından oluşmakta olup proje kapsamında 20.600 m uzunluğunda yeni saha içi yol açılması planlanmaktadır. Başlıca çevresel ve hukuki riskler; ulusal sisteme bağlantı sağlayacak 154 kV / 380 kV elektrik iletim hattının ÇED kapsamından ayrılarak bütüncül etki değerlendirmesi dışında bırakılması, 5403, 4342 ve 1380 sayılı kanunlar kapsamındaki zorunlu İl Tarım ve Orman Müdürlüğü görüşlerinin ÇED sonrasına ertelenmesi, aktif fay zonları ile Gediz Nehri kolları üzerindeki hidrojeolojik etkiler ve Madde 14 ilanında Uşak ili Banaz ilçesinin yer almamasıdır.</p>
+    <details style="margin-top:10px;font-size:0.85rem;color:var(--muted);"><summary style="cursor:pointer;">English summary</summary><p style="margin:6px 0 0;">The General Directorate of Energy Affairs proposes the R25-Kutahya-1 Wind Power Plant (20 turbines of 7 MWm each, 140 MWm / 140 MWe total capacity) across a designated Renewable Energy Resource Area (YEKA) spanning Gediz and Altintas districts of Kutahya Province and Banaz district of Usak Province. Estimated at 2.45 billion TRY with a 49-year operational lifetime and 367.92 GWh annual generation, the 21,885,881 m² EIA area consists predominantly of forest soils (34.05%), high mountain meadow soils (40.31%), and pastures, requiring 20.6 km of new 8-meter-wide internal access roads. Primary environmental and legal concerns include splitting off the mandatory 154 kV / 380 kV grid-connection transmission line into a separate future EIA, deferring mandatory agricultural, pasture, and fisheries agency opinions (Laws 5403, 4342, and 1380) until post-EIA planning, active fault zones controlling local groundwater and springs feeding the Gediz River system, and omitting Usak/Banaz from the official Article 14 public announcement.</p></details>
+    <div class="badges" style="margin-top:10px;">
+      <span class="badge">Saha: İncelenen sayfalarda tespit edilemedi</span>
+      <span class="badge">Mevsimsellik: İncelenen sayfalarda tespit edilemedi</span>
+      <span class="badge">Kümülatif: Eksik veya tespit edilemedi</span>
+    </div>
+    <p class="sub" style="margin-top:10px;color:var(--text-secondary);"><strong>Zeytinlik ve Korunan Alanlar:</strong> Alıntılanan sayfalarda 3573 sayılı Zeytincilik Kanunu kapsamında zeytinlik alanlara ilişkin bir beyana rastlanmamıştır; buna karşılık ÇED alanının ağaçsız orman toprağı, orman alanı (%34,05 orman toprağı) ve yüksek dağ çayır/mera alanlarından (%40,31) oluştuğu [s. 51, 103], Gediz Nehri drenaj ağı ve yedi adet çeşmeyi barındırdığı [s. 15] ve raporun ekli harita listesinde Başkomutan Tarihi Milli Parkı&#x27;nın uydu görüntüsüyle konumlandırıldığı [s. 15] görülmektedir.<br/>İçindekiler ve tablolar listelerinde flora-fauna (rapor s. 134-263), ornitolojik değerlendirme ile yarasa türleri (rapor s. 401-433) ve kümülatif etki değerlendirmesi (rapor s. 437) başlıklarının yer aldığı görülmektedir [s. 5, 10, 11, 20]. Ancak sunulan 25 sayfalık alıntı kümesi içinde bu bölümler yer almadığından, arazi çalışmalarının fiili gözleme mi yoksa literatür taramasına mı dayandığı ve mevsimsel örneklemenin ÇED öncesinde tamamlanıp tamamlanmadığı doğrudan doğrulanamamıştır [s. 5, 10, 11]. Alıntılanan sayfalarda yalnızca 7 adet çeşmenin anlık debi ölçümleri ve akış gözlemlerine ilişkin şekil başlıkları ile büyük toprak grupları tablosu yer almaktadır [s. 15, 103]. Ayrıca zorunlu 154 kV / 380 kV enerji iletim hattının ayrı bir ÇED sürecine bırakılması, mevcut rapordaki kümülatif etki bütünlüğünü zedelemektedir [s. 43].</p>
+  </section>
+  <h3>Danıştay Ölçütlerine Göre Bilimsel ve Hukuki Bulgular</h3><section class="card"><div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">Proje Parçalama / Eşik Değer</span> <strong>Enerji İletim Hattının (EEİH) ÇED Kapsamından Ayrılması (Proje Parçalama Riski )</strong> <span class="pno">[s. 43, s. 103]</span> — Raporun I.6. bölümünde üretilecek 367,92 GWh/yıl elektrik enerjisinin ulusal enterkonnekte sisteme aktarılması amacıyla TEİAŞ tarafından uygun görülecek şekilde 154 kV / 380 kV bağlantı yapılacağı, ancak söz konusu elektrik enerjisi iletim hattı için karakteristiğine bağlı olarak ayrıca ÇED süreci başlatılacağı belirtilmiştir [s. 43]. Santralin faaliyete geçebilmesi için zorunlu olan bağlantı hattının ana projeden koparılması; orman, mera ve yüksek dağ çayırı ekosistemleri üzerindeki kesim, habitat parçalanması ve kuş çarpma/elektrik çarpması etkilerinin bütüncül olarak incelenmesini engellemekte olup Danıştay&#x27;ın yerleşik proje bütünlüğü içtihadına aykırılık oluşturmaktadır [s. 43, 103].</div>
+<div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">5403 / Orman / Korunan Alan</span> <strong>5403, 4342 ve 1380 Sayılı Kanunlara İlişkin Kurum Görüşlerinin ÇED Sonrasına Bırakılması</strong> <span class="pno">[s. 43, s. 103]</span> — Raporda 21.885.881 m²&#x27;lik ÇED alanının %40,31&#x27;inin yüksek dağ çayır toprakları, %34,05&#x27;inin orman toprakları olduğu ve saha içinde mera ile orman alanlarının yer aldığı belirtilmesine rağmen, arazi mülkiyetleri ve mevcut kullanımların kesin olarak ancak arazi tahsis ve kamulaştırma aşamasında netliğe kavuşacağı ifade edilmektedir [s. 103]. Dahası I.5. bölümde 5403 sayılı Toprak Koruma ve Arazi Kullanımı Kanunu, 4342 sayılı Mera Kanunu ve 1380 sayılı Su Ürünleri Kanunu gereğince Kütahya ve Uşak Valiliği İl Tarım ve Orman Müdürlüklerine ÇED sürecinden sonraki planlama aşamasında (işe başlamadan önce) başvurulacağı açıkça yazılmıştır [s. 43]. Danıştay ÇED iptal içtihatları uyarınca tarım, mera ve su ürünleri yönünden zorunlu kurum görüşlerinin ve kesin arazi vasıf tespitlerinin ÇED kararından sonraya ertelenmesi ağır eksik inceleme niteliğindedir [s. 43, 103].</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Ölçüm / İç Tutarlılık</span> <strong>Madde 14 Askı İlanı ile Proje Alanının İdari Sınırları Arasındaki Uyumsuzluk</strong> <span class="pno">[s. 1, s. 2, s. 24, s. 26]</span> — ÇED Raporu kapak, başlık sayfası, teknik olmayan özet ve proje tanımı bölümlerinde santral sahasının Kütahya İli (Gediz ve Altıntaş ilçeleri; Çukurören, Uğurluca ve Saraycık köyleri) yanında Uşak İli Banaz İlçesi (Karacahisar, Bahadır ve Dümenler köyleri; Tazılan Burnu, Fındık Yaylası ve Katran Çukuru mevkileri) sınırlarını kapsadığı açıkça yer almaktadır [s. 1, 2, 24, 26]. Buna rağmen Bakanlığın 14. Madde kapsamındaki resmi askı duyurusunda yalnızca Kütahya ili Altıntaş ve Gediz ilçeleri belirtilmiş, görüş ve öneriler için yalnızca Kütahya Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü adres gösterilmiştir. Uşak ili Banaz ilçesindeki etkilenen köylerin askı ilan metninden dışlanması, halkın katılımı ve itiraz hakkı yönünden yargısal denetim gerektiren bir usul çelişkisi yaratmaktadır [s. 1, 2, 24, 26].</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Su / Hidrojeoloji</span> <strong>Diri Faylar, Yoğun Kırık Zonları ve Gediz Nehri Beslenme Havzası Üzerindeki Hidrojeolojik Riskler</strong> <span class="pno">[s. 15, s. 26, s. 80]</span> — Jeoloji bölümünde Muratdağı bölgesinin aktif ve yarı aktif tektonik karakter taşıdığı, fay sistemleri boyunca gelişen yoğun kırık zonlarının hem yeraltı suyu dolaşımı hem de kaynak çıkışları açısından kritik rol oynadığı ve ÇED alanının kuzeyi ile batısında diri fayların bulunduğu ifade edilmektedir [s. 80]. Şekiller Listesi&#x27;nde ise ÇED alanı ve yakın çevresinde Gediz Nehri uzantısını oluşturan dereler, kuru dere yatakları, kuru kaynak çıkışı ve debileri 0,022 lt/sn ile 0,59 lt/sn arasında ölçülen 7 adet çeşmenin bulunduğu görülmektedir [s. 15]. 20 türbin temeli kazısı ile 20.600 m uzunluğundaki yeni yol açımının diri faylara uzaklıkları, şev stabilitesi ve bu kırıklı akifer/kaynak sistemi üzerindeki etkilerinin keşif ve bilirkişi incelemesiyle doğrulanması gerekmektedir [s. 15, 26, 80].</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">5403 / Orman / Korunan Alan</span> <strong>Orman, Yüksek Dağ Çayırı ve Korunan Alan (Başkomutan Tarihi Milli Parkı ) Etkileşimi</strong> <span class="pno">[s. 15, s. 26, s. 38, s. 49, s. 51, s. 103]</span> — Raporda ÇED alanının genel yapısını orman alanı ve ağaçsız orman toprağının oluşturduğu belirtilmekte, toplam 7.452.494 m² orman toprağı ve 8.821.287 m² yüksek dağ çayır toprağı bulunduğu kaydedilmektedir [s. 51, 103]. Proje kapsamında 20 türbin, 8.000 m² şalt sahası ve 20,6 km uzunluğunda 8 m genişliğinde site içi yol inşaatı yapılacaktır [s. 26, 38]. Ayrıca Şekiller Listesi&#x27;nde ÇED alanı ile Başkomutan Tarihi Milli Parkı ilişkisini gösteren harita ile çevredeki maden ve enerji sahaları yer almakta olup [s. 15, 49], alıntılanan sayfalarda Orman Genel Müdürlüğü (OGM) görüşüne yer verilmemiş olması nedeniyle orman ekosistemi ve milli park tampon etkileşiminin yerinde bilirkişi incelemesiyle denetlenmesi gerekmektedir [s. 15, 49, 51, 103].</div></section>
+  <h3>Öne Çıkan Sayısal Bulgular</h3><table class="kv"><tr><th>Türbin Sayısı ve Kurulu Güç</th><td>20 adet türbin (7 MWm/adet), 140 MWm / 140 MWe <span class="pno">[s. 24]</span></td></tr>
+<tr><th>Yıllık Üretim Hedefi</th><td>367.920.000 kWh (367,92 GWh/yıl) (s. 26, 37, 43). <span class="pno">[s. 26]</span></td></tr>
+<tr><th>Proje Bedeli</th><td>2.450.000.000,00 TL <span class="pno">[s. 2]</span></td></tr>
+<tr><th>ÇED Alanı Toplam Büyüklüğü</th><td>21.885.881 m² <span class="pno">[s. 103]</span></td></tr>
+<tr><th>Toprak Grupları (Çayır / Orman / Diğer / Kireçsiz Orman )</th><td>%40,31 Yüksek Dağ Çayır (8.821.287 m²), %28,63 Kahverengi Orman (6.266.737 m²), %25,64 Diğer (5.612.100 m²), %5,42 Kireçsiz Kahverengi Orman (1.185.757 m²). <span class="pno">[s. 103]</span></td></tr>
+<tr><th>Yeni Açılacak Site İçi Yollar</th><td>20.600 m uzunluk, 8 m genişlik <span class="pno">[s. 26]</span></td></tr>
+<tr><th>Şalt Sahası ve İdari/Sosyal Tesis</th><td>8.000 m² <span class="pno">[s. 38]</span></td></tr>
+<tr><th>İnşaat Süresi ve Proje Ömrü</th><td>24 ay inşaat süresi, 49 yıl işletme ömrü <span class="pno">[s. 38]</span></td></tr>
+<tr><th>İstihdam (İnşaat / İşletme )</th><td>İnşaat aşamasında 45 personel, işletme aşamasında 10 personel <span class="pno">[s. 24]</span></td></tr>
+<tr><th>Çukurören Köyüne T3 Türbini Mesafesi</th><td>4.600 m <span class="pno">[s. 33]</span></td></tr></table>
+  <h3>Kurum Görüşleri (DSİ / İl Tarım / OGM / MAPEG)</h3><section class="card"><p style="margin:0;font-size:0.89rem;">Alıntılanan sayfalarda yalnızca üç kurum görüşünün tarih ve sayısına yer verilmiştir: TEİAŞ Genel Müdürlüğü&#x27;nün 12.11.2025 tarih ve E-61576037-754-3428924 sayılı görüşünde ÇED alanında mevcut veya yapım aşamasında TEİAŞ tesisi bulunmadığı bildirilmiştir [s. 49]; Karayolları 2. Bölge Müdürlüğü&#x27;nün 03.03.2026 tarih ve E.86141515-611.02/2071934 sayılı görüşünde alanın malzeme ocağı ve kamulaştırma sınırı dışında kaldığı, ancak yeni karayolu bağlantısı için ayrıca izin alınması gerektiği belirtilmiştir [s. 51]; Karayolları 14. Bölge Müdürlüğü&#x27;nün 25.02.2026 tarih ve E.84113134-755.01/2065665 sayılı görüşünde ise T1, T2, T3, T4, T5, T7, T9 ve T11 türbinlerinin yol sınır çizgisine asgari mesafe şartını sağladığı ifade edilmiştir [s. 51]. Buna karşılık 5403, 4342 ve 1380 sayılı kanunlar kapsamında Kütahya ve Uşak İl Tarım ve Orman Müdürlüklerinden alınması gereken zorunlu kurum görüşlerinin ÇED sürecinden sonraki planlama aşamasına bırakıldığı beyan edilmiş [s. 43]; DSİ, Orman Genel Müdürlüğü (OGM), MAPEG ve Kültür Varlıkları Koruma Kurulu görüşlerine ise incelenebilen sayfalarda rastlanmamıştır (Ek-5.1 Kurum Görüşleri bölümü alıntı dışındadır [s. 49, 51]).</p></section>
+  <h3>Bağlantılı Diğer İdari İzin ve Plan Süreçleri</h3><section class="card"><div class="badges" style="margin-top:0;"><span class="badge rev">5403 Sayılı Toprak Koruma ve Arazi Kullanımı Kanunu Tarım Dışı Kullanım İzni ile 4342 Sayılı Mera Kanunu Kapsamında Tahsis Amacı Değişikliği Kararları (Kütahya ve Uşak Valilikleri )</span> <span class="badge rev">6831 Sayılı Orman Kanunu Kapsamında Verilecek Kesin Orman İzinleri (20 Türbin, 20.600 m Yol ve 8.000 m² Şalt Sahası İçin )</span> <span class="badge rev">154 kV / 380 kV Elektrik Enerjisi İletim Hattı (EEİH) İçin Başlatılacak Ayrı ÇED ve Kamulaştırma İşlemleri</span> <span class="badge rev">Afyon-Uşak-Kütahya 1/100.000 Ölçekli Çevre Düzeni Planı Uyumu ile 1/5.000-1/1.000 Ölçekli İmar Planı ve Yapı Ruhsatı İşlemleri</span></div><p class="sub" style="margin-top:8px;">Projenin sektörü ve kapsamı gereği ÇED sürecine paralel yürüyebilecek diğer ruhsat, lisans veya imar/plan işlemleri.</p></section>
+  <h3>Keşif ve Bilirkişi Heyeti İçin Önerilen Uzmanlık Alanları</h3><section class="card"><div class="badges" style="margin-top:0;"><span class="badge info">Çevre Mühendisi</span> <span class="badge info">Hidrojeoloji Mühendisi</span> <span class="badge info">Jeoloji / Geoteknik Mühendisi</span> <span class="badge info">Orman Mühendisi</span> <span class="badge info">Ziraat Mühendisi (Toprak ve Mera Uzmanı )</span> <span class="badge info">Biyolog (Flora-Fauna ve Ornitoloji Uzmanı )</span> <span class="badge info">Şehir ve Bölge Plancısı</span> <span class="badge info">Elektrik / Enerji Sistemleri Mühendisi</span></div><p class="sub" style="margin-top:8px;">Bilirkişi heyetinin tek sayıda uzmandan oluşması, proje niteliğine uygun tüm disiplinleri içermesi ve plan kararlarıyla ilişkili davalarda Şehir ve Bölge Plancısına yer verilmesi gerekmektedir.</p></section>
+  <div class="section-head-row" style="margin-top:16px;"><h3 style="margin:0;">HKT Tutanakları ve Bilirkişi İçin Taslak Teknik Sorular</h3><button type="button" class="btn-secondary no-print" id="copy-qs-btn">Soruları Kopyala</button></div><section class="card" style="margin-top:8px;"><ul style="margin:0;padding-left:20px;"><li>Raporun I.6. bölümünde ulusal sisteme bağlantı için kurulacak 154 kV / 380 kV elektrik enerjisi iletim hattı (EEİH) için ayrıca ÇED süreci başlatılacağı belirtilmektedir; santralin işletilebilmesi için zorunlu olan bağlantı hattının orman, yüksek dağ çayırı, mera ve kuş göç yolları üzerindeki etkileri neden ana proje ile bütüncül olarak değerlendirilmemiştir? <span class="pno">[s. 43, s. 103]</span></li>
+<li>21.885.881 m² büyüklüğündeki ÇED alanının %40,31&#x27;i yüksek dağ çayır topraklarından ve %34,05&#x27;i orman topraklarından oluşmasına karşın, 5403 sayılı Kanun, 4342 sayılı Mera Kanunu ve 1380 sayılı Su Ürünleri Kanunu kapsamında Kütahya ve Uşak İl Tarım ve Orman Müdürlüklerinden alınması gereken kurum görüşleri ile kesin arazi vasıflarının tespiti neden ÇED kararından sonraki planlama ve kamulaştırma aşamasına ertelenmiştir? <span class="pno">[s. 43, s. 103]</span></li>
+<li>Proje sahası Kütahya (Gediz, Altıntaş) yanında Uşak ili Banaz ilçesi Karacahisar, Bahadır ve Dümenler köyleri sınırlarını da kapsamasına rağmen, ÇED Yönetmeliği Madde 14 askı duyurusunda yalnızca Kütahya ili ilçelerinin yer alması ve Uşak Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü üzerinden ilan edilmemesi yöre halkının katılım hakkını ihlal etmemekte midir? <span class="pno">[s. 1, s. 2, s. 24, s. 26]</span></li>
+<li>Jeoloji bölümünde ÇED alanının kuzeyinde ve batısında diri fayların bulunduğu ve Muratdağı bölgesinin yeraltı suyu dolaşımını kontrol eden yoğun kırık zonlarına sahip olduğu belirtildiğine göre, 20 türbin temeli ve 20.600 m uzunluğundaki yeni yol açımının diri fay hatlarına, Gediz Nehri kollarına ve çevredeki yedi adet çeşmeye mesafesi ile hidrojeolojik güvenliği hangi somut etütlerle kanıtlanmıştır? <span class="pno">[s. 15, s. 26, s. 80]</span></li></ul><textarea id="qs-plain" style="display:none;">1. Raporun I.6. bölümünde ulusal sisteme bağlantı için kurulacak 154 kV / 380 kV elektrik enerjisi iletim hattı (EEİH) için ayrıca ÇED süreci başlatılacağı belirtilmektedir; santralin işletilebilmesi için zorunlu olan bağlantı hattının orman, yüksek dağ çayırı, mera ve kuş göç yolları üzerindeki etkileri neden ana proje ile bütüncül olarak değerlendirilmemiştir? [s. 43, s. 103]
+2. 21.885.881 m² büyüklüğündeki ÇED alanının %40,31&#x27;i yüksek dağ çayır topraklarından ve %34,05&#x27;i orman topraklarından oluşmasına karşın, 5403 sayılı Kanun, 4342 sayılı Mera Kanunu ve 1380 sayılı Su Ürünleri Kanunu kapsamında Kütahya ve Uşak İl Tarım ve Orman Müdürlüklerinden alınması gereken kurum görüşleri ile kesin arazi vasıflarının tespiti neden ÇED kararından sonraki planlama ve kamulaştırma aşamasına ertelenmiştir? [s. 43, s. 103]
+3. Proje sahası Kütahya (Gediz, Altıntaş) yanında Uşak ili Banaz ilçesi Karacahisar, Bahadır ve Dümenler köyleri sınırlarını da kapsamasına rağmen, ÇED Yönetmeliği Madde 14 askı duyurusunda yalnızca Kütahya ili ilçelerinin yer alması ve Uşak Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü üzerinden ilan edilmemesi yöre halkının katılım hakkını ihlal etmemekte midir? [s. 1, s. 2, s. 24, s. 26]
+4. Jeoloji bölümünde ÇED alanının kuzeyinde ve batısında diri fayların bulunduğu ve Muratdağı bölgesinin yeraltı suyu dolaşımını kontrol eden yoğun kırık zonlarına sahip olduğu belirtildiğine göre, 20 türbin temeli ve 20.600 m uzunluğundaki yeni yol açımının diri fay hatlarına, Gediz Nehri kollarına ve çevredeki yedi adet çeşmeye mesafesi ile hidrojeolojik güvenliği hangi somut etütlerle kanıtlanmıştır? [s. 15, s. 26, s. 80]</textarea></section>
+  <p class="sub" style="margin-top:10px;"><em>İnceleme sınırları:</em> Toplam 1.397 sayfadan oluşan ÇED dosyasının (1.214 sayfa metin, 183 sayfa taranmış/görüntü) yalnızca 25 sayfası [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15, 17, 20, 23, 24, 26, 33, 37, 38, 43, 49, 51, 80, 103] incelemeye sunulabilmiştir. Bu nedenle raporun doğal afet ve diri fay çakışma analizi (rapor s. 82-85), hidroloji ve hidrojeoloji (rapor s. 86-100), Başkomutan Tarihi Milli Parkı ve korunan alanlar (rapor s. 121-133), flora-fauna envanteri (rapor s. 134-263), mevcut gürültü ve kirlilik ölçümleri (rapor s. 271-288, 389-396), ornitolojik değerlendirme ile yarasa çalışmaları (rapor s. 401-433), kümülatif etki değerlendirmesi (rapor s. 437-438), çevre izleme planı (rapor s. 439+) ve taranmış ekleri kapsayan Ek-5.1 Kurum Görüşleri bölümleri doğrudan incelenememiştir.</p>
+
+
+  <h2>Konum Haritası ve 3 km Çevre Taraması</h2>
+  <div class="map-box">
+    <div id="digest-map"></div>
+    <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (80 nokta, datum: UTM-Z35/ED50, sayfa: s.37, s.38).</span></div>
+  </div>
+  <h3>Bağımsız Mekânsal Doğrulama (3 km · OpenStreetMap)</h3><table class="kv"><tr><th>Zeytinlik / Meyve Bahçesi (3573 m.20)</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th>Akarsu / Sulak Alan / Su Kaynağı</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th>Korunan Alan / Orman</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th>En Yakın Yerleşimler (Yöre Sakinleri)</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th>Okul / Sağlık Tesisleri</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr></table><p class="sub"><em>Not:</em> OpenStreetMap gönüllü harita verisidir; haritada eksik veya eski kayıtlar olabilir. Kesin mesafe ve zeytinlik/korunan alan tespiti için uydu görüntüsü, İlçe Tarım kayıtları ve mahallinde keşif esas alınmalıdır.</p>
+
+  <h2>Ham Kayıt ve Derin Teknik Ekler</h2>
+  <details class="accordion">
+    <summary>Resmi Duyuru Metni (Bakanlık İlanı)</summary>
+    <div class="accordion-body"><blockquote>KÜTAHYA ili ALTINTAŞ, GEDİZ ilcesinde KÜTAHYA İli ALTINTAŞ, GEDİZ ilcesinde Enerji İşleri Genel Müdürlüğütarafından yapılması planlanan R25-Kütahya-1 Rüzgar Enerji Santrali (20 adet türbin -- 140 MWm/140 MWe) projesi ile ilgili olarak hazırlanan ÇED Raporu , İnceleme ve Değerlendirme Komisyonu (İDK) tarafından incelenerek son şekli verilmiş olup, söz konusu rapor halkın görüş ve önerilerini almak üzere ÇED Yönetmeliği&#x27;nin 14.Maddesi (1) no&#x27;lu bendi kapsamında Bakanlıkta ve Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü&#x27;nde on (10) takvim günü görüşe açılmıştır. Bakanlığa/Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü&#x27;ne iletilen görüşler projeyle ilgili karar alma sürecinde dikkate alınacaktır. Görüş ve öneriler için bu süreç içerisinde Çevre, Şehircilik ve İklim Değişikliği Bakanlığı&#x27;na veya KÜTAHYA Çevre ve Şehircilik İl Müdürlüklerine müracaat edilebilir. İlgililere ve kamuoyuna duyurulur.</blockquote></div>
+  </details>
+  <details class="accordion">
+    <summary>Otomatik Metin Taraması (9 Deterministik Kontrol)</summary>
+    <div class="accordion-body">
+      <table class="kv" style="margin-top:0;"><tr><th>Saha veya arazi çalışması ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Literatür taraması ifadesi</th><td><span class="badge warn">Literatür ifadesi mevcut</span></td></tr>
+<tr><th>Mevsimsel örnekleme ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Kümülatif etki değerlendirmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>3573 sayılı Zeytincilik Kanunu veya zeytinlik ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Yeraltı suyu, akifer veya hidrojeoloji ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Endemik tür, IUCN veya Bern Sözleşmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Kapasite artışı, ilave ünite veya eşik değer ifadesi</th><td><span class="badge warn">Metinde geçmektedir — parçalama / 2009/7 kontrolü</span></td></tr>
+<tr><th>2009/7 Genelgesi veya yargı kararı sonrası revizyon ifadesi</th><td><span class="badge warn">Metinde geçmektedir — parçalama / 2009/7 kontrolü</span></td></tr>
+<tr><th>Kurum görüşleri (DSİ, İl Tarım, OGM, MAPEG)</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Deprem, fay hattı veya jeoteknik stabilite ifadesi</th><td><span class="badge warn">Literatür ifadesi mevcut</span></td></tr></table>
+      <p class="sub">Metin katmanı (OCR) bulunmayan taranmış harita ve kurum görüşü ekleri otomatik taramaya dahil edilmemiştir.</p>
+    </div>
+  </details>
+  <details class="accordion">
+    <summary>Sayfa Kaynaklı Ham Alıntılar (7 Teknik Başlık)</summary>
+    <div class="accordion-body"><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Koordinatlar, Parsel ve Alan Büyüklüğü <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(133 sayfa: s.24, s.26, s.33, s.37, s.38, s.39, s.40, s.41, s.42, s.44, s.48, s.50, s.51, s.86 (+119 sayfa))</span></h3><div class="hit"><span class="pno">[s. 24]</span> <code>55,6 km</code> — …iştir. Enerji İşleri Genel Müdürlüğü tarafından kurulması planlanan R25-Kütahya-1 RES projesi Kütahya şehir merkezine 55,6 km, Uşak şehir merkezine 37 km, Gediz ilçe merkezine 24,2 km, Dumlupınar ilçe merkezine 16,5 km, Banaz ilçe merkezine 17,…</div>
+<div class="hit"><span class="pno">[s. 24]</span> <code>24,2 km</code> — …planlanan R25-Kütahya-1 RES projesi Kütahya şehir merkezine 55,6 km, Uşak şehir merkezine 37 km, Gediz ilçe merkezine 24,2 km, Dumlupınar ilçe merkezine 16,5 km, Banaz ilçe merkezine 17,1 km mesafede yer almaktadır. Şekil 1 ÇED Alanının İşl…</div>
+<div class="hit"><span class="pno">[s. 24]</span> <code>16,5 km</code> — …i Kütahya şehir merkezine 55,6 km, Uşak şehir merkezine 37 km, Gediz ilçe merkezine 24,2 km, Dumlupınar ilçe merkezine 16,5 km, Banaz ilçe merkezine 17,1 km mesafede yer almaktadır. Şekil 1 ÇED Alanının İşlendiği Uydu Görüntüsü Projesinin i…</div>
+<div class="hit"><span class="pno">[s. 24]</span> <code>17,1 km</code> — …km, Uşak şehir merkezine 37 km, Gediz ilçe merkezine 24,2 km, Dumlupınar ilçe merkezine 16,5 km, Banaz ilçe merkezine 17,1 km mesafede yer almaktadır. Şekil 1 ÇED Alanının İşlendiği Uydu Görüntüsü Projesinin işletmesinde 10 personel, inşaa…</div>
+<div class="hit"><span class="pno">[s. 26]</span> <code>55,6 km</code> — …iştir. Enerji İşleri Genel Müdürlüğü tarafından kurulması planlanan R25-Kütahya-1 RES projesi Kütahya şehir merkezine 55,6 km, Uşak şehir merkezine 37 km, Gediz ilçe merkezine 24,2 km, Dumlupınar ilçe merkezine 16,5 km, Banaz ilçe merkezine 17,…</div>
+<div class="hit"><span class="pno">[s. 26]</span> <code>24,2 km</code> — …planlanan R25-Kütahya-1 RES projesi Kütahya şehir merkezine 55,6 km, Uşak şehir merkezine 37 km, Gediz ilçe merkezine 24,2 km, Dumlupınar ilçe merkezine 16,5 km, Banaz ilçe merkezine 17,1 km mesafede yer almaktadır. Proje kapsamında yılda 367.…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Su Kullanımı, Hidrojeoloji ve Deşarj <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(79 sayfa: s.7, s.8, s.38, s.80, s.86, s.87, s.94, s.95, s.96, s.97, s.98, s.99, s.127, s.130 (+65 sayfa))</span></h3><div class="hit"><span class="pno">[s. 7]</span> <code>yeraltı suyu</code> — …emniyeti için yapılacak işlemler, alınacak önlemler; taşkın ve heyelan riski; yüzeysel (kuru dere yatakları dahil) ve yeraltı suyu kaynaklarının etkilenme durumları ve alınacak önlemler; “Dere Yatakları ve Taşkınlar” konulu 2006/27 sayılı Başbakanl…</div>
+<div class="hit"><span class="pno">[s. 8]</span> <code>deşarj</code> — …ım amaçlarına göre miktarların ayrı ayrı belirtilmesi; oluşacak atık suların cins ve miktarları, bertaraf yöntemleri, deşarj edileceği ortamlar, çevreyi etkileyebilecek olası sorunların belirlenmesi, alıcı ortamla etkileşimi, kümülatif etkile…</div>
+<div class="hit"><span class="pno">[s. 38]</span> <code>deşarj</code> — …, depo, idari ve/veya sosyal bina, köprü, alt ve üst yapılar (arıtma, kanalizasyon, içme/kullanma su hatları, su alma/deşarj hatları vb dahil) viyadük vb. sanat yapıları, drenaj, tesviye vb. gibi araziyi kullanılabilir duruma getirmek için yap…</div>
+<div class="hit"><span class="pno">[s. 80]</span> <code>yeraltı suyu</code> — …aj ağının gelişimini doğrudan kontrol etmektedir. Bu fay sistemleri boyunca gelişen yoğun kırık zonları, günümüzde hem yeraltı suyu dolaşımı hem de jeotermal akışkanların yükselimi açısından büyük önem taşımaktadır. Fay kontrollü vadiler, kaynak çık…</div>
+<div class="hit"><span class="pno">[s. 86]</span> <code>yeraltı suyu</code> — …urat Dağı, yüksek yağış alımı, kar tutma kapasitesi ve kırıklı–çatlaklı litolojik yapısı sayesinde havzanın en önemli yeraltı suyu beslenim alanlarını oluşturmaktadır. Bu alanlarda yağış ve kar erimesiyle yeraltına sızan sular, zamanla daha düşük ko…</div>
+<div class="hit"><span class="pno">[s. 86]</span> <code>akifer</code> — …nmeye karşı hassas bölgeler olarak öne çıkmaktadır. Yukarı havza kesimlerinde ise daha çok çatlaklı ve yer yer karstik akifer sistemleri hakim olup, 1 Bkz. Ek-4.8. Hidrojeolojik Değerlendirme Raporu</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Korunan Alanlar, Orman ve Zeytinlikler <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(57 sayfa: s.5, s.51, s.103, s.105, s.119, s.121, s.122, s.123, s.124, s.125, s.126, s.128, s.129, s.130 (+43 sayfa))</span></h3><div class="hit"><span class="pno">[s. 5]</span> <code>doğal sit</code> — …t anıtları, tabiatı koruma alanları, yaban hayatı korunma alanları, biyogenetik rezerv alanları, biyosfer rezervleri, doğal sit ve anıtlar, arkeolojik, tarihi, kültürel sitler, özel çevre koruma bölgeleri, özel koruma alanları, turizm alan ve…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>özel çevre koruma</code> — …lanları, biyogenetik rezerv alanları, biyosfer rezervleri, doğal sit ve anıtlar, arkeolojik, tarihi, kültürel sitler, özel çevre koruma bölgeleri, özel koruma alanları, turizm alan ve merkezleri, mer&#x27;a kanunu kapsamındaki vb. alanlar, hassasiyet d…</div>
+<div class="hit"><span class="pno">[s. 51]</span> <code>Orman alanı</code> — …-Kütahya-1 Rüzgar Enerji Santrali (20 adet türbin – 140 MWm/140 MWe) 51 ÇED alanı yerleri Ağaçsız orman toprağı ve Orman alanı genel yapıyı oluşturmaktadır. Proje ile ilgili olarak Karayolları 2. Bölge Müdürlüğü’ nün 03.03.2026 tarih ve E.861…</div>
+<div class="hit"><span class="pno">[s. 103]</span> <code>orman alanı</code> — …5.000 ölçekli meşcere haritasında da görüleceği üzere proje güzergahı dikkate alınarak belirlenen ÇED alanı içerisinde orman alanı olarak tanımlanmış araziler yer almaktadır. Ayrıca Orman Genel Müdürlüğü’nce tanzim edilen E-Harita uygulaması kapsam…</div>
+<div class="hit"><span class="pno">[s. 105]</span> <code>3573 Sayılı</code> — …Uşak ve Kütahya İl Tarım ve Orman Müdürlüklerine başvurular yapılacaktır. Proje kapsamında; 4342 sayılı Mera Kanunu, 3573 Sayılı (4086 Saylı Kanunla Değişik) Zeytinciliğin Islahı ve Yabanilerinin Aşılattırılması Hakkında Kanun, 5403 Sayılı Toprak…</div>
+<div class="hit"><span class="pno">[s. 119]</span> <code>orman alanı</code> — …Müdürlüğü görüşü alınacaktır. Proje kapsamında orman yangınlarına karşı gerekli tedbirler alınacaktır. Proje alanının orman alanı içerisinde veya yakınında bulunması durumunda, çalışma ve işletme aşamalarında yangın riskine karşı ilgili mevzuat ve…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Flora, Fauna ve Saha Metodolojisi <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(279 sayfa: s.5, s.23, s.33, s.49, s.88, s.92, s.97, s.130, s.134, s.135, s.136, s.139, s.141, s.142 (+265 sayfa))</span></h3><div class="hit"><span class="pno">[s. 5]</span> <code>Flora ve Fauna</code> — …tki alanında varsa koruma statülü alanların mesafelerinin harita üzerinde gösterimi ................... 121 II.2.10. Flora ve Fauna (türlerin belirlenmesi; belirlenen türlerin tehlike kategorileri, endemiklik durumları, nispi bolluk dereceleri, Ulus…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>Bern Sözleşmesi</code> — …; belirlenen türlerin tehlike kategorileri, endemiklik durumları, nispi bolluk dereceleri, Uluslararası anlaşmalarla (Bern Sözleşmesi vb.) koruma altına alınan türler; nadir ve nesli tehlikeye düşmüş türler ve bunların yaşama ortamları, av hayvanları,…</div>
+<div class="hit"><span class="pno">[s. 23]</span> <code>IUCN</code> — …rbon Dioksit EPDK Enerji Piyasası Düzenleme Kurumu TEİAŞ Türkiye Elektrik İletim Anonim Şirketi GWh GigaWattsaat IUCN Uluslararası Doğa Koruma Birliği TUBİVES Türkiye Bitkileri Veri Servisi MAK Merkez Av Komisyonu TM Trafo Merkezi…</div>
+<div class="hit"><span class="pno">[s. 33]</span> <code>kuş göç</code> — …alleri için yer seçimi sırasında; yer yapısı, yükselti, eğim, arazi kullanımı, bitki örtüsü, nüfus yoğunluğu, maliyet, kuş göç rotaları, rüzgar hızı, kapasite faktör dağılımı, rüzgar güç yoğunluğu, bölgedek, mevcut türbin yerleri, elektrik hatla…</div>
+<div class="hit"><span class="pno">[s. 49]</span> <code>kuş göç</code> — …alleri için yer seçimi sırasında; yer yapısı, yükselti, eğim, arazi kullanımı, bitki örtüsü, nüfus yoğunluğu, maliyet, kuş göç rotaları, rüzgar hızı, kapasite faktör dağılımı, rüzgar güç yoğunluğu, bölgede ki, mevcut türbin yerleri, elektrik hat…</div>
+<div class="hit"><span class="pno">[s. 88]</span> <code>mevsimsel</code> — …esine Ait Hidrolojik Harita Drenaj Ağı ve Beslenme Havzaları Proje alanı yakınlarında bölgenin drenaj ağını oluşturan mevsimsel akışa sahip dere yatakları bulunmaktadır. Mühendislik yapılarının inşası sürecinde, proje alanı yakınlarında drenaj a…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Emisyonlar, Jeokimya ve Atıklar <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(211 sayfa: s.4, s.5, s.6, s.7, s.8, s.9, s.10, s.11, s.20, s.21, s.23, s.42, s.46, s.50 (+197 sayfa))</span></h3><div class="hit"><span class="pno">[s. 4]</span> <code>deprem</code> — …, çığ, su baskını vb.), duyarlılık analizi; heyelan yağış ilişkisi, yamaç stabilitesi, kayma analizi; depremsellik ve deprem riski; heyelan risk haritası, faaliyet alanını da içine alan büyük ölçekli diri fay haritası ile Türkiye Deprem Tehli…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>gürültü</code> — …miş alanlar, vb.) ....... 271 II.2.14. ÇED inceleme alanı ve etki alanının mevcut kirlilik yükü (hava, su, toprak ve gürültü açısından mevcut kirlilik yükünün belirlenmesi, bu çalışma yapılırken hangi tarihler arasında ne tür çalışmalar yapıl…</div>
+<div class="hit"><span class="pno">[s. 6]</span> <code>kümülatif</code> — …ınarak- Çevreyi etkileyebilecek olası sorunların belirlenmesi, kirleticilerin miktarı, alıcı ortamla etkileşimi, kümülatif etkileri, Projenin iklim üzerindeki etkisi (sera gazı emisyonlarının niteliği ve büyüklüğü) ve projenin iklim değişik…</div>
+<div class="hit"><span class="pno">[s. 7]</span> <code>kümülatif</code> — …mında değerlendirmeler yapılması, çevreyi etkileyebilecek olası sorunların belirlenmesi, alıcı ortamla etkileşimi, kümülatif etkilerin belirlenmesi, çevreye olabilecek olumsuz etkilerinin azaltılması için alınacak önlemler ............ 312 II…</div>
+<div class="hit"><span class="pno">[s. 8]</span> <code>kümülatif</code> — …ntemleri, deşarj edileceği ortamlar, çevreyi etkileyebilecek olası sorunların belirlenmesi, alıcı ortamla etkileşimi, kümülatif etkilerin belirlenmesi, çevreye olabilecek olumsuz etkilerinin azaltılması için alınacak önlemler, su temininde alter…</div>
+<div class="hit"><span class="pno">[s. 9]</span> <code>kümülatif</code> — …yöreler üzerine olabilecek etkiler, çevreyi etkileyebilecek olası sorunların belirlenmesi, alıcı ortamla etkileşimi, kümülatif etkilerin belirlenmesi, çevreye olabilecek olumsuz etkilerinin azaltılması için alınacak önlemler ...............…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Proje Bedeli, Güç ve Kapasite <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(51 sayfa: s.2, s.3, s.9, s.24, s.25, s.26, s.27, s.33, s.35, s.36, s.37, s.38, s.39, s.43 (+37 sayfa))</span></h3><div class="hit"><span class="pno">[s. 2]</span> <code>Proje Bedeli</code> — ….com.tr Projenin Adı (…türbin-…MWm /.. MWe) R25-Kütahya-1 Rüzgar Enerji Santrali (20 adet türbin – 140 MWm/140 MWe) Proje Bedeli (TL) 2.450.000.000,00 Proje İçin Seçilen Yerin Açık Adresi (İli, İlçesi, Mevkii) Kütahya İli; Gediz ve Altıntaş İl…</div>
+<div class="hit"><span class="pno">[s. 3]</span> <code>proje bedeli</code> — …proje için seçilen yerin koordinatları .......................................33 I.5. Projenin ekonomik özellikleri (proje bedelinin hesaplanma şeklinin bilgi ve belgelerle güncel, açıklayıcı olması) (ilgili yatırım programı, finans kaynakları, bu…</div>
+<div class="hit"><span class="pno">[s. 9]</span> <code>kapasite</code> — …ksekliği, kanat çapı-boyu, süpürme alanı vb. teknik özelliklerin verilmesi), tesisin faaliyet aşamasındaki ana üretim kapasitesi, elektrik bağlantı hattı vb. tesiste kullanılacak yardımcı maddeler cinsi, miktarı, vb.) ..........................…</div>
+<div class="hit"><span class="pno">[s. 24]</span> <code>kurulu güç</code> — …Santrali (20 adet türbin – 140 MWm/140 MWe)’ ne ilişkindir. Projede 7 MWm gücünde 20 adet türbin kullanılacak olup, kurulu güç 140 MWm / 140 MWe olacaktır. R25-Kütahya-1 RES ÇED alanı; Enerji ve Tabii Kaynaklar Bakanlığı tarafından 09.10.2016…</div>
+<div class="hit"><span class="pno">[s. 25]</span> <code>proje bedeli</code> — …ın ve tesise alınacak makine-ekipmanların bedeli ile etüt/proje, arazi ve diğer giderler göz önünde bulundurulduğunda proje bedeli 2.450.000.000,00 olarak hesaplanmıştır. Rüzgar enerji santralleri; 29.07.2022 tarih ve 31907 sayılı Resmi Gazete’ d…</div>
+<div class="hit"><span class="pno">[s. 26]</span> <code>367.920.000 kW</code> — …2 km, Dumlupınar ilçe merkezine 16,5 km, Banaz ilçe merkezine 17,1 km mesafede yer almaktadır. Proje kapsamında yılda 367.920.000 kWh (367,92 GWh) elektrik enerjisi üretilmesi planlanmaktadır. ÇED alanına ulaşım D300 Afyonkarahisar - Uşak il yolu üze…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Proje Parçalama, Kapasite Artışı ve Eşik Değerler <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(181 sayfa: s.14, s.15, s.17, s.19, s.24, s.25, s.26, s.28, s.30, s.36, s.37, s.43, s.44, s.45 (+167 sayfa))</span></h3><div class="hit"><span class="pno">[s. 14]</span> <code>ÇED Alanı</code> — …....45 Şekil 16 ÇED Alanının İşlendiği OGM E-Harita Uygulaması .........................................47 Şekil 17 ÇED Alanı ve Çevresinde Yer Alan Maden Sahalarını Gösterir Uydu Görüntüsü.......................................................…</div>
+<div class="hit"><span class="pno">[s. 15]</span> <code>ÇED Alanı</code> — …....88 Şekil 48 ÇED Alanı ve Yakın Çevresine Ait Drenaj Ağı Haritası ...................................89 Şekil 49 ÇED Alanı ve Yakın Çevresine Ait Küçük Ölçekli Beslenme Havzaları Haritası .....................................................…</div>
+<div class="hit"><span class="pno">[s. 17]</span> <code>ÇED Alanı</code> — …aki Büyük Toprak Grupları Yüzdelik Dilimleri ............................ 362 Şekil 156 OGM E-Harita Uygulamasına Göre ÇED Alanı İçerisindeki Orman ve Ağaçsız Orman Alanları .........................................................................…</div>
+<div class="hit"><span class="pno">[s. 19]</span> <code>ÇED Alanı</code> — …. 149 Tablo 58 Merkez Av Komisyon Kararları ve Açıklamaları ............................................ 150 Tablo 59 ÇED Alanı ve Yakın Çevresinde Bulunan ve Bulunması Muhtemel Bitki Türleri ......................................................…</div>
+<div class="hit"><span class="pno">[s. 24]</span> <code>ÇED alanı</code> — …r. Projede 7 MWm gücünde 20 adet türbin kullanılacak olup, kurulu güç 140 MWm / 140 MWe olacaktır. R25-Kütahya-1 RES ÇED alanı; Enerji ve Tabii Kaynaklar Bakanlığı tarafından 09.10.2016 tarih ve 29852 Sayılı Resmî Gazetede yayımlanan yenilenebil…</div>
+<div class="hit"><span class="pno">[s. 25]</span> <code>ÇED alanı</code> — …rji İşleri Genel Müdürlüğü R25-Kütahya-1 Rüzgar Enerji Santrali (20 adet türbin – 140 MWm/140 MWe) xxv Söz konusu ÇED alanı K23-A2 ve K23-B1 paftaları içerisinde kalmaktadır. ÇED alanını ve türbin yerini gösterir 1/25.000 ölçekli topoğrafik h…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Kurum Görüşleri (DSİ, İl Tarım, OGM, MAPEG, SİT) <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(72 sayfa: s.15, s.17, s.20, s.43, s.47, s.101, s.104, s.105, s.106, s.122, s.126, s.128, s.129, s.130 (+58 sayfa))</span></h3><div class="hit"><span class="pno">[s. 15]</span> <code>OGM</code> — ….... 102 Şekil 71 ÇED Alanındaki Büyük Toprak Grupları Yüzdelik Dilimleri ............................ 103 Şekil 72 OGM E-Harita Uygulamasına Göre ÇED Alanı İçerisindeki Orman ve Ağaçsız Orman Alanları ....................................…</div>
+<div class="hit"><span class="pno">[s. 17]</span> <code>OGM</code> — ….... 362 Şekil 155 ÇED Alanındaki Büyük Toprak Grupları Yüzdelik Dilimleri ............................ 362 Şekil 156 OGM E-Harita Uygulamasına Göre ÇED Alanı İçerisindeki Orman ve Ağaçsız Orman Alanları ....................................…</div>
+<div class="hit"><span class="pno">[s. 20]</span> <code>İl Tarım ve Orman</code> — …2024 yılında tarımda kullanılan girdilerden gübreler haricindeki diğer kimyasal maddeleri (tarımsal ilaçlar vb) (Uşak İl Tarım ve Orman Müdürlüğü, 2025) .....................................................................................................…</div>
+<div class="hit"><span class="pno">[s. 43]</span> <code>İl Tarım ve Orman</code> — …&quot;, 4342 sayılı &quot;Mera Kanunu&quot; ve 1380 sayılı &quot;Su Ürünleri Kanunu&quot; gereğince faaliyet sahibince Kütahya ve Uşak Valiliği İl Tarım ve Orman Müdürlüklerine müracaat edilerek konu hakkındaki kurum görüşü alınacak ve Valilikçe tanzim edilen kurum görüşündeki t…</div>
+<div class="hit"><span class="pno">[s. 47]</span> <code>OGM</code> — …n yerleri orman ve ağaçsız orman toprağı olarak tanımlanmış alanlarda kalmaktadır. Şekil 16 ÇED Alanının İşlendiği OGM E-Harita Uygulaması Tarım Reformu Genel Müdürlüğü’nden temin edilen sayısal veriler dikkate alınarak hazırlanan arazi…</div>
+<div class="hit"><span class="pno">[s. 101]</span> <code>DSİ</code> — …ren İçme-Kullanma Suyu Havzalarının Korunmasına Dair Yönetmelik hükümlerine uyulacaktır. Faaliyetler süresinde ilgili DSİ 2. ve 3. Bölge Müdürlükleri ile koordineli çalışılacaktır. Proje alanı’ nın bir kısmı Porsuk Baraj Gölü Havzası Özel H…</div></div></div>
+  </details>
+  <details class="accordion">
+    <summary>Belge Bölüm Haritası (6 başlık)</summary>
+    <div class="accordion-body"><ul style="margin:0;padding-left:20px;"><li><span class="pno">[s. 2]</span> BAŞLIK SAYFASI</li>
+<li><span class="pno">[s. 3]</span> İÇİNDEKİLER LİSTESİ</li>
+<li><span class="pno">[s. 14]</span> ŞEKİLLER LİSTESİ</li>
+<li><span class="pno">[s. 18]</span> TABLOLAR LİSTESİ</li>
+<li><span class="pno">[s. 23]</span> KISALTMALAR LİSTESİ</li>
+<li><span class="pno">[s. 24]</span> PROJENİN TEKNİK OLMAYAN ÖZETİ</li></ul></div>
+  </details>
+
+  <div class="notice">
+    Bu sayfa, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın kamuya açık <code>eced-duyuru.csb.gov.tr</code> duyuru portalındaki kayıtlar esas alınarak bilgilendirme amacıyla hazırlanmıştır. Alıntıların tamamı 1 tabanlı PDF sayfa numarasıyla (<code>[s. N]</code>) gösterilmektedir. Yasal sürelerin ve hukuki başvuru yollarının yetkili hukukçular tarafından teyit edilmesi gerekir.
+  </div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+
+(() => {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('eced_theme');
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  function isDarkNow() {
+    const cur = root.getAttribute('data-theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return cur ? cur === 'dark' : prefersDark;
+  }
+  window.__ecedIsDark = isDarkNow;
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function syncLabel() {
+    btn.textContent = isDarkNow() ? 'Açık Tema' : 'Koyu Tema';
+  }
+  syncLabel();
+  btn.addEventListener('click', () => {
+    const next = isDarkNow() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('eced_theme', next);
+    syncLabel();
+    window.dispatchEvent(new CustomEvent('eced-theme-change', { detail: { dark: next === 'dark' } }));
+  });
+})();
+
+
+function createOsmTileLayer() {
+  return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap katkıda bulunanları'
+  });
+}
+
+(() => {
+  const copyBtn = document.getElementById('copy-qs-btn');
+  const qsTxt = document.getElementById('qs-plain');
+  if (copyBtn && qsTxt) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(qsTxt.value);
+        copyBtn.textContent = 'Kopyalandı ✓';
+        setTimeout(() => (copyBtn.textContent = 'Soruları Kopyala'), 2200);
+      } catch (e) {
+        copyBtn.textContent = 'Kopyalanamadı';
+      }
+    });
+  }
+  if (typeof L === 'undefined') return;
+  const g = {"lat": 38.93166, "lon": 29.72333, "zoom": 12, "precision": "exact_pdf", "points": [[38.95233, 29.69015], [38.94043, 29.71799], [38.9389, 29.73781], [38.93584, 29.74314], [38.93053, 29.75381], [38.91795, 29.80043], [38.90237, 29.79356], [38.91335, 29.7632], [38.91348, 29.74678], [38.9178, 29.72155], [38.93017, 29.69875], [38.93152, 29.69353], [38.93737, 29.68477], [38.93901, 29.6808], [38.94036, 29.67642], [38.94341, 29.67128], [38.94917, 29.67258], [38.95397, 29.67752], [38.94923, 29.67441], [38.94698, 29.68098], [38.94929, 29.69129], [38.94399, 29.69394], [38.93908, 29.69659], [38.93554, 29.70443], [38.93552, 29.71266], [38.92885, 29.71154], [38.93275, 29.72172], [38.9234, 29.72473], [38.95298, 29.68973], [38.94108, 29.71757], [38.93955, 29.73739], [38.9365, 29.74273], [38.93119, 29.75339], [38.9186, 29.80001], [38.90302, 29.79315], [38.914, 29.76278], [38.91413, 29.74636], [38.91846, 29.72113], [38.93083, 29.69833], [38.93218, 29.69311]], "gis_markers": [], "label": "KÜTAHYA / ALTINTAŞ,GEDİZ — R25-Kütahya-1 Rüzgar Enerji Santrali (20 adet türbin -- 140 MWm/140 MWe)"};
+  const map = L.map('digest-map').setView([g.lat, g.lon], g.zoom);
+  createOsmTileLayer().addTo(map);
+  if (g.precision === 'exact_pdf') {
+    L.circle([g.lat, g.lon], {
+      radius: 3000,
+      color: '#d97706',
+      weight: 1.5,
+      dashArray: '6 5',
+      fillColor: '#d97706',
+      fillOpacity: 0.04
+    }).bindTooltip('3 km yasal referans çemberi (3573 m.20)').addTo(map);
+    for (const gm of (g.gis_markers || [])) {
+      L.circleMarker([gm.lat, gm.lon], {
+        radius: 5,
+        color: '#ffffff',
+        fillColor: gm.color,
+        fillOpacity: 0.9,
+        weight: 1.5
+      }).bindPopup(gm.label).addTo(map);
+    }
+  }
+  if (g.precision === 'exact_pdf' && g.points.length > 1) {
+    const latlngs = g.points.map(p => [p[0], p[1]]);
+    const poly = L.polyline(latlngs, { color: '#175cd3', weight: 3, opacity: 0.85 }).addTo(map);
+    for (const ll of latlngs.slice(0, 30)) {
+      L.circleMarker(ll, { radius: 4, color: '#ffffff', fillColor: '#d92d20', fillOpacity: 0.9, weight: 1 }).addTo(map);
+    }
+    map.fitBounds(poly.getBounds().pad(0.25));
+  } else {
+    L.circleMarker([g.lat, g.lon], {
+      radius: g.precision === 'exact_pdf' ? 8 : 11,
+      color: '#ffffff',
+      fillColor: g.precision === 'exact_pdf' ? '#d92d20' : '#175cd3',
+      fillOpacity: g.precision === 'exact_pdf' ? 0.9 : 0.45,
+      weight: 2
+    }).bindPopup(g.label).addTo(map).openPopup();
+  }
+})();
+</script>
+</body>
+</html>

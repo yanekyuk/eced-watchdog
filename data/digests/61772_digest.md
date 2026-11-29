@@ -12,11 +12,11 @@
 | **Owner** | EKİNCİ KURUMSAL YAPI İNŞ. SAN. TİC. LTD. ŞTİ. İLE YILMAZ SEZGİN İŞ ORTAKLIĞI |
 | **Consulting Firm** | AKYA PROJE ETÜD MÜH. DAN. LTD. ŞTİ. |
 | **District / Sector** | MERKEZ · Konut / Toplu Konut Projeleri |
-| **Stage / Annex** | `ÇED Süreci Başlayan` · `Ek-2` |
-| **Announcement Date** | `19.11.2026` (uploaded `17/11/2026 01:58:00`) |
+| **Stage / Annex** | `ÇED Gerekli Değil/ÇED Olumlu` · `Ek-2` |
+| **Announcement Date** | `26.11.2026` (uploaded `17/11/2026 01:58:00`) |
 
 **Statutory Deadlines (informational aid — verify with legal counsel):**
-- **Karar öncesi inceleme süreci (ÇED Yönetmeliği m. 8/16; süreç boyunca yazılı görüş verilebilir):** `see text` 
+- **İYUK Madde 20/A iptal davası süresi (30 takvim günü; İYUK 11 süreyi durdurmaz):** `2026-12-26` (`27 days remaining`)
 
 ## 2. AI-Assisted Scientific Synthesis (`gemini-3.5-flash-lite`)
 
@@ -67,7 +67,7 @@
 
 ## Official Announcement Text
 
-> SİİRT ili MERKEZ,  ilcesinde SİİRT ili MERKEZ,  ilçesi EVREN MAH. (AFETEVLERİ MAH.) KASRULCUVANİ MEVKİİ, 1801 SOKAK NO: 13 (1489 NOLU ADA 1 NOLU PARSEL  mevkiindeki EKİNCİ KURUMSAL YAPI İNŞ. SAN. TİC. LTD. ŞTİ. İLE YILMAZ SEZGİN İŞ ORTAKLIĞI tarafından yapılması planlanan KONUT VE İŞ MERKEZİ PROJESİ (344 Konutluk Site Yapımı ile 33 Adet İşyeri Yapımı) projesi ile ilgili olarak SİİRT Valiliğimize sunulan P.T.D. Dosyası Çevresel Etki Değerlendirmesi Yönetmeliği'nin 16. maddesi doğrultusunda incelenmiş ve projeye ilişkin ÇED Süreci başlamıştır. İlgililere ve kamuoyuna duyurulur.
+> SİİRT ili MERKEZ,  ilcesinde SİİRT ili MERKEZ,  ilcesi EVREN MAH. (AFETEVLERİ MAH.) KASRULCUVANİ MEVKİİ, 1801 SOKAK NO: 13 (1489 NOLU ADA 1 NOLU PARSEL  mevkiindeki EKİNCİ KURUMSAL YAPI İNŞ. SAN. TİC. LTD. ŞTİ. İLE YILMAZ SEZGİN İŞ ORTAKLIĞI tarafından yapılması planlanan KONUT VE İŞ MERKEZİ PROJESİ (344 Konutluk Site Yapımı ile 33 Adet İşyeri Yapımı) projesi ile ilgili olarak Bakanlığımıza sunulan PTD Dosyası incelenmiş ve değerlendirilmiştir  ÇED Yönetmeliği'nin 17. maddesi gereğince KONUT VE İŞ MERKEZİ PROJESİ (344 Konutluk Site Yapımı ile 33 Adet İşyeri Yapımı) projesi'ne Valiliğimizce 'ÇED Olumlu (Kapsam Ek-2)' kararı verilmiştir.
 
 ## Deterministic Baseline & Red-Flag Scan
 

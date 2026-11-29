@@ -12,11 +12,11 @@
 | **Owner** | ERDEM SOFT TEKSTİL A.Ş. |
 | **Consulting Firm** | EN-ÇEV ENERJİ ÇEVRE YATIRIMLARI DANIŞMANLIĞI HARİTACILIK İMAR İNŞAAT A.Ş |
 | **District / Sector** | GELENDOST,SARKIKARAAGAÇ · Enerji / Güneş Enerji Santralleri |
-| **Stage / Annex** | `ÇED Süreci Başlayan` · `Ek-1` |
-| **Announcement Date** | `20.11.2026` (uploaded `12/11/2026 09:40:08`) |
+| **Stage / Annex** | `HKT` · `Ek-1` |
+| **Announcement Date** | `23.11.2026` (uploaded `12/11/2026 09:40:08`) |
 
 **Statutory Deadlines (informational aid — verify with legal counsel):**
-- **Karar öncesi inceleme süreci (ÇED Yönetmeliği m. 8/16; süreç boyunca yazılı görüş verilebilir):** `see text` 
+- **Halkın Katılımı Toplantısı (HKT — ÇED Yönetmeliği m. 9):** `2026-12-15` (`16 days remaining`)
 
 ## 2. AI-Assisted Scientific Synthesis (`gemini-4-hydrogen`)
 
@@ -71,7 +71,7 @@
 
 ## Official Announcement Text
 
-> ISPARTA ili GELENDOST, SARKIKARAAGAÇ ilcesinde ISPARTA il GELENDOST, SARKIKARAAGAÇ ilce Keçili Köyü 141 Ada 16, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 64, 65, 66, 104, 105, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 136, 137 Numaralı Parseller Yenicekale Köyü 101 Ada 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 65, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 91, 92, 93, 94, 95, 96, 198 Numaralı Parseller mevkiinde ERDEM SOFT TEKSTİL A.Ş.   tarafından yapılması planlanan YEKA G24-ISPARTA GES (56 MWm / 40 MWe- 86,75 ha) projesi ile ilgili olarak Bakanlığımıza sunulan ÇED Başvuru Dosyası Çevresel Etki Değerlendirmesi Yönetmeliği'nin 8. maddesi doğrultusunda incelenmiş ve başvurunun ÇED Genel Formatına uygun hazırlandığı anlaşılmış olup, projeye ilişkin ÇED Süreci başlatılmıştır. Çevresel Etki Değerlendirmesi süreci tamamlanana kadar, süreç ile ilgili her türlü bilgiler ve projeye ilişkin görüş, soru ve öneriler ISPARTA Valiliğine (Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü) veya Çevre, Şehircilik ve İklim Değişikliği Bakanlığına gönderilebilir.İlgililere ve kamuoyuna duyurulur.
+> ISPARTA ili GELENDOST, SARKIKARAAGAÇ ilcesinde ISPARTA ili GELENDOST, SARKIKARAAGAÇ ilçesi sınırları içerisinde ERDEM SOFT TEKSTİL A.Ş.   tarafından yapılması planlanan YEKA G24-ISPARTA GES (56 MWm / 40 MWe- 86,75 ha) projesi ile ilgili Çevresel Etki Değerlendirme süreci başlamış ve Çevresel Etki Değerlendirmesi Başvuru Dosyası halkın görüşüne açılmıştır.Söz konusu projeye ilişkin, halkı proje hakkında bilgilendirmek, görüş ve önerilerini almak amacıyla ÇED Yönetmeliğinin 9. maddesi gereğince 15/12/2026 tarihinde Halkın Katılım Toplantısı düzenlenecektir.ÇED Başvuru Dosyasını İncelemek isteyenler Bakanlık Merkezinde veya ISPARTA Çevre ve Şehircilik İl Müdürlüklerinde duyuru tarihinden itibaren raporu inceleyerek, zamanlama takvimi içerisinde proje hakkında Bakanlığa veya Valiliğe görüş bildirebilirler. Halkın Katılımı Toplantısı yeri ve saati ile ilgili ÇED İzin Denetim Genel Müdürlüğü ve ISPARTA Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğünden bilgi alınabilir. İlgililere ve kamuoyuna duyurulur.
 
 ## Deterministic Baseline & Red-Flag Scan
 

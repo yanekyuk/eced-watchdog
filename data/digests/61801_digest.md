@@ -12,11 +12,11 @@
 | **Owner** | Barit Maden Türk A.Ş. |
 | **Consulting Firm** | MERS ÇEVRE MAD.MÜH.PRO.DAN.İŞ SAĞ.VE GÜV. İNŞ. SAN.VE TİC. LTD. ŞTİ |
 | **District / Sector** | HAFİK,ZARA · Petrol-Doğalgaz-III. ve IV. Grup Madenler / IV. Grup Madenler |
-| **Stage / Annex** | `ÇED Süreci Başlayan` · `Ek-1` |
-| **Announcement Date** | `20.11.2026` (uploaded `16/11/2026 05:25:30`) |
+| **Stage / Annex** | `HKT` · `Ek-1` |
+| **Announcement Date** | `23.11.2026` (uploaded `16/11/2026 05:25:30`) |
 
 **Statutory Deadlines (informational aid — verify with legal counsel):**
-- **Karar öncesi inceleme süreci (ÇED Yönetmeliği m. 8/16; süreç boyunca yazılı görüş verilebilir):** `see text` 
+- **Halkın Katılımı Toplantısı (HKT — ÇED Yönetmeliği m. 9):** `2026-12-24` (`25 days remaining`)
 
 ## 2. AI-Assisted Scientific Synthesis (`gemini-4-hydrogen`)
 
@@ -71,7 +71,7 @@
 
 ## Official Announcement Text
 
-> SİVAS ili HAFİK, ZARA ilcesinde SİVAS il HAFİK, ZARA ilce Tuzlagözü Köyü, Sarıyusuf Köyü ve Topçuyeniköy mevkiinde Barit Maden Türk A.Ş. tarafından yapılması planlanan RN:200902327 (ER:3210868) Numaralı Stronsiyum Tuzu (Selestit) Ocağı Kapasite Artışı projesi ile ilgili olarak Bakanlığımıza sunulan ÇED Başvuru Dosyası Çevresel Etki Değerlendirmesi Yönetmeliği'nin 8. maddesi doğrultusunda incelenmiş ve başvurunun ÇED Genel Formatına uygun hazırlandığı anlaşılmış olup, projeye ilişkin ÇED Süreci başlatılmıştır. Çevresel Etki Değerlendirmesi süreci tamamlanana kadar, süreç ile ilgili her türlü bilgiler ve projeye ilişkin görüş, soru ve öneriler SİVAS Valiliğine (Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü) veya Çevre, Şehircilik ve İklim Değişikliği Bakanlığına gönderilebilir.İlgililere ve kamuoyuna duyurulur.
+> SİVAS ili HAFİK, ZARA ilcesinde SİVAS ili HAFİK, ZARA ilçesi sınırları içerisinde Barit Maden Türk A.Ş. tarafından yapılması planlanan RN:200902327 (ER:3210868) Numaralı Stronsiyum Tuzu (Selestit) Ocağı Kapasite Artışı projesi ile ilgili Çevresel Etki Değerlendirme süreci başlamış ve Çevresel Etki Değerlendirmesi Başvuru Dosyası halkın görüşüne açılmıştır.Söz konusu projeye ilişkin, halkı proje hakkında bilgilendirmek, görüş ve önerilerini almak amacıyla ÇED Yönetmeliğinin 9. maddesi gereğince 24/12/2026 tarihinde Halkın Katılım Toplantısı düzenlenecektir.ÇED Başvuru Dosyasını İncelemek isteyenler Bakanlık Merkezinde veya SİVAS Çevre ve Şehircilik İl Müdürlüklerinde duyuru tarihinden itibaren raporu inceleyerek, zamanlama takvimi içerisinde proje hakkında Bakanlığa veya Valiliğe görüş bildirebilirler. Halkın Katılımı Toplantısı yeri ve saati ile ilgili ÇED İzin Denetim Genel Müdürlüğü ve SİVAS Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğünden bilgi alınabilir. İlgililere ve kamuoyuna duyurulur.
 
 ## Deterministic Baseline & Red-Flag Scan
 

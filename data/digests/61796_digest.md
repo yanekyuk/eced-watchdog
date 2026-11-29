@@ -12,11 +12,11 @@
 | **Owner** | Karayolları 14. Bölge Müdürlüğü |
 | **Consulting Firm** | KOZAÇED ÇEVRE DANIŞMANLIK MÜH.MAD. SAN. VE TİC. LTD. ŞTİ. |
 | **District / Sector** | KARESİ · Ulaşım / Karayolları Projeleri |
-| **Stage / Annex** | `ÇED Süreci Başlayan` · `Ek-2` |
-| **Announcement Date** | `18.11.2026` (uploaded `17/11/2026 09:51:37`) |
+| **Stage / Annex** | `ÇED Gerekli Değil/ÇED Olumlu` · `Ek-2` |
+| **Announcement Date** | `27.11.2026` (uploaded `17/11/2026 09:51:37`) |
 
 **Statutory Deadlines (informational aid — verify with legal counsel):**
-- **Karar öncesi inceleme süreci (ÇED Yönetmeliği m. 8/16; süreç boyunca yazılı görüş verilebilir):** `see text` 
+- **İYUK Madde 20/A iptal davası süresi (30 takvim günü; İYUK 11 süreyi durdurmaz):** `2026-12-27` (`28 days remaining`)
 
 ## 2. AI-Assisted Scientific Synthesis (`gemini-3.5-flash-lite`)
 
@@ -68,7 +68,7 @@
 
 ## Official Announcement Text
 
-> BALIKESİR ili KARESİ,  ilcesinde BALIKESİR ili KARESİ,  ilçesi Km:0+000-10+185 mevkiindeki Karayolları 14. Bölge Müdürlüğü tarafından yapılması planlanan Balıkesir Kuzeybatı Çevre Yolu projesi ile ilgili olarak BALIKESİR Valiliğimize sunulan P.T.D. Dosyası Çevresel Etki Değerlendirmesi Yönetmeliği'nin 16. maddesi doğrultusunda incelenmiş ve projeye ilişkin ÇED Süreci başlamıştır. İlgililere ve kamuoyuna duyurulur.
+> BALIKESİR ili KARESİ,  ilcesinde BALIKESİR ili KARESİ,  ilcesi Km:0+000-10+185 mevkiindeki Karayolları 14. Bölge Müdürlüğü tarafından yapılması planlanan Balıkesir Kuzeybatı Çevre Yolu projesi ile ilgili olarak Bakanlığımıza sunulan PTD Dosyası incelenmiş ve değerlendirilmiştir  ÇED Yönetmeliği'nin 17. maddesi gereğince Balıkesir Kuzeybatı Çevre Yolu projesi'ne Valiliğimizce 'ÇED Olumlu (Kapsam Ek-2)' kararı verilmiştir.
 
 ## Deterministic Baseline & Red-Flag Scan
 

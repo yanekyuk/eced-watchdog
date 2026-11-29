@@ -13,10 +13,10 @@
 | **Consulting Firm** | Mitto Consultancy Danışmanlık A.Ş. |
 | **District / Sector** | MERKEZ · Petrol-Doğalgaz-III. ve IV. Grup Madenler / IV. Grup Madenler |
 | **Stage / Annex** | `ÇED Gerekli Değil/ÇED Olumlu` · `Ek-2` |
-| **Announcement Date** | `19.11.2026` (uploaded `05/05/2026 02:43:56`) |
+| **Announcement Date** | `25.11.2026` (uploaded `05/05/2026 02:43:56`) |
 
 **Statutory Deadlines (informational aid — verify with legal counsel):**
-- **İYUK Madde 20/A iptal davası süresi (30 takvim günü; İYUK 11 süreyi durdurmaz):** `2026-12-19` (`27 days remaining`)
+- **İYUK Madde 20/A iptal davası süresi (30 takvim günü; İYUK 11 süreyi durdurmaz):** `2026-12-25` (`26 days remaining`)
 
 ## 2. AI-Assisted Scientific Synthesis (`gemini-3.5-flash-lite`)
 

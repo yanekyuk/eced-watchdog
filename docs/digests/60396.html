@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>e-ÇED Ön Özet #60396 — ADANA / TUFANBEYLİ</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+:root {
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --surface-subtle: #f2f4f7;
+  --border: #e4e7ec;
+  --border-strong: #cfd5df;
+  --text: #101828;
+  --text-secondary: #344054;
+  --muted: #667085;
+  --accent: #175cd3;
+  --accent-soft: #eff8ff;
+  --red: #b42318;
+  --red-soft: #fef3f2;
+  --red-border: #fecdca;
+  --amber: #b54708;
+  --amber-soft: #fffaeb;
+  --amber-border: #fedf89;
+  --green: #067647;
+  --green-soft: #ecfdf3;
+  --green-border: #abefc6;
+  --violet: #5925dc;
+  --violet-soft: #f4f3ff;
+  --violet-border: #d9d6fe;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f131a;
+    --surface: #161b24;
+    --surface-subtle: #1d2430;
+    --border: #273040;
+    --border-strong: #39465c;
+    --text: #eaedf2;
+    --text-secondary: #c5cdd9;
+    --muted: #8a95a6;
+    --accent: #6cb0ff;
+    --accent-soft: rgba(108, 176, 255, 0.14);
+    --red: #ff857a;
+    --red-soft: rgba(248, 81, 73, 0.13);
+    --red-border: rgba(248, 81, 73, 0.36);
+    --amber: #f0b849;
+    --amber-soft: rgba(210, 153, 34, 0.13);
+    --amber-border: rgba(210, 153, 34, 0.36);
+    --green: #4cc38a;
+    --green-soft: rgba(63, 185, 80, 0.13);
+    --green-border: rgba(63, 185, 80, 0.36);
+    --violet: #bda3ff;
+    --violet-soft: rgba(158, 119, 237, 0.15);
+    --violet-border: rgba(158, 119, 237, 0.38);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f131a;
+  --surface: #161b24;
+  --surface-subtle: #1d2430;
+  --border: #273040;
+  --border-strong: #39465c;
+  --text: #eaedf2;
+  --text-secondary: #c5cdd9;
+  --muted: #8a95a6;
+  --accent: #6cb0ff;
+  --accent-soft: rgba(108, 176, 255, 0.14);
+  --red: #ff857a;
+  --red-soft: rgba(248, 81, 73, 0.13);
+  --red-border: rgba(248, 81, 73, 0.36);
+  --amber: #f0b849;
+  --amber-soft: rgba(210, 153, 34, 0.13);
+  --amber-border: rgba(210, 153, 34, 0.36);
+  --green: #4cc38a;
+  --green-soft: rgba(63, 185, 80, 0.13);
+  --green-border: rgba(63, 185, 80, 0.36);
+  --violet: #bda3ff;
+  --violet-soft: rgba(158, 119, 237, 0.15);
+  --violet-border: rgba(158, 119, 237, 0.38);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Unified Sticky Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+}
+.brand:hover { text-decoration: none; color: var(--accent); }
+.brand-scope {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.nav-link {
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.nav-link:hover { background: var(--surface-subtle); text-decoration: none; color: var(--text); }
+.nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.theme-btn {
+  margin-left: 4px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.79rem;
+  font-weight: 500;
+}
+.theme-btn:hover { border-color: var(--border-strong); color: var(--text); }
+
+/* Layout */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 22px 20px 72px; }
+.wrap.narrow { max-width: 900px; }
+h1 { margin: 0 0 6px; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.02em; }
+h2 { margin: 28px 0 10px; font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.01em; }
+h3 { margin: 16px 0 8px; font-size: 0.96rem; line-height: 1.35; }
+.sub { color: var(--muted); font-size: 0.91rem; margin: 0; }
+
+/* Compact Masthead */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 16px;
+}
+.masthead-left { max-width: 720px; }
+.masthead-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.kpi-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.84rem;
+  color: var(--muted);
+  box-shadow: var(--shadow);
+}
+.kpi-item { display: inline-flex; align-items: baseline; gap: 5px; }
+.kpi-item strong {
+  color: var(--text);
+  font-size: 0.96rem;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-item.accent strong { color: var(--accent); }
+.kpi-item.rev strong { color: var(--violet); }
+.kpi-sep { color: var(--border-strong); user-select: none; }
+
+/* Map Card */
+.map-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.map-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 9px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.map-box.collapsed .map-bar { border-bottom: none; }
+.map-box.collapsed #map { display: none; }
+.map-legend-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+#map { width: 100%; height: 320px; background: var(--surface-subtle); }
+#digest-map { width: 100%; height: 300px; background: var(--surface-subtle); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+/* Streamlined Controls */
+.controls-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.controls-row + .controls-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.advanced-row { display: none; }
+.advanced-row.open { display: flex; }
+input[type="search"], select.filter-select {
+  padding: 7px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.87rem;
+}
+input[type="search"]:focus, select.filter-select:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+input[type="search"] { flex: 1 1 240px; }
+select.filter-select { min-width: 155px; }
+button.pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+button.pill:hover { background: var(--surface-subtle); color: var(--text); }
+button.pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; }
+button.pill.rev-pill.active { background: var(--violet); border-color: var(--violet); }
+.ctrl-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+button.ghost-btn {
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.79rem;
+  font-weight: 500;
+}
+button.ghost-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-subtle); }
+
+/* Calm Two-Tier Cards */
+.list-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.cards { display: flex; flex-direction: column; gap: 10px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.12s;
+}
+.card:hover { border-color: var(--border-strong); }
+.card.urgent-edge { border-left: 3px solid var(--red); }
+.card.ek1 { border-left: 3px solid var(--accent); }
+.card.has-rev { border-left: 3px solid var(--violet); }
+.card.urgent-edge.has-rev { border-left: 3px solid var(--red); }
+
+/* Tier 1: Quiet Metadata Context Row (zero boxes!) */
+.card-ctx {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 0.79rem;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.ctx-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ctx-loc { color: var(--text-secondary); font-weight: 600; }
+.ctx-ek1 { color: var(--accent); font-weight: 600; }
+.ctx-geo { color: var(--green); font-weight: 500; }
+.ctx-sep { color: var(--border-strong); }
+.ctx-right { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.title { font-weight: 650; font-size: 1.01rem; line-height: 1.38; color: var(--text); margin: 0; }
+.title a { color: var(--text); }
+.title a:hover { color: var(--accent); text-decoration: none; }
+.owner-line { font-size: 0.82rem; color: var(--muted); margin: 3px 0 0; }
+
+/* Tier 2: Signal Pills (Status, Clock, Findings, Revision ONLY) */
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.badge.urgent { background: var(--red-soft); border-color: var(--red-border); color: var(--red); font-weight: 600; }
+.badge.warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); font-weight: 600; }
+.badge.ok { background: var(--green-soft); border-color: var(--green-border); color: var(--green); font-weight: 600; }
+.badge.info { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+.badge.rev { background: var(--violet-soft); border-color: var(--violet-border); color: var(--violet); font-weight: 600; }
+.badge.muted { color: var(--muted); }
+
+/* Calm 2-line Clamped Summary */
+.summary-clamp {
+  margin: 9px 0 0;
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.52;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.summary-clamp.muted { color: var(--muted); }
+
+.rev-inline {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--violet-soft);
+  border: 1px solid var(--violet-border);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.rev-inline strong { color: var(--violet); }
+
+/* Quiet Action Row */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: 0.82rem;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.81rem;
+}
+.btn-primary:hover { text-decoration: none; filter: brightness(1.06); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.81rem;
+  cursor: pointer;
+}
+.btn-secondary:hover { text-decoration: none; border-color: var(--border-strong); color: var(--text); }
+.quiet-link { color: var(--muted); font-weight: 500; }
+.quiet-link:hover { color: var(--accent); }
+
+/* Pagination Bar */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.pager button {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pager button:hover { border-color: var(--accent); color: var(--accent); }
+.pager .pager-all {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Digest & Guide Tables, Accordions, Callouts */
+table.kv {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.88rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+table.kv th, table.kv td {
+  border-bottom: 1px solid var(--border);
+  padding: 9px 13px;
+  text-align: left;
+  vertical-align: top;
+}
+table.kv tr:last-child th, table.kv tr:last-child td { border-bottom: none; }
+table.kv th { width: 240px; background: var(--surface-subtle); color: var(--text); font-weight: 600; }
+table.data-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.84rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+table.data-tbl th, table.data-tbl td {
+  border-bottom: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+table.data-tbl th { background: var(--surface-subtle); font-weight: 600; color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; }
+table.data-tbl tr:last-child td { border-bottom: none; }
+code {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.84em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-subtle);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+}
+.callout {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin: 14px 0;
+}
+.callout.rev { background: var(--violet-soft); border-color: var(--violet-border); }
+details.accordion {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 10px 0;
+  overflow: hidden;
+}
+details.accordion summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+}
+details.accordion summary::-webkit-details-marker { display: none; }
+details.accordion summary::after {
+  content: "+";
+  font-size: 1.1rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+details.accordion[open] summary::after { content: "−"; }
+details.accordion[open] summary { border-bottom: 1px solid var(--border); background: var(--surface-subtle); }
+.accordion-body { padding: 14px 16px; }
+.timeline {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0 0 0 18px;
+  border-left: 2px solid var(--border-strong);
+}
+.timeline li { position: relative; margin: 0 0 9px; padding-left: 8px; font-size: 0.86rem; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+.hit { margin: 8px 0; font-size: 0.87rem; line-height: 1.55; }
+.pno { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.notice {
+  margin-top: 32px;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.toc-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 20px; }
+.toc-pills a {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.81rem;
+  font-weight: 500;
+}
+.toc-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin: 14px 0 22px;
+}
+.step-num {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+pre.template-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.leaflet-popup-content { color: #101828; font-size: 0.84rem; line-height: 1.45; }
+/* Calm muted editorial map styling on free OSM tiles (markers on overlay-pane stay full color) */
+.leaflet-tile-pane {
+  filter: saturate(0.32) contrast(0.96) brightness(1.03);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) saturate(0.32) brightness(0.88) contrast(0.94);
+  }
+}
+:root[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) saturate(0.32) brightness(0.88) contrast(0.94);
+}
+@media (max-width: 700px) {
+  table.kv th { width: 140px; }
+  #map { height: 270px; }
+  .topbar-inner { padding: 9px 14px; }
+  .wrap { padding: 16px 14px 54px; }
+}
+@media print {
+  .topbar, .no-print, #digest-map, .map-box { display: none !important; }
+  body { background: #ffffff; color: #000000; font-size: 11pt; }
+  .card, table.kv, table.data-tbl, details.accordion { box-shadow: none; break-inside: avoid; }
+  details.accordion { border: 1px solid #ccc; }
+  a { color: #000000; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+      <span>Türkiye e-ÇED İzleme</span>
+      <span class="brand-scope">81 İl</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link " href="../index.html">Duyurular</a>
+      <a class="nav-link " href="../rehber.html">Kullanım Rehberi</a>
+      <a class="nav-link" href="../feed.xml">RSS</a>
+      <a class="nav-link" href="https://eced-duyuru.csb.gov.tr/eced-prod/duyurular.xhtml" target="_blank" rel="noopener">Resmi e-ÇED ↗</a>
+      <button id="theme-toggle" class="theme-btn" type="button">Tema</button>
+    </div>
+  </div>
+</nav>
+<div class="wrap narrow">
+  <header style="margin-bottom:16px;">
+    <div class="card-ctx no-print" style="margin-bottom:8px;">
+      <span><a href="../index.html">← Duyurulara dön</a> · <strong>ADANA / TUFANBEYLİ</strong> · Ek-1 · Enerji</span>
+      <span><code>#60396</code> · 27.11.2026</span>
+    </div>
+    <h1>Off-Grid Güneş Enerji Santrali (63,01 ha - 30 MW) ve Batarya Depolama Sistemi (40 MWh)</h1>
+    <p class="sub">ENERJİSA ENERJİ ÜRETİM A.Ş.</p>
+    <div class="badges" style="margin-top:10px;">
+      <span class="badge">Nihai Karar</span>
+      <span class="badge warn">Madde 14 Askı · 8 gün kaldı (2026-12-07)</span>
+      
+      
+    </div>
+    <div class="actions no-print" style="border-top:none;padding-top:4px;">
+      <a class="btn-primary" href="http://eced.csb.gov.tr/jsp/dosya/dosyaGoster.htm?tempAd=sign4363872504443895125.pdf&amp;orjinalAd=60396_Son_Sekli_Verilen_Rapor.pdf&amp;yuklemeTarihi=2026-11-23" target="_blank" rel="noopener">Resmi PDF Dosyası ↗</a>
+      <a class="btn-secondary" href="http://eced.csb.gov.tr/jsp/ek1/60396" target="_blank" rel="noopener">e-ÇED Portal Kaydı ↗</a>
+      <a class="btn-secondary" href="60396.md">Markdown (.md)</a>
+      <button type="button" class="btn-secondary" onclick="window.print()">Yazdır / PDF</button>
+    </div>
+  </header>
+
+  <table class="kv">
+    <tr><th>Hazırlayan Kuruluş</th><td>ENVA ÇEVRE MÜH. MÜŞ. LTD. ŞTİ.</td></tr>
+    <tr><th>Sektör / Alt Sektör</th><td>Enerji / Güneş Enerji Santralleri</td></tr>
+    <tr><th>Duyuru ve Yükleme</th><td>Duyuru: <code>27.11.2026</code> · Yükleme: <code>01/07/2026 09:41:17</code></td></tr>
+    <tr><th>PDF Kapsamı</th><td>98.86 MB · 675 sayfa (595 metin / 80 taranmış) · <a href="https://www.openstreetmap.org/?mlat=38.17185&amp;mlon=36.25864#map=12/38.17185/36.25864" target="_blank" rel="noopener">OpenStreetMap ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=38.17185,36.25864" target="_blank" rel="noopener">Google Haritalar ↗</a></td></tr>
+  </table>
+
+  <div class="card" style="padding:11px 15px;margin:14px 0;font-size:0.84rem;color:var(--text-secondary);"><span class="badge ok">v1 Arşivlendi</span> &nbsp;SHA-256: <code>b84cd2310f631460…</code> · Yükleme: <code>2026-11-23</code> · <span style="color:var(--muted);">Rapor değiştirilirse sürümler arası fark (v1→v2) otomatik kaydedilir.</span></div>
+
+  
+  <h2>Bilimsel Ön Değerlendirme <span class="badge">gemini-4-hydrogen</span></h2>
+  <p class="sub">Resmi PDF'ten seçilen 21 sayfa (s.1, s.2, s.3, s.4, s.5, s.6, s.7, s.8, s.9, s.10, s.11, s.12, s.13, s.14, s.17, s.18, s.26, s.29, s.31, s.32, s.35) üzerinden üretilmiştir; her bulguyu <code>[s. N]</code> kaynağından doğrulayınız.</p>
+  <section class="card ek1" style="margin-top:10px;">
+    <p style="margin-top:0;"><strong>Özet:</strong> Enerjisa Enerji Üretim A.Ş. tarafından Adana ili, Tufanbeyli ilçesi, Kayarcık Mahallesi sınırlarındaki 85331 sicil numaralı linyit işletme ruhsat sahası içerisinde 63,01 hektarlık alanda 30 MWe (33,138720 MWp DC) kurulu gücünde Off-Grid Güneş Enerji Santrali ve 40 MWh kapasiteli Lityum-Demir-Fosfat (LFP) Batarya Depolama Sistemi kurulması planlanmaktadır. Proje, mevcut Tufanbeyli Termik Santrali&#x27;ne yıllık 6,3 milyon ton linyit sağlayan madencilik faaliyetlerinde elektrikli ekskavatör ve kamyonlara geçiş nedeniyle artacak elektrik ihtiyacını şebekeden tamamen bağımsız (off-grid) olarak karşılamayı amaçlamaktadır. 438.000.000 TL bedelli yatırım, ÇED Yönetmeliği Ek-1 Liste Madde 43-a kapsamında yer almakta olup 1/100.000 ölçekli Mersin-Adana Çevre Düzeni Planı&#x27;nda &#x27;Tarım Arazisi&#x27; lejantında ve kadastroda &#x27;tarla&#x27; vasfındaki parseller üzerinde konumlanmaktadır. Başlıca hukuki ve çevresel tartışma noktaları; Çevre Düzeni Planı hükmünün 5403 sayılı Kanun kapsamında tarım dışı kullanım iznini zorunlu kılmasına karşın raporda bu izne ihtiyaç bulunmadığının ileri sürülmesi, maden hukuku kapsamında &#x27;geçici tesis&#x27; niteliği ile 3194 sayılı İmar Kanunu kapsamındaki planlama sürecinin uyumu ve sahadaki mevcut termik santral ile yardımcı kaynak GES projesiyle birlikte kümülatif etkilerin değerlendirilmesidir.</p>
+    <details style="margin-top:10px;font-size:0.85rem;color:var(--muted);"><summary style="cursor:pointer;">English summary</summary><p style="margin:6px 0 0;">Enerjisa Enerji Üretim A.Ş. proposes to construct and operate a 30 MWe (33.138720 MWp DC) off-grid solar power plant covering 63.01 hectares alongside a 40 MWh lithium-iron-phosphate (LFP) battery energy storage system within lignite mining license area No. 85331 in Kayarcık Neighborhood, Tufanbeyli District, Adana Province. The 438,000,000 TL project falls under Annex-1 (Article 43-a) of the Turkish EIA Regulation and is designed solely to supply off-grid electricity for transitioning excavators and haul trucks to electric power at the Tufanbeyli Thermal Power Plant lignite mine, which produces 6.3 million tonnes of lignite annually. Although the site lies on parcels classified as arable &#x27;tarla&#x27; land in the cadastre and designated as &#x27;Agricultural Land&#x27; on the 1/100,000-scale Mersin-Adana Environmental Plan, the filing claims that no non-agricultural land-use permit under Soil Protection Law No. 5403 is required because the parcels sit within a previously expropriated coal mining polygon. Key technical and legal stakes include this direct tension over Law No. 5403 permitting, the alignment between temporary mining-facility status and municipal zoning plans, and cumulative ecological and hydrological impacts alongside the active thermal plant and a previously approved auxiliary solar project.</p></details>
+    <div class="badges" style="margin-top:10px;">
+      <span class="badge">Saha: Karışık veya yöntemi belirsiz</span>
+      <span class="badge">Mevsimsellik: Belirsiz</span>
+      <span class="badge">Kümülatif: Eksik veya tespit edilemedi</span>
+    </div>
+    <p class="sub" style="margin-top:10px;color:var(--text-secondary);"><strong>Zeytinlik ve Korunan Alanlar:</strong> Alıntılanan sayfalarda 3573 sayılı Zeytincilik Kanunu kapsamında zeytinlik alanlara ilişkin bir veriye rastlanmamış olup proje alanında orman (6831 sayılı Kanun), mera (4342 sayılı Kanun), Özel Çevre Koruma Bölgesi, kültürel miras ve Yaban Hayatı Geliştirme Sahası bulunmadığı beyan edilmektedir [s. 29]. Buna karşılık Şekiller Dizini&#x27;nde en yakın orman alanının (s. 81), korunan alanların (s. 83) ve Hançer Deresi Yaban Hayatı Geliştirme Sahası ile Obruk Şelalesi Tabiat Parkı&#x27;na konumun (s. 131) haritalandırıldığı görülmektedir [s. 11].<br/>Raporun Tablolar ve Şekiller Dizini, flora listesinin literatür (L) ve gözlem (G) kodlarıyla oluşturulduğunu, fauna tablolarının ise &#x27;bulunabileceği değerlendirilen&#x27; türleri içerdiğini ve yakın alandan IUCN VU statüsündeki Testudo graeca fotoğrafı ile arazi fotoğraflarına yer verildiğini göstermektedir [s. 8, 11]. Ancak Bölüm II kapsamındaki hidroloji, toprak, flora-fauna ve mevcut kirlilik yükü sayfaları (s. 60-140) ile Bölüm IV Kümülatif ÇED sayfaları alıntılanan kesitte bulunmadığından arazi çalışmalarının kaç mevsimi kapsadığı ve kümülatif etkilerin nicel olarak incelenip incelenmediği doğrulanamamaktadır [s. 4, 8, 11]. Mevcut kesitte kümülatif değerlendirme yalnızca inşaat ve işletme aşamasında mevcut termik santral ile yardımcı kaynak GES personelinin evsel atık ve atıksu yükü varsayımıyla sınırlı tutulmuştur [s. 17, 35].</p>
+  </section>
+  <h3>Danıştay Ölçütlerine Göre Bilimsel ve Hukuki Bulgular</h3><section class="card"><div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">5403 / Orman / Korunan Alan</span> <strong>Çevre Düzeni Planı 8.38.3 hükmü ile 5403 sayılı Kanun izninden muafiyet iddiası arasındaki çelişki</strong> <span class="pno">[s. 26, s. 29]</span> — Raporda, proje alanının 1/100.000 ölçekli Mersin-Adana Planlama Bölgesi Çevre Düzeni Planı&#x27;nda &#x27;Tarım Arazisi&#x27; kullanımında kaldığı belirtilerek Plan Hükmü 8.38.3 uyarınca 5403 sayılı Kanun kapsamındaki tarım arazilerinde &#x27;tarım dışı amaçla kullanım izni&#x27; alınmasının zorunlu olduğu açıkça aktarılmıştır [s. 26]. Buna rağmen yer alternatifleri bölümünde parsellerin tapu vasfının &#x27;tarla&#x27; olduğu tespit edildikten sonra, alanın kamulaştırması tamamlanmış &#x27;Kömür Sahası Poligon-II&#x27; sınırlarında kalması gerekçe gösterilerek 5403 sayılı Kanun kapsamında ilave izin alınmasına ihtiyaç bulunmadığı ileri sürülmüştür [s. 29]. Alıntılanan sayfalarda İl Tarım ve Orman Müdürlüğü&#x27;nün bu projeye özgü alınmış bir 5403 izni veya muafiyet görüşü yer almadığından, ÇDP plan hükmüne ve 5403 sayılı Kanun&#x27;a aykırı olarak tarım dışı kullanım izni olmaksızın enerji tesisi kurulması doğrudan Danıştay iptal ölçütü niteliğinde hukuki risk taşımaktadır [s. 26, 29].</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">5403 / Orman / Korunan Alan</span> <strong>3213 sayılı Kanun kapsamında &#x27;geçici tesis&#x27; statüsü ile ÇDP/imar planı hükümleri arasındaki uyumsuzluk</strong> <span class="pno">[s. 14, s. 26]</span> — MAPEG tarafından proje, 85331 sicil numaralı linyit ruhsat sahası içinde &#x27;geçici tesis&#x27; olarak değerlendirilmiş ve ruhsat hukuku bitiminden itibaren 1 yıl içinde sahadan kaldırılacağı taahhüt edilmiştir [s. 14]. EPDK görüşünde tesis &#x27;off-grid lisanssız elektrik üretim tesisi&#x27; olarak tanımlanırken, raporda atıf yapılan ÇDP 8.38.3 plan hükmü EPDK lisansı kapsamında hazırlanacak 1/5.000 ve 1/1.000 ölçekli imar planlarını öngörmekte ve ÇED sonrasında alt ölçekli imar planı revizyonları için başvurulacağı belirtilmektedir [s. 14, 26]. Maden sahası içi geçici tesis statüsü ile lisanssız üretim ve kalıcı ölçekli imar planı zorunluluğu arasındaki hukuki çerçevenin bilirkişi ve idarece netleştirilmesi gerekmektedir [s. 14, 26].</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Kümülatif Etki</span> <strong>Termik santral, linyit ocağı ve henüz başlamamış yardımcı kaynak GES ile kümülatif etki belirsizliği</strong> <span class="pno">[s. 14, s. 17, s. 35]</span> — Aynı işletme kompleksi bünyesinde halihazırda yıllık 6,3 milyon ton linyit üreten Tufanbeyli Termik Santrali, bu santrale ait birden fazla ÇED kararı ve ayrıca ÇED Olumlu kararı alınmış ancak inşaatına henüz başlanmamış başka bir &#x27;yardımcı kaynak GES&#x27; projesi bulunmaktadır [s. 14, 35]. Alıntılanan sayfalarda kümülatif değerlendirme yalnızca tüm çalışanların aynı anda sahada bulunacağı varsayımıyla evsel atıksu ve katı atık oluşumu üzerinden yapılmıştır [s. 17, 35]. 63,01 hektarlık yeni yüzey kaplaması, tozuma, yüzey akışı ve habitat parçalanması yönünden diğer tesislerle kümülatif ekolojik ve hidrolojik etkiler sunulan kesitte yer almamaktadır [s. 14, 17, 35].</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Su / Hidrojeoloji</span> <strong>Taşkın, dere yatakları ve su temini verilerinin kesit dışında kalması ve DSİ sorumluluk reddi</strong> <span class="pno">[s. 8, s. 9, s. 17, s. 18, s. 35]</span> — Raporda 2006/27 sayılı Dere Yatakları ve Taşkınlar Genelgesi hükümlerine uyulacağı belirtilmekle birlikte taşkın zararlarından DSİ&#x27;nin sorumlu tutulmayacağı beyan edilmektedir [s. 18]. Ayrıca inşaat aşamasında tozumanın önlenmesi için kısa süreli ve sınırlı miktarda su kullanılacağı, panel temizliğinde ise piyasadan temin edilecek deiyonize saf su kullanılacağı ifade edilmektedir [s. 17, 35]. Ancak Tablo 11-14, Tablo 52, Tablo 65 ve DSİ kurum görüşü alıntılanan sayfalarda bulunmadığından mikro havza drenajı, kuru dere yataklarının korunması ve gerçek su bilançosunun keşif aşamasında doğrulanması gerekmektedir [s. 8, 9, 17, 18].</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Flora / Fauna &amp; Mevsimsellik</span> <strong>Korunan alanlar ve hassas türler (Testudo graeca) için arazi envanteri verilerinin incelenememesi</strong> <span class="pno">[s. 4, s. 8, s. 11]</span> — Raporun dizin bölümlerinde proje alanı ve yakın çevresi için literatür (L) ve gözlem (G) kodlu floristik liste (Tablo 23), &#x27;bulunabileceği değerlendirilen&#x27; fauna tabloları (Tablo 25-27), yakın alandan IUCN VU statüsünde Testudo graeca fotoğrafı (Şekil 70) ve Hançer Deresi Yaban Hayatı Geliştirme Sahası ile Obruk Şelalesi Tabiat Parkı konum haritası (Şekil 75) bulunduğu görülmektedir [s. 8, 11]. İlgili sayfalar (s. 83-131) sunulan kesitte yer almadığından mevsimsel arazi çalışmalarının yeterliliği ve korunan alanlara gerçek mesafe ile ekolojik etkiler bilirkişi incelemesini gerektirmektedir [s. 4, 8, 11].</div>
+<div class="hit"><span class="badge muted">DÜŞÜK</span> <span class="badge">Ölçüm / İç Tutarlılık</span> <strong>Kazı-sıyırma gerekmediği beyanı ile eski maden poligonu zemin koşulları ve LFP batarya güvenliği</strong> <span class="pno">[s. 9, s. 11, s. 18, s. 29]</span> — Yer seçimi gerekçesinde alanın &#x27;kazı-sıyırma çalışması gerektirmemesi&#x27; öne çıkarılmıştır [s. 29]. Buna karşın saha &#x27;Kömür Sahası Poligon-II&#x27; içerisinde yer almakta olup Şekil 64 &#x27;Geçmiş alan kullanımının izlerini taşıyan yüzeyler&#x27; olarak adlandırılmakta, ayrıca 40 MWh LFP batarya depolama üniteleri ile sismik tasarım spektrumları (Şekil 79-80) ve yangın güvenliği (Tablo 62) teknik bölümlere bırakılmaktadır [s. 9, 11, 18, 29]. Dolgu/açık maden sahası üzerindeki zemin stabilitesi ile batarya termal kaçak yangın suyunun bertarafı hususları detaylı teknik bölümlerden teyit edilmelidir [s. 9, 11, 18, 29].</div></section>
+  <h3>Öne Çıkan Sayısal Bulgular</h3><table class="kv"><tr><th>Proje Alanı ve Kurulu Güç</th><td>63,01 ha; 30 MWe inverter çıkış gücü (33,138720 MWp DC) ve 40 MWh batarya depolama <span class="pno">[s. 14]</span></td></tr>
+<tr><th>Proje Bedeli</th><td>438.000.000 TL <span class="pno">[s. 2]</span></td></tr>
+<tr><th>ÇED Kapsamı</th><td>Ek-1 Listesi Madde 43-a (25 ha ve üzeri arazi GES) ve 35.12.00 NACE kodu <span class="pno">[s. 2]</span></td></tr>
+<tr><th>Mevcut Linyit Üretimi</th><td>Tufanbeyli Termik Santrali için yıllık 6,3 milyon ton linyit (85331 sicil nolu ruhsat sahası) <span class="pno">[s. 14]</span></td></tr>
+<tr><th>Batarya Teknolojisi ve Atık Kodu</th><td>Lityum-demir-fosfat (LiFePO4 / LFP); atık kodu 16 06 05 <span class="pno">[s. 18]</span></td></tr>
+<tr><th>Çevre Düzeni Planı Kullanımı</th><td>1/100.000 Mersin-Adana Planlama Bölgesi ÇDP L36 paftasında &#x27;Tarım Arazisi&#x27; <span class="pno">[s. 26]</span></td></tr>
+<tr><th>En Yakın Devlet Karayolu</th><td>Sivas-Adana (D815) Karayolu, proje alanının 4.735 m kuzeybatısında <span class="pno">[s. 35]</span></td></tr>
+<tr><th>İnşaat Süresi ve İstihdam</th><td>1 yıl (12 ay/yıl, 26 gün/ay, 8 saat/gün gündüz çalışma), 25 personel <span class="pno">[s. 35]</span></td></tr>
+<tr><th>İşletme Süresi ve İstihdam</th><td>365 gün/yıl, 24 saat (3 vardiya), 2 personel <span class="pno">[s. 35]</span></td></tr>
+<tr><th>Mevcut ve Yardımcı Tesis Personeli</th><td>Termik santralde yaklaşık 336 kişi; yardımcı kaynak GES projesinde 45 inşaat ve 10 işletme personeli <span class="pno">[s. 35]</span></td></tr></table>
+  <h3>Kurum Görüşleri (DSİ / İl Tarım / OGM / MAPEG)</h3><section class="card"><p style="margin:0;font-size:0.89rem;">Sunulan sayfalarda yalnızca iki kurum görüşü özetlenmiştir: (1) Enerji ve Tabii Kaynaklar Bakanlığı MAPEG Enerji Hammaddeleri Dairesi Başkanlığı&#x27;nın 24.09.2024 tarih ve 2024450433 sayılı görüşüyle, 85331 sicil numaralı IV. grup (linyit) işletme ruhsat sahasında madencilik faaliyetlerinin elektrik ihtiyacı için kurulacak GES ve BDS&#x27;nin 3213 sayılı Kanun kapsamında &#x27;geçici tesis&#x27; olarak uygun bulunduğu belirtilmiştir [s. 14]; (2) EPDK Elektrik Piyasası Dairesi Başkanlığı&#x27;nın 08.03.2026 tarih ve 1030156 sayılı görüşüyle, şebekeden tamamen bağımsız off-grid lisanssız elektrik üretim tesisi ve bütünleşik BDS kurulmasında sakınca görülmediği bildirilmiştir [s. 14]. Mevcut termik santrale ait Sıfır Atık Belgesi, 2023-06 Nolu Geçici Atık Depolama İzni, Atık Yönetim Planı onayı ile YAS kuyu kullanma izin belgeleri ve atıksu arıtma çevre iznine atıf yapılmaktadır [s. 17, 18]. Buna karşılık İl Tarım ve Orman Müdürlüğü (5403 sayılı Kanun/tarla parselleri ve ÇDP Tarım Arazisi lejantı), DSİ, OGM ve DKMP görüşleri alıntılanan sayfalarda yer almamaktadır [s. 14, 26, 29].</p></section>
+  <h3>Bağlantılı Diğer İdari İzin ve Plan Süreçleri</h3><section class="card"><div class="badges" style="margin-top:0;"><span class="badge rev">5403 sayılı Toprak Koruma ve Arazi Kullanımı Kanunu Kapsamında Tarım Dışı Amaçla Kullanım İzni (ÇDP 8.38.3 hükmü gereği zorunluluğa karşın raporda alınmayacağı beyan edildiğinden öncelikli takip edilmelidir)</span> <span class="badge rev">1/5.000 Ölçekli Nazım İmar Planı, 1/1.000 Ölçekli Uygulama İmar Planı Onayları ve Yapı Ruhsatı (ÇDP 8.38.3 uyarınca ÇED sonrası süreci)</span> <span class="badge rev">MAPEG 85331 Sicil Nolu Ruhsat Sahası Geçici Tesis İzni ve Ruhsat Süresi/Temdit İşlemleri</span> <span class="badge rev">EPDK Off-Grid Lisanssız Üretim ve Bütünleşik Batarya Depolama Şebeke Bildirimi ve Kabul İşlemleri</span></div><p class="sub" style="margin-top:8px;">Projenin sektörü ve kapsamı gereği ÇED sürecine paralel yürüyebilecek diğer ruhsat, lisans veya imar/plan işlemleri.</p></section>
+  <h3>Keşif ve Bilirkişi Heyeti İçin Önerilen Uzmanlık Alanları</h3><section class="card"><div class="badges" style="margin-top:0;"><span class="badge info">Şehir ve Bölge Plancısı</span> <span class="badge info">Ziraat Mühendisi (Toprak Koruma ve Arazi Kullanımı / 5403 sayılı Kanun)</span> <span class="badge info">Çevre Mühendisi</span> <span class="badge info">Hidrojeoloji / İnşaat Mühendisi (Su Kaynakları ve Taşkın)</span> <span class="badge info">Biyolog (Flora-Fauna ve Ekoloji)</span> <span class="badge info">Maden / Jeoloji Mühendisi (Geoteknik ve Ruhsat Sahası Stabilitesi)</span> <span class="badge info">Elektrik Mühendisi (GES ve Batarya Depolama Güvenliği)</span></div><p class="sub" style="margin-top:8px;">Bilirkişi heyetinin tek sayıda uzmandan oluşması, proje niteliğine uygun tüm disiplinleri içermesi ve plan kararlarıyla ilişkili davalarda Şehir ve Bölge Plancısına yer verilmesi gerekmektedir.</p></section>
+  <div class="section-head-row" style="margin-top:16px;"><h3 style="margin:0;">HKT Tutanakları ve Bilirkişi İçin Taslak Teknik Sorular</h3><button type="button" class="btn-secondary no-print" id="copy-qs-btn">Soruları Kopyala</button></div><section class="card" style="margin-top:8px;"><ul style="margin:0;padding-left:20px;"><li>Proje alanı 1/100.000 ölçekli Mersin-Adana Çevre Düzeni Planı&#x27;nda &#x27;Tarım Arazisi&#x27; olarak gösterildiği ve kadastroda &#x27;tarla&#x27; vasfında kaldığı halde, Plan Hükmü 8.38.3&#x27;te açıkça zorunlu tutulan 5403 sayılı Kanun kapsamında &#x27;tarım dışı amaçla kullanım izni&#x27; neden alınmamaktadır ve Ek-5&#x27;te bu GES/BDS projesine özgü güncel İl Tarım ve Orman Müdürlüğü olumlu görüşü bulunmakta mıdır? <span class="pno">[s. 26, s. 29]</span></li>
+<li>MAPEG görüşünde tesisin 3213 sayılı Maden Kanunu kapsamında &#x27;geçici tesis&#x27; sayıldığı ve EPDK görüşünde &#x27;off-grid lisanssız üretim tesisi&#x27; olarak tanımlandığı dikkate alındığında, ÇDP 8.38.3 hükmünde öngörülen &#x27;EPDK lisansı kapsamında 1/5.000 ve 1/1.000 ölçekli imar planı&#x27; süreci bu geçici tesis statüsüyle hukuken ve şehircilik ilkeleri açısından nasıl bağdaştırılmaktadır? <span class="pno">[s. 14, s. 26]</span></li>
+<li>Mevcut Tufanbeyli Termik Santrali, yıllık 6,3 milyon tonluk linyit işletmesi ve ÇED Olumlu kararı alınmış ancak inşaatına başlanmamış &#x27;yardımcı kaynak GES&#x27; projesiyle birlikte yalnızca personel atıkları dışındaki arazi örtüsü kaybı, tozuma, yüzey akışı ve habitat parçalanmasına ilişkin kümülatif etkiler hangi nicel modellerle değerlendirilmiştir? <span class="pno">[s. 14, s. 17, s. 35]</span></li>
+<li>Proje sahasının &#x27;Kömür Sahası Poligon-II&#x27; içinde kalmasına rağmen &#x27;kazı-sıyırma çalışması gerektirmemesi&#x27; beyanı, geçmiş madencilik faaliyetlerinin izlerini taşıyan yüzeylerdeki zemin stabilitesi, taşkın/dere yatağı drenajı ve 40 MWh LFP batarya ünitelerinin olası termal kaçak yangınında oluşacak söndürme suyunun sızdırmaz toplanmasıyla nasıl uyumludur? <span class="pno">[s. 11, s. 17, s. 18, s. 29]</span></li>
+<li>İçindekiler ve Şekiller/Tablolar Dizini&#x27;nde yer alan flora-fauna arazi çalışmaları ile yakın alandaki IUCN VU statüsündeki Testudo graeca kaydı, Hançer Deresi Yaban Hayatı Geliştirme Sahası ve Obruk Şelalesi Tabiat Parkı açısından arazi gözlemleri hangi mevsimlerde yapılmıştır ve koruma mesafeleri nelerdir? <span class="pno">[s. 4, s. 8, s. 11]</span></li></ul><textarea id="qs-plain" style="display:none;">1. Proje alanı 1/100.000 ölçekli Mersin-Adana Çevre Düzeni Planı&#x27;nda &#x27;Tarım Arazisi&#x27; olarak gösterildiği ve kadastroda &#x27;tarla&#x27; vasfında kaldığı halde, Plan Hükmü 8.38.3&#x27;te açıkça zorunlu tutulan 5403 sayılı Kanun kapsamında &#x27;tarım dışı amaçla kullanım izni&#x27; neden alınmamaktadır ve Ek-5&#x27;te bu GES/BDS projesine özgü güncel İl Tarım ve Orman Müdürlüğü olumlu görüşü bulunmakta mıdır? [s. 26, s. 29]
+2. MAPEG görüşünde tesisin 3213 sayılı Maden Kanunu kapsamında &#x27;geçici tesis&#x27; sayıldığı ve EPDK görüşünde &#x27;off-grid lisanssız üretim tesisi&#x27; olarak tanımlandığı dikkate alındığında, ÇDP 8.38.3 hükmünde öngörülen &#x27;EPDK lisansı kapsamında 1/5.000 ve 1/1.000 ölçekli imar planı&#x27; süreci bu geçici tesis statüsüyle hukuken ve şehircilik ilkeleri açısından nasıl bağdaştırılmaktadır? [s. 14, s. 26]
+3. Mevcut Tufanbeyli Termik Santrali, yıllık 6,3 milyon tonluk linyit işletmesi ve ÇED Olumlu kararı alınmış ancak inşaatına başlanmamış &#x27;yardımcı kaynak GES&#x27; projesiyle birlikte yalnızca personel atıkları dışındaki arazi örtüsü kaybı, tozuma, yüzey akışı ve habitat parçalanmasına ilişkin kümülatif etkiler hangi nicel modellerle değerlendirilmiştir? [s. 14, s. 17, s. 35]
+4. Proje sahasının &#x27;Kömür Sahası Poligon-II&#x27; içinde kalmasına rağmen &#x27;kazı-sıyırma çalışması gerektirmemesi&#x27; beyanı, geçmiş madencilik faaliyetlerinin izlerini taşıyan yüzeylerdeki zemin stabilitesi, taşkın/dere yatağı drenajı ve 40 MWh LFP batarya ünitelerinin olası termal kaçak yangınında oluşacak söndürme suyunun sızdırmaz toplanmasıyla nasıl uyumludur? [s. 11, s. 17, s. 18, s. 29]
+5. İçindekiler ve Şekiller/Tablolar Dizini&#x27;nde yer alan flora-fauna arazi çalışmaları ile yakın alandaki IUCN VU statüsündeki Testudo graeca kaydı, Hançer Deresi Yaban Hayatı Geliştirme Sahası ve Obruk Şelalesi Tabiat Parkı açısından arazi gözlemleri hangi mevsimlerde yapılmıştır ve koruma mesafeleri nelerdir? [s. 4, s. 8, s. 11]</textarea></section>
+  <p class="sub" style="margin-top:10px;"><em>İnceleme sınırları:</em> Toplam 675 sayfalık Nihai ÇED Raporunun (595 metin, 80 taranmış/görüntü sayfası) yalnızca 21 sayfası (s. 1-14, 17-18, 26, 29, 31-32, 35) bu incelemeye esas alınabilmiştir. Özellikle en yakın yerleşim yeri mesafeleri (s. 24), jeoloji-depremsellik ve hidrojeoloji bölümleri (s. 45-75), toprak, tarım, orman, korunan alanlar ile flora-fauna bölümleri (s. 76-131), gürültü/toz/ulaşım/batarya yangın güvenliği ve atıksu tabloları (s. 145-231), Bölüm IV Kümülatif ÇED, Bölüm V İzleme-Taahhütler ve Ek-5 kurum görüşleri (DSİ, İl Tarım vb.) alıntılanan kesit dışında kaldığından doğrudan doğrulanamamıştır.</p>
+
+
+  <h2>Konum Haritası ve 3 km Çevre Taraması</h2>
+  <div class="map-box">
+    <div id="digest-map"></div>
+    <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (80 nokta, datum: UTM-Z37/ED50, sayfa: s.81, s.84, s.263, s.264, s.265).</span></div>
+  </div>
+  
+
+  <h2>Ham Kayıt ve Derin Teknik Ekler</h2>
+  <details class="accordion">
+    <summary>Resmi Duyuru Metni (Bakanlık İlanı)</summary>
+    <div class="accordion-body"><blockquote>ADANA ili TUFANBEYLİ,  ilcesinde ADANA İli TUFANBEYLİ,  ilcesinde ENERJİSA ENERJİ ÜRETİM A.Ş.tarafından yapılması planlanan Off-Grid Güneş Enerji Santrali (63,01 ha - 30 MW) ve Batarya Depolama Sistemi (40 MWh) projesi ile ilgili olarak hazırlanan ÇED Raporu , İnceleme ve Değerlendirme Komisyonu (İDK) tarafından incelenerek son şekli verilmiş olup, söz konusu rapor halkın görüş ve önerilerini almak üzere ÇED Yönetmeliği&#x27;nin 14.Maddesi (1) no&#x27;lu bendi kapsamında Bakanlıkta ve Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü&#x27;nde on (10) takvim günü görüşe açılmıştır. Bakanlığa/Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü&#x27;ne iletilen görüşler projeyle ilgili karar alma sürecinde dikkate alınacaktır. Görüş ve öneriler için bu süreç içerisinde Çevre, Şehircilik ve İklim Değişikliği Bakanlığı&#x27;na veya ADANA Çevre ve Şehircilik İl Müdürlüklerine müracaat edilebilir. İlgililere ve kamuoyuna duyurulur.</blockquote></div>
+  </details>
+  <details class="accordion">
+    <summary>Otomatik Metin Taraması (9 Deterministik Kontrol)</summary>
+    <div class="accordion-body">
+      <table class="kv" style="margin-top:0;"><tr><th>Saha veya arazi çalışması ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Literatür taraması ifadesi</th><td><span class="badge muted">Tespit edilmedi</span></td></tr>
+<tr><th>Mevsimsel örnekleme ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Kümülatif etki değerlendirmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>3573 sayılı Zeytincilik Kanunu veya zeytinlik ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Yeraltı suyu, akifer veya hidrojeoloji ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Endemik tür, IUCN veya Bern Sözleşmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Kapasite artışı, ilave ünite veya eşik değer ifadesi</th><td><span class="badge warn">Metinde geçmektedir — parçalama / 2009/7 kontrolü</span></td></tr>
+<tr><th>2009/7 Genelgesi veya yargı kararı sonrası revizyon ifadesi</th><td><span class="badge muted">Tespit edilmedi</span></td></tr>
+<tr><th>Kurum görüşleri (DSİ, İl Tarım, OGM, MAPEG)</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Deprem, fay hattı veya jeoteknik stabilite ifadesi</th><td><span class="badge warn">Literatür ifadesi mevcut</span></td></tr></table>
+      <p class="sub">Metin katmanı (OCR) bulunmayan taranmış harita ve kurum görüşü ekleri otomatik taramaya dahil edilmemiştir.</p>
+    </div>
+  </details>
+  <details class="accordion">
+    <summary>Sayfa Kaynaklı Ham Alıntılar (7 Teknik Başlık)</summary>
+    <div class="accordion-body"><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Koordinatlar, Parsel ve Alan Büyüklüğü <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(405 sayfa: s.1, s.2, s.3, s.4, s.5, s.6, s.7, s.8, s.9, s.10, s.11, s.12, s.13, s.14 (+391 sayfa))</span></h3><div class="hit"><span class="pno">[s. 1]</span> <code>63,01 Ha</code> — …ÇED Raporu Son Şekli Verilen ÇED Raporu Nihai ÇED Raporu ENERJİSA ENERJİ ÜRETİM A.Ş. OFF-GRİD GÜNEŞ ENERJİ SANTRALİ (63,01 Ha - 30 MW) VE BATARYA DEPOLAMA SİSTEMİ (40 MWh) Adana İli, Tufanbeyli İlçesi, Kayarcık Mahallesi, 85331 Sicil Nolu Ruhsat…</div>
+<div class="hit"><span class="pno">[s. 2]</span> <code>63,01 ha</code> — …0537 318 74 26 Faks: - E-POSTA : ugur.alpcetඈn@enerjඈsauretඈm.com PROJENİN ADI : Off-Grඈd Güneş Enerjඈ Santralඈ (63,01 ha - 30 MW) ve Batarya Depolama Sඈstemඈ (40 MWh) PROJE BEDELİ : 438.000.000 TL PROJE İÇİN SEÇİLEN YERİN AÇIK ADRESİ…</div>
+<div class="hit"><span class="pno">[s. 3]</span> <code>63,01 ha</code> — OFF-GRİD GÜNEŞ ENERJİ SANTRALİ (63,01 ha - 30 MW) VE BATARYA DEPOLAMA SİSTEMİ (40 MWh) ඈඈ İÇİNDEKİLER LİSTESİ: Sayfa No İÇİNDEKİLER LİSTESİ: ................…</div>
+<div class="hit"><span class="pno">[s. 4]</span> <code>63,01 ha</code> — OFF-GRİD GÜNEŞ ENERJİ SANTRALİ (63,01 ha - 30 MW) VE BATARYA DEPOLAMA SİSTEMİ (40 MWh) ඈඈඈ II.2.4. Yüzeysel ve yer altı su kaynaklarının hඈdrolojඈk…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>63,01 ha</code> — OFF-GRİD GÜNEŞ ENERJİ SANTRALİ (63,01 ha - 30 MW) VE BATARYA DEPOLAMA SİSTEMİ (40 MWh) ඈv III.1.2. Arazඈnඈn hazırlanması sırasında ve ayrıca ünඈtel…</div>
+<div class="hit"><span class="pno">[s. 6]</span> <code>63,01 ha</code> — OFF-GRİD GÜNEŞ ENERJİ SANTRALİ (63,01 ha - 30 MW) VE BATARYA DEPOLAMA SİSTEMİ (40 MWh) v III.1.13. Arazඈnඈn hazırlanması ve ඈnşaat alanı ඈçඈn gerek…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Su Kullanımı, Hidrojeoloji ve Deşarj <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(61 sayfa: s.5, s.17, s.35, s.36, s.42, s.75, s.82, s.83, s.84, s.88, s.99, s.100, s.121, s.134 (+47 sayfa))</span></h3><div class="hit"><span class="pno">[s. 5]</span> <code>yeraltı suyu</code> — …emnඈyetඈ ඈçඈn yapılacak ඈşlemler, alınacak önlemler; taşkın ve heyelan rඈskඈ; yüzeysel (kuru dere yatakları dahඈl) ve yeraltı suyu kaynaklarının etkඈlenme durumları ve alınacak önlemler; “Dere Yatakları ve Taşkınlar” konulu 2006/27 sayılı Başbakanlı…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>deşarj</code> — …m amaçlarına göre mඈktarlarının ayrı ayrı belඈrtඈlmesඈ; oluşacak atık suların cඈns ve mඈktarları, bertaraf yöntemlerඈ, deşarj edඈleceğඈ ortamlar, Çevreyඈ etkඈleyebඈlecek olası sorunların belඈrlenmesඈ, alıcı ortamla etkඈleşඈmඈ, kümülatඈf etkඈler…</div>
+<div class="hit"><span class="pno">[s. 17]</span> <code>Yeraltı Suyu</code> — …htඈyacı aynı yöntemle karşılanmaktadır. Mevcut durumda Tufanbeylඈ Termඈk Santralඈ ඈşletmesඈnde proses suyu ඈhtඈyacı, Yeraltı Suyu Kullanma İzඈn Belgesඈ bulunan 3 adet kuyudan sağlanmaktadır (Ek-5.4). Off-Grඈd Güneş Enerjඈ Santralඈ ve Batarya Depol…</div>
+<div class="hit"><span class="pno">[s. 17]</span> <code>atıksu</code> — …mඈk Santralඈ ඈşletmesඈnden kaynaklanan atıklarla bඈrlඈkte bertaraf edඈlecektඈr. Tufanbeylඈ Termඈk Santralඈ bünyesඈnde atıksu arıtma tesඈsඈ bulunmaktadır. Atıksu Arıtma Tesඈsඈnඈn kullanımına ඈlඈşkඈn Çevre İzඈn ve Lඈsans Belgesඈ Ek-5.5’te sunulm…</div>
+<div class="hit"><span class="pno">[s. 35]</span> <code>Yeraltı Suyu</code> — …htඈyacı aynı yöntemle karşılanmaktadır. Mevcut durumda Tufanbeylඈ Termඈk Santralඈ ඈşletmesඈnde proses suyu ඈhtඈyacı, Yeraltı Suyu Kullanma İzඈn Belgesඈ bulunan 3 adet kuyudan sağlanmaktadır (Ek-5.4). Off-Grඈd Güneş Enerjඈ Santralඈ ve Batarya Depol…</div>
+<div class="hit"><span class="pno">[s. 36]</span> <code>atıksu</code> — …mඈk Santralඈ ඈşletmesඈnden kaynaklanan atıklarla bඈrlඈkte bertaraf edඈlecektඈr. Tufanbeylඈ Termඈk Santralඈ bünyesඈnde atıksu arıtma tesඈsඈ bulunmaktadır. Atıksu Arıtma Tesඈsඈnඈn kullanımına ඈlඈşkඈn Çevre İzඈn ve Lඈsans Belgesඈ Ek-5.5’te sunulm…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Korunan Alanlar, Orman ve Zeytinlikler <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(40 sayfa: s.4, s.11, s.26, s.29, s.93, s.94, s.95, s.96, s.97, s.98, s.99, s.121, s.134, s.135 (+26 sayfa))</span></h3><div class="hit"><span class="pno">[s. 4]</span> <code>orman alanı</code> — …hayvancılık faalඈyetlerඈnඈn Raporda ayrıntılı olarak değerlendඈrඈlmesඈ gerekmektedඈr.) .... 78 II.2.7. Orman alanları (orman alanı mඈktarı -m2-), meşçere tඈpඈ, kapalılığı, mevcut ve planlanan koruma ve/veya kullanım amaçları, proje sahasının ඈşaretl…</div>
+<div class="hit"><span class="pno">[s. 4]</span> <code>özel çevre koruma</code> — …alanları, bඈyogenetඈk rezerv alanları, bඈyosfer rezervlerඈ, doğal sඈt ve anıtlar, arkeolojඈk, tarඈhඈ, kültürel sඈtler, özel çevre koruma bölgelerඈ, özel koruma alanları, turඈzm alan ve merkezlerඈ, Mera Kanunu kapsamındakඈ vb. alanlar, hassasඈyet derecesඈ,…</div>
+<div class="hit"><span class="pno">[s. 11]</span> <code>Tabiat Parkı</code> — …........................... 129 Şekil 75 : Proje alanının Hançer Deresi Yaban Hayaƨ GelişƟrme Sahası ve Obruk Şelalesi Tabiat Parkı&#x27;na göre konumu .......................................................................................................…</div>
+<div class="hit"><span class="pno">[s. 26]</span> <code>özel çevre koruma</code> — …da, jeolojik etüt raporuna uyulacaktır. • Plan sınırı içerisinde bulunan kültür ve turizm koruma ve gelişim bölgeleri, özel çevre koruma alanları, milli park, tabiat parkı, tabiatı koruma alanı, yaban hayatı koruma geliştirme sahası gibi özel kanunlara t…</div>
+<div class="hit"><span class="pno">[s. 26]</span> <code>milli park</code> — …ulacaktır. • Plan sınırı içerisinde bulunan kültür ve turizm koruma ve gelişim bölgeleri, özel çevre koruma alanları, milli park, tabiat parkı, tabiatı koruma alanı, yaban hayatı koruma geliştirme sahası gibi özel kanunlara tabi alanlarda ilgili k…</div>
+<div class="hit"><span class="pno">[s. 26]</span> <code>tabiat parkı</code> — …• Plan sınırı içerisinde bulunan kültür ve turizm koruma ve gelişim bölgeleri, özel çevre koruma alanları, milli park, tabiat parkı, tabiatı koruma alanı, yaban hayatı koruma geliştirme sahası gibi özel kanunlara tabi alanlarda ilgili kanun hükümleri…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Flora, Fauna ve Saha Metodolojisi <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(90 sayfa: s.4, s.79, s.82, s.100, s.101, s.102, s.103, s.104, s.105, s.106, s.107, s.108, s.109, s.110 (+76 sayfa))</span></h3><div class="hit"><span class="pno">[s. 4]</span> <code>Flora ve Fauna</code> — …rın mesafelerඈnඈn harඈta üzerඈnde gösterඈmඈ, .............................................................. 83 II.2.9. Flora ve Fauna (türlerඈn belඈrlenmesඈ; belඈrlenen türlerඈn tehlඈke kategorඈlerඈ, endemඈklඈk durumları, nඈspඈ bolluk derecelerඈ, Ulusl…</div>
+<div class="hit"><span class="pno">[s. 79]</span> <code>mevsimsel</code> — …acıyla; firma tarafından gerekli tedbirlerin alınması, dere yataklarının stabilitesinin sağlanması, panel yerleşiminde mevsimsel akışa sahip dere yataklarının da göz önünde bulundurulması gerektiği, Yukarıda yapılan açıklamalar neticesinde; izin…</div>
+<div class="hit"><span class="pno">[s. 82]</span> <code>mevsimsel</code> — …m tarafından planlanmış, inşaat aşamasında veya işletmede olan herhangi bir tesisleri olmadığı, proje alanı içerisinde mevsimsel akışa sahip dere yataklarının olduğu, mücavirinde de Eğribucak (Göksu) çayının olduğu” bඈldඈrඈlmඈştඈr (Bkz.Ek-4.6).…</div>
+<div class="hit"><span class="pno">[s. 100]</span> <code>endemik</code> — …zerinde, Bilimsel araştırmalar için önem arz eden ve/veya nesli tehlikeye düşmüş veya düşebilir türler ve ülkemiz için endemik olan türlerin yaşama ortamı olan alanlar, biyosfer rezervi, biyotoplar, biyogenetik rezerv alanları, benzersiz özellik…</div>
+<div class="hit"><span class="pno">[s. 100]</span> <code>Flora ve Fauna</code> — …abඈඈ su toplama alanı ඈçerඈsඈnde kalan alanlar. Proje alanları söz konusu alanlar üzerinde kalmamaktadır. II.2.9. Flora ve Fauna (türlerඈn belඈrlenmesඈ; belඈrlenen türlerඈn tehlඈke kategorඈlerඈ, endemඈklඈk durumları, nඈspඈ bolluk derecelerඈ, Ulusl…</div>
+<div class="hit"><span class="pno">[s. 101]</span> <code>Flora ve Fauna</code> — OFF-GRİD GÜNEŞ ENERJİ SANTRALİ (63,01 ha - 30 MW) VE BATARYA DEPOLAMA SİSTEMİ (40 MWh) 88 Şekඈl 54 : Flora ve Fauna çalışmalarına aඈt arazඈ fotoğraf-1 Şekඈl 55 : Flora ve Fauna çalışmalarına aඈt arazඈ fotoğraf-2</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Emisyonlar, Jeokimya ve Atıklar <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(100 sayfa: s.3, s.4, s.6, s.12, s.38, s.42, s.48, s.61, s.63, s.67, s.68, s.73, s.106, s.127 (+86 sayfa))</span></h3><div class="hit"><span class="pno">[s. 3]</span> <code>deprem</code> — …sඈ, çığ, su baskını vb.), duyarlılık analඈzඈ; heyelan yağış ඈlඈşkඈsඈ, yamaç stabඈlඈtesඈ, kayma analඈzඈ; depremsellඈk ve deprem rඈskඈ; heyelan rඈsk harඈtası, faalඈyet alanını da ඈçඈne alan büyük ölçeklඈ dඈrඈ fay harඈtası ඈle Türkඈye Deprem Tehlඈke…</div>
+<div class="hit"><span class="pno">[s. 4]</span> <code>gürültü</code> — …, vb.); ................... 134 II.2.13. ÇED ඈnceleme alanı ve etkඈ alanının mevcut kඈrlඈlඈk yükü (hava, su, toprak ve gürültü açısından mevcut kඈrlඈlඈk yükünün belඈrlenmesඈ, bu çalışma yapılırken hangඈ tarඈhler arasında ne tür çalışmalar yapıl…</div>
+<div class="hit"><span class="pno">[s. 6]</span> <code>gürültü</code> — …....................................................... 212 III.2.7. Proje ünඈtelerඈnඈn ඈşletඈlmesඈ sırasında oluşacak gürültü kaynakları, çevreyඈ etkඈleyebඈlecek olası sorunların belඈrlenmesඈ, alıcı ortamla etkඈleşඈmඈ, kümülatඈf etkඈlerඈn belඈr…</div>
+<div class="hit"><span class="pno">[s. 12]</span> <code>Gürültü</code> — …Bkz. Bakınız ÇDP Çevre Düzenඈ Planı ÇED Çevresel Etkඈ Değerlendඈrmesඈ ÇGDYY Çevresel Gürültü Kontrol Yönetmelඈğඈ dBA A-ağırlıklı desඈbel DSİ Devlet Su İşlerඈ EİH Elektrඈk Enerjඈsඈ İletඈ…</div>
+<div class="hit"><span class="pno">[s. 38]</span> <code>gürültü</code> — …rඈtası üzerඈne ඈşlenmඈştඈr (Bkz. Ek-2.4). Proje kapsamında ඈnşaat aşamasında oluşacak toz emඈsyonu hesaplamaları ve gürültü modellemelerඈnde yukarıda belඈrtඈlen en yakın yerleşඈmler ve hassas yapılar dඈkkate alınmıştır. I.5. Projenඈn ekono…</div>
+<div class="hit"><span class="pno">[s. 42]</span> <code>gürültü</code> — …en yakın hassas alıcılar, mevcut ulaşım yolları, mevcut ඈşletme faalඈyetlerඈ ve Bölüm III kapsamında hesaplanan toz, gürültü, atık, atıksu, trafඈk, su kullanımı ve dඈğer çevresel etkඈler dඈkkate alınmıştır. Yapılan değerlendඈrmeler sonucunda p…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Proje Bedeli, Güç ve Kapasite <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(36 sayfa: s.2, s.12, s.31, s.32, s.33, s.34, s.145, s.147, s.173, s.174, s.201, s.209, s.218, s.317 (+22 sayfa))</span></h3><div class="hit"><span class="pno">[s. 2]</span> <code>PROJE BEDELİ</code> — …retඈm.com PROJENİN ADI : Off-Grඈd Güneş Enerjඈ Santralඈ (63,01 ha - 30 MW) ve Batarya Depolama Sඈstemඈ (40 MWh) PROJE BEDELİ : 438.000.000 TL PROJE İÇİN SEÇİLEN YERİN AÇIK ADRESİ (İLİ, İLÇESİ, MEVKİ) : Adana İlඈ, Tufanbeylඈ İlçesඈ, Kayarc…</div>
+<div class="hit"><span class="pno">[s. 2]</span> <code>438.000.000 TL</code> — …NİN ADI : Off-Grඈd Güneş Enerjඈ Santralඈ (63,01 ha - 30 MW) ve Batarya Depolama Sඈstemඈ (40 MWh) PROJE BEDELİ : 438.000.000 TL PROJE İÇİN SEÇİLEN YERİN AÇIK ADRESİ (İLİ, İLÇESİ, MEVKİ) : Adana İlඈ, Tufanbeylඈ İlçesඈ, Kayarcık Mahallesඈ, 853…</div>
+<div class="hit"><span class="pno">[s. 12]</span> <code>Kurulu Güç</code> — …Meteorolojඈ Genel Müdürlüğü mඈn. Mඈnඈmum mm Mඈlඈmetre MW Megawatt MWe Elektrඈksel Kurulu Güç MWm Mekanඈksel Kurulu Güç ort. Ortalama ÖTL Ömrünü Tamamlamış Lastඈkler Proje Off-Grඈd Gün…</div>
+<div class="hit"><span class="pno">[s. 31]</span> <code>8,479 MW</code> — …pඈ-Alan-Üretඈlebඈlecek Enerjඈ (KWh-Yıl) Hazඈran 2022 sonu ඈtඈbarඈyle güneş enerjඈsඈne dayalı elektrඈk kurulu gücümüz 8,479 MW, toplam kurulu güç ඈçerඈsඈndekඈ oranı %8,35 olup yıllara göre kurulu güç değඈşඈmඈ ve toplam kurulu güç ඈçerඈsඈndekඈ o…</div>
+<div class="hit"><span class="pno">[s. 31]</span> <code>kurulu güç</code> — …ecek Enerjඈ (KWh-Yıl) Hazඈran 2022 sonu ඈtඈbarඈyle güneş enerjඈsඈne dayalı elektrඈk kurulu gücümüz 8,479 MW, toplam kurulu güç ඈçerඈsඈndekඈ oranı %8,35 olup yıllara göre kurulu güç değඈşඈmඈ ve toplam kurulu güç ඈçerඈsඈndekඈ oranı aşağıdakඈ grafඈ…</div>
+<div class="hit"><span class="pno">[s. 32]</span> <code>Kurulu Güç</code> — …e Güneş Enerjඈsඈne Dayalı Elektrඈk Kurulu Gücümüz Şekඈl 11 : Hazඈran 2022 Sonu İtඈbarඈyle Güneş Enerjඈsඈnඈn Toplam Kurulu Güç İçerඈsඈndekඈ Oranı Güneş enerjඈsඈ konusunda dünyanın önde gelen ülkelerඈ arasına gඈrmeye çalışan Türkඈye, sahඈp old…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Proje Parçalama, Kapasite Artışı ve Eşik Değerler <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(95 sayfa: s.14, s.16, s.20, s.26, s.27, s.29, s.37, s.38, s.39, s.40, s.41, s.42, s.43, s.48 (+81 sayfa))</span></h3><div class="hit"><span class="pno">[s. 14]</span> <code>ruhsat alanı</code> — …’de verඈlmඈştඈr. Projenඈn, Tufanbeylඈ Termඈk Santralඈ’ne yakıt sağlayan ve üretඈmඈ tamamlanmış 85331 sඈcඈl numaralı ruhsat alanı sınırları ඈçerඈsඈnde kurulması planlanmaktadır. Bu kapsamda Enerjඈ ve Tabඈඈ Kaynaklar Bakanlığı Maden ve Petrol İşlerඈ…</div>
+<div class="hit"><span class="pno">[s. 16]</span> <code>ÇED alanı</code> — …l Sorgulama Uygulaması (https://parselsorgu.tkgm.gov.tr) adresඈnden sorgulama yapılmıştır. Yapılan sorgulama sonucunda ÇED alanı ඈçerඈsඈnde ve çevresඈnde kalan parsellerඈn durumu tespඈt edඈlerek proje alanına aඈt parsel durumu değerlendඈrme harඈta…</div>
+<div class="hit"><span class="pno">[s. 16]</span> <code>ruhsat alanı</code> — …lama Sඈstemඈ ÇED alanı, 24.10.2013 tarඈh ve 3204 sayılı &quot;ÇED Olumlu&quot; kararına esas ÇED Raporu’nda 85331 sඈcඈl numaralı ruhsat alanı ඈçerඈsඈnde “Kömür Sahası Polඈgon-II” olarak tanımlanan alan sınırları ඈçerඈsඈnde kalmakta olup 2942 sayılı Kamulaştırm…</div>
+<div class="hit"><span class="pno">[s. 16]</span> <code>5403 sayılı</code> — …rmඈk santral faalඈyetඈyle ඈlඈşkඈlඈ olarak değerlendඈrඈlmesඈ nedenඈyle, proje alanı açısından 6831 sayılı Orman Kanunu, 5403 sayılı Toprak Koruma ve Arazඈ Kullanımı Kanunu ඈle 4342 sayılı Mera Kanunu kapsamında ඈlave ඈzඈn alınmasına ve ayrıca yenඈ bඈ…</div>
+<div class="hit"><span class="pno">[s. 20]</span> <code>ruhsat alanı</code> — …deme gelmඈştඈr. Projenඈn, Tufanbeylඈ Termඈk Santralඈ’ne yakıt sağlayan ve üretඈmඈ tamamlanmış 85331 sඈcඈl numaralı ruhsat alanı sınırları ඈçerඈsඈnde kurulması planlanmaktadır. Bu kapsamda Enerjඈ ve Tabඈඈ Kaynaklar Bakanlığı Maden ve Petrol İşlerඈ…</div>
+<div class="hit"><span class="pno">[s. 26]</span> <code>5403 sayılı</code> — …i olarak orman niteliğini kaybetmiş alanlarda gerçekleştirilmesi esastır. • Tarımsal üretim amaçlı korunması esas olan 5403 sayılı toprak koruma ve arazi kullanımı kanunu kapsamında kalan tarım arazilerinde yapılacak olan yatırımlarda 5403 sayılı ka…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Kurum Görüşleri (DSİ, İl Tarım, OGM, MAPEG, SİT) <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(37 sayfa: s.12, s.18, s.73, s.79, s.81, s.82, s.83, s.84, s.88, s.93, s.97, s.148, s.167, s.168 (+23 sayfa))</span></h3><div class="hit"><span class="pno">[s. 12]</span> <code>DSİ</code> — …Çevresel Etkඈ Değerlendඈrmesඈ ÇGDYY Çevresel Gürültü Kontrol Yönetmelඈğඈ dBA A-ağırlıklı desඈbel DSİ Devlet Su İşlerඈ EİH Elektrඈk Enerjඈsඈ İletඈm Hattı ENH Enerjඈ Nakඈl Hattı EPDK Enerj…</div>
+<div class="hit"><span class="pno">[s. 12]</span> <code>MAPEG</code> — …Kඈlowatt lt Lඈtre m Metre m2 Metrekare m³ Metreküp MAK Merkez Av Komඈsyonu MAPEG Maden ve Petrol İşlerඈ Genel Müdürlüğü MGM Meteorolojඈ Genel Müdürlüğü mඈn. Mඈnඈmum mm…</div>
+<div class="hit"><span class="pno">[s. 18]</span> <code>DSİ</code> — …mış olup faalඈyet sahඈbඈnඈn ve taşınmaz üzerඈndekඈ yapılaşmadan dolayı 3. kඈşඈlerඈn görebඈleceğඈ zarar zඈyan hususunda DSİ&#x27;den zarar zඈyan talep edඈlmeyecek, taşkın zararlarından DSİ sorumlu tutulmayacaktır. Proje alanı ඈçerඈsඈnde ve çevr…</div>
+<div class="hit"><span class="pno">[s. 73]</span> <code>DSİ</code> — …an kullanımı, faalඈyet alanına mesafelerඈ, hඈdrolojඈk ve hඈdrojeolojඈk harඈtalar, Söz konusu bölümün hazırlanmasında DSİ, 2010, Seyhan Havzası Master Planı Hඈdrojeolojඈ Raporundan yararlanılmıştır. HİDROLOJİ Havza – Mikro Alt Havzala…</div>
+<div class="hit"><span class="pno">[s. 79]</span> <code>DSİ</code> — …su basman kotunun doğal zemඈn kotundan yeterlඈ yükseklඈkte uygulanacak, 3.kඈşඈlerඈn görebඈleceğඈ zarar zඈyan hususunda DSİ&#x27;den zarar zඈyan talep edඈlmeyecek ve taşkın zararlarından DSİ&#x27;nඈn sorumlu tutulmayacak olup tüm tedbඈrlerඈn faalඈyet s…</div>
+<div class="hit"><span class="pno">[s. 81]</span> <code>DSİ</code> — …MW) VE BATARYA DEPOLAMA SİSTEMİ (40 MWh) 68 Kaynaklar Proje alanı ve yakınındakඈ kaynak verඈlerඈ ඈçඈn DSİ tarafından hazırlanan Seyhan Havzası Master Planı Hඈdrojeolojඈ Raporu (DSİ, 2010)’ndan yararlanılmıştır. Proje alanı s…</div></div></div>
+  </details>
+  <details class="accordion">
+    <summary>Belge Bölüm Haritası (25 başlık)</summary>
+    <div class="accordion-body"><ul style="margin:0;padding-left:20px;"><li><span class="pno">[s. 315]</span> İÇİNDEKİLER</li>
+<li><span class="pno">[s. 315]</span> TABLOLAR DİZİNİ</li>
+<li><span class="pno">[s. 315]</span> ŞEKİLLER DİZİNİ</li>
+<li><span class="pno">[s. 316]</span> 1. Amaç ve Kapsam</li>
+<li><span class="pno">[s. 316]</span> 2. Sorumluluklar</li>
+<li><span class="pno">[s. 317]</span> 3. İnşaat Aşaması Trafik Yönetimi</li>
+<li><span class="pno">[s. 321]</span> 3.1. Saha İçi Trafik Yönetimi</li>
+<li><span class="pno">[s. 321]</span> 3.2. Saha Dışı Trafik Yönetimi</li>
+<li><span class="pno">[s. 321]</span> 4. Yol ve Araç Bakımı</li>
+<li><span class="pno">[s. 322]</span> 5. İşletme Aşaması Trafik Yönetimi</li>
+<li><span class="pno">[s. 322]</span> Trafik Kontrol ve Yönetimi</li>
+<li><span class="pno">[s. 322]</span> Otopark Alanları</li>
+<li><span class="pno">[s. 322]</span> Yükleme &amp; İndirme</li>
+<li><span class="pno">[s. 323]</span> Araç Bakım &amp; Yakıt İkmal Alanları</li>
+<li><span class="pno">[s. 1]</span> REV.SIFIR ATIK PLANI.pdf</li>
+<li><span class="pno">[s. 326]</span> İÇİNDEKİLER</li>
+<li><span class="pno">[s. 327]</span> GİRİŞ</li>
+<li><span class="pno">[s. 328]</span> Mevcut Durum</li>
+<li><span class="pno">[s. 333]</span> 1. ATIK YÖNETİMİ</li>
+<li><span class="pno">[s. 333]</span> 1.1. Atık Önleme ve Minimizasyon</li></ul></div>
+  </details>
+
+  <div class="notice">
+    Bu sayfa, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın kamuya açık <code>eced-duyuru.csb.gov.tr</code> duyuru portalındaki kayıtlar esas alınarak bilgilendirme amacıyla hazırlanmıştır. Alıntıların tamamı 1 tabanlı PDF sayfa numarasıyla (<code>[s. N]</code>) gösterilmektedir. Yasal sürelerin ve hukuki başvuru yollarının yetkili hukukçular tarafından teyit edilmesi gerekir.
+  </div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+
+(() => {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('eced_theme');
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  function isDarkNow() {
+    const cur = root.getAttribute('data-theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return cur ? cur === 'dark' : prefersDark;
+  }
+  window.__ecedIsDark = isDarkNow;
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function syncLabel() {
+    btn.textContent = isDarkNow() ? 'Açık Tema' : 'Koyu Tema';
+  }
+  syncLabel();
+  btn.addEventListener('click', () => {
+    const next = isDarkNow() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('eced_theme', next);
+    syncLabel();
+    window.dispatchEvent(new CustomEvent('eced-theme-change', { detail: { dark: next === 'dark' } }));
+  });
+})();
+
+
+function createOsmTileLayer() {
+  return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap katkıda bulunanları'
+  });
+}
+
+(() => {
+  const copyBtn = document.getElementById('copy-qs-btn');
+  const qsTxt = document.getElementById('qs-plain');
+  if (copyBtn && qsTxt) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(qsTxt.value);
+        copyBtn.textContent = 'Kopyalandı ✓';
+        setTimeout(() => (copyBtn.textContent = 'Soruları Kopyala'), 2200);
+      } catch (e) {
+        copyBtn.textContent = 'Kopyalanamadı';
+      }
+    });
+  }
+  if (typeof L === 'undefined') return;
+  const g = {"lat": 38.17185, "lon": 36.25864, "zoom": 12, "precision": "exact_pdf", "points": [[38.15465, 36.25661], [38.17075, 36.27908], [38.18279, 36.2384], [38.17145, 36.28324], [38.17537, 36.28109], [38.18994, 36.27242], [38.17273, 36.2492], [38.17277, 36.25066], [38.17287, 36.25254], [38.1731, 36.25359], [38.17346, 36.2547], [38.1742, 36.25664], [38.17494, 36.25842], [38.17459, 36.25889], [38.17424, 36.25987], [38.17446, 36.26029], [38.17495, 36.26068], [38.17509, 36.26091], [38.17468, 36.26185], [38.17447, 36.26222], [38.1743, 36.26199], [38.17399, 36.26169], [38.17376, 36.26155], [38.17322, 36.26137], [38.17241, 36.26147], [38.17181, 36.2618], [38.17113, 36.26161], [38.1711, 36.26158], [38.17084, 36.2615], [38.17048, 36.26135], [38.1703, 36.26103], [38.17024, 36.26081], [38.17015, 36.26065], [38.17005, 36.26061], [38.16993, 36.26063], [38.16974, 36.26059], [38.16964, 36.2605], [38.16951, 36.26043], [38.16931, 36.26038], [38.16903, 36.26044]], "gis_markers": [], "label": "ADANA / TUFANBEYLİ — Off-Grid Güneş Enerji Santrali (63,01 ha - 30 MW) ve Batarya Depolama Sistemi (40 MWh)"};
+  const map = L.map('digest-map').setView([g.lat, g.lon], g.zoom);
+  createOsmTileLayer().addTo(map);
+  if (g.precision === 'exact_pdf') {
+    L.circle([g.lat, g.lon], {
+      radius: 3000,
+      color: '#d97706',
+      weight: 1.5,
+      dashArray: '6 5',
+      fillColor: '#d97706',
+      fillOpacity: 0.04
+    }).bindTooltip('3 km yasal referans çemberi (3573 m.20)').addTo(map);
+    for (const gm of (g.gis_markers || [])) {
+      L.circleMarker([gm.lat, gm.lon], {
+        radius: 5,
+        color: '#ffffff',
+        fillColor: gm.color,
+        fillOpacity: 0.9,
+        weight: 1.5
+      }).bindPopup(gm.label).addTo(map);
+    }
+  }
+  if (g.precision === 'exact_pdf' && g.points.length > 1) {
+    const latlngs = g.points.map(p => [p[0], p[1]]);
+    const poly = L.polyline(latlngs, { color: '#175cd3', weight: 3, opacity: 0.85 }).addTo(map);
+    for (const ll of latlngs.slice(0, 30)) {
+      L.circleMarker(ll, { radius: 4, color: '#ffffff', fillColor: '#d92d20', fillOpacity: 0.9, weight: 1 }).addTo(map);
+    }
+    map.fitBounds(poly.getBounds().pad(0.25));
+  } else {
+    L.circleMarker([g.lat, g.lon], {
+      radius: g.precision === 'exact_pdf' ? 8 : 11,
+      color: '#ffffff',
+      fillColor: g.precision === 'exact_pdf' ? '#d92d20' : '#175cd3',
+      fillOpacity: g.precision === 'exact_pdf' ? 0.9 : 0.45,
+      weight: 2
+    }).bindPopup(g.label).addTo(map).openPopup();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>e-ÇED Ön Özet #54565 — HATAY / ARSUZ</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+:root {
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --surface-subtle: #f2f4f7;
+  --border: #e4e7ec;
+  --border-strong: #cfd5df;
+  --text: #101828;
+  --text-secondary: #344054;
+  --muted: #667085;
+  --accent: #175cd3;
+  --accent-soft: #eff8ff;
+  --red: #b42318;
+  --red-soft: #fef3f2;
+  --red-border: #fecdca;
+  --amber: #b54708;
+  --amber-soft: #fffaeb;
+  --amber-border: #fedf89;
+  --green: #067647;
+  --green-soft: #ecfdf3;
+  --green-border: #abefc6;
+  --violet: #5925dc;
+  --violet-soft: #f4f3ff;
+  --violet-border: #d9d6fe;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f131a;
+    --surface: #161b24;
+    --surface-subtle: #1d2430;
+    --border: #273040;
+    --border-strong: #39465c;
+    --text: #eaedf2;
+    --text-secondary: #c5cdd9;
+    --muted: #8a95a6;
+    --accent: #6cb0ff;
+    --accent-soft: rgba(108, 176, 255, 0.14);
+    --red: #ff857a;
+    --red-soft: rgba(248, 81, 73, 0.13);
+    --red-border: rgba(248, 81, 73, 0.36);
+    --amber: #f0b849;
+    --amber-soft: rgba(210, 153, 34, 0.13);
+    --amber-border: rgba(210, 153, 34, 0.36);
+    --green: #4cc38a;
+    --green-soft: rgba(63, 185, 80, 0.13);
+    --green-border: rgba(63, 185, 80, 0.36);
+    --violet: #bda3ff;
+    --violet-soft: rgba(158, 119, 237, 0.15);
+    --violet-border: rgba(158, 119, 237, 0.38);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f131a;
+  --surface: #161b24;
+  --surface-subtle: #1d2430;
+  --border: #273040;
+  --border-strong: #39465c;
+  --text: #eaedf2;
+  --text-secondary: #c5cdd9;
+  --muted: #8a95a6;
+  --accent: #6cb0ff;
+  --accent-soft: rgba(108, 176, 255, 0.14);
+  --red: #ff857a;
+  --red-soft: rgba(248, 81, 73, 0.13);
+  --red-border: rgba(248, 81, 73, 0.36);
+  --amber: #f0b849;
+  --amber-soft: rgba(210, 153, 34, 0.13);
+  --amber-border: rgba(210, 153, 34, 0.36);
+  --green: #4cc38a;
+  --green-soft: rgba(63, 185, 80, 0.13);
+  --green-border: rgba(63, 185, 80, 0.36);
+  --violet: #bda3ff;
+  --violet-soft: rgba(158, 119, 237, 0.15);
+  --violet-border: rgba(158, 119, 237, 0.38);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Unified Sticky Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+}
+.brand:hover { text-decoration: none; color: var(--accent); }
+.brand-scope {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.nav-link {
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.nav-link:hover { background: var(--surface-subtle); text-decoration: none; color: var(--text); }
+.nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.theme-btn {
+  margin-left: 4px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.79rem;
+  font-weight: 500;
+}
+.theme-btn:hover { border-color: var(--border-strong); color: var(--text); }
+
+/* Layout */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 22px 20px 72px; }
+.wrap.narrow { max-width: 900px; }
+h1 { margin: 0 0 6px; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.02em; }
+h2 { margin: 28px 0 10px; font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.01em; }
+h3 { margin: 16px 0 8px; font-size: 0.96rem; line-height: 1.35; }
+.sub { color: var(--muted); font-size: 0.91rem; margin: 0; }
+
+/* Compact Masthead */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 16px;
+}
+.masthead-left { max-width: 720px; }
+.masthead-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.kpi-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.84rem;
+  color: var(--muted);
+  box-shadow: var(--shadow);
+}
+.kpi-item { display: inline-flex; align-items: baseline; gap: 5px; }
+.kpi-item strong {
+  color: var(--text);
+  font-size: 0.96rem;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-item.accent strong { color: var(--accent); }
+.kpi-item.rev strong { color: var(--violet); }
+.kpi-sep { color: var(--border-strong); user-select: none; }
+
+/* Map Card */
+.map-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.map-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 9px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.map-box.collapsed .map-bar { border-bottom: none; }
+.map-box.collapsed #map { display: none; }
+.map-legend-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+#map { width: 100%; height: 320px; background: var(--surface-subtle); }
+#digest-map { width: 100%; height: 300px; background: var(--surface-subtle); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+/* Streamlined Controls */
+.controls-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.controls-row + .controls-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.advanced-row { display: none; }
+.advanced-row.open { display: flex; }
+input[type="search"], select.filter-select {
+  padding: 7px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.87rem;
+}
+input[type="search"]:focus, select.filter-select:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+input[type="search"] { flex: 1 1 240px; }
+select.filter-select { min-width: 155px; }
+button.pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+button.pill:hover { background: var(--surface-subtle); color: var(--text); }
+button.pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; }
+button.pill.rev-pill.active { background: var(--violet); border-color: var(--violet); }
+.ctrl-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+button.ghost-btn {
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.79rem;
+  font-weight: 500;
+}
+button.ghost-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-subtle); }
+
+/* Calm Two-Tier Cards */
+.list-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.cards { display: flex; flex-direction: column; gap: 10px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.12s;
+}
+.card:hover { border-color: var(--border-strong); }
+.card.urgent-edge { border-left: 3px solid var(--red); }
+.card.ek1 { border-left: 3px solid var(--accent); }
+.card.has-rev { border-left: 3px solid var(--violet); }
+.card.urgent-edge.has-rev { border-left: 3px solid var(--red); }
+
+/* Tier 1: Quiet Metadata Context Row (zero boxes!) */
+.card-ctx {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 0.79rem;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.ctx-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ctx-loc { color: var(--text-secondary); font-weight: 600; }
+.ctx-ek1 { color: var(--accent); font-weight: 600; }
+.ctx-geo { color: var(--green); font-weight: 500; }
+.ctx-sep { color: var(--border-strong); }
+.ctx-right { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.title { font-weight: 650; font-size: 1.01rem; line-height: 1.38; color: var(--text); margin: 0; }
+.title a { color: var(--text); }
+.title a:hover { color: var(--accent); text-decoration: none; }
+.owner-line { font-size: 0.82rem; color: var(--muted); margin: 3px 0 0; }
+
+/* Tier 2: Signal Pills (Status, Clock, Findings, Revision ONLY) */
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.badge.urgent { background: var(--red-soft); border-color: var(--red-border); color: var(--red); font-weight: 600; }
+.badge.warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); font-weight: 600; }
+.badge.ok { background: var(--green-soft); border-color: var(--green-border); color: var(--green); font-weight: 600; }
+.badge.info { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+.badge.rev { background: var(--violet-soft); border-color: var(--violet-border); color: var(--violet); font-weight: 600; }
+.badge.muted { color: var(--muted); }
+
+/* Calm 2-line Clamped Summary */
+.summary-clamp {
+  margin: 9px 0 0;
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.52;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.summary-clamp.muted { color: var(--muted); }
+
+.rev-inline {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--violet-soft);
+  border: 1px solid var(--violet-border);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.rev-inline strong { color: var(--violet); }
+
+/* Quiet Action Row */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: 0.82rem;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.81rem;
+}
+.btn-primary:hover { text-decoration: none; filter: brightness(1.06); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.81rem;
+  cursor: pointer;
+}
+.btn-secondary:hover { text-decoration: none; border-color: var(--border-strong); color: var(--text); }
+.quiet-link { color: var(--muted); font-weight: 500; }
+.quiet-link:hover { color: var(--accent); }
+
+/* Pagination Bar */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.pager button {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pager button:hover { border-color: var(--accent); color: var(--accent); }
+.pager .pager-all {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Digest & Guide Tables, Accordions, Callouts */
+table.kv {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.88rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+table.kv th, table.kv td {
+  border-bottom: 1px solid var(--border);
+  padding: 9px 13px;
+  text-align: left;
+  vertical-align: top;
+}
+table.kv tr:last-child th, table.kv tr:last-child td { border-bottom: none; }
+table.kv th { width: 240px; background: var(--surface-subtle); color: var(--text); font-weight: 600; }
+table.data-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.84rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+table.data-tbl th, table.data-tbl td {
+  border-bottom: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+table.data-tbl th { background: var(--surface-subtle); font-weight: 600; color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; }
+table.data-tbl tr:last-child td { border-bottom: none; }
+code {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.84em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-subtle);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+}
+.callout {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin: 14px 0;
+}
+.callout.rev { background: var(--violet-soft); border-color: var(--violet-border); }
+details.accordion {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 10px 0;
+  overflow: hidden;
+}
+details.accordion summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+}
+details.accordion summary::-webkit-details-marker { display: none; }
+details.accordion summary::after {
+  content: "+";
+  font-size: 1.1rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+details.accordion[open] summary::after { content: "−"; }
+details.accordion[open] summary { border-bottom: 1px solid var(--border); background: var(--surface-subtle); }
+.accordion-body { padding: 14px 16px; }
+.timeline {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0 0 0 18px;
+  border-left: 2px solid var(--border-strong);
+}
+.timeline li { position: relative; margin: 0 0 9px; padding-left: 8px; font-size: 0.86rem; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+.hit { margin: 8px 0; font-size: 0.87rem; line-height: 1.55; }
+.pno { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.notice {
+  margin-top: 32px;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.toc-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 20px; }
+.toc-pills a {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.81rem;
+  font-weight: 500;
+}
+.toc-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin: 14px 0 22px;
+}
+.step-num {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+pre.template-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.leaflet-popup-content { color: #101828; font-size: 0.84rem; line-height: 1.45; }
+/* Calm muted editorial map styling on free OSM tiles (markers on overlay-pane stay full color) */
+.leaflet-tile-pane {
+  filter: saturate(0.32) contrast(0.96) brightness(1.03);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) saturate(0.32) brightness(0.88) contrast(0.94);
+  }
+}
+:root[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) saturate(0.32) brightness(0.88) contrast(0.94);
+}
+@media (max-width: 700px) {
+  table.kv th { width: 140px; }
+  #map { height: 270px; }
+  .topbar-inner { padding: 9px 14px; }
+  .wrap { padding: 16px 14px 54px; }
+}
+@media print {
+  .topbar, .no-print, #digest-map, .map-box { display: none !important; }
+  body { background: #ffffff; color: #000000; font-size: 11pt; }
+  .card, table.kv, table.data-tbl, details.accordion { box-shadow: none; break-inside: avoid; }
+  details.accordion { border: 1px solid #ccc; }
+  a { color: #000000; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+      <span>Türkiye e-ÇED İzleme</span>
+      <span class="brand-scope">81 İl</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link " href="../index.html">Duyurular</a>
+      <a class="nav-link " href="../rehber.html">Kullanım Rehberi</a>
+      <a class="nav-link" href="../feed.xml">RSS</a>
+      <a class="nav-link" href="https://eced-duyuru.csb.gov.tr/eced-prod/duyurular.xhtml" target="_blank" rel="noopener">Resmi e-ÇED ↗</a>
+      <button id="theme-toggle" class="theme-btn" type="button">Tema</button>
+    </div>
+  </div>
+</nav>
+<div class="wrap narrow">
+  <header style="margin-bottom:16px;">
+    <div class="card-ctx no-print" style="margin-bottom:8px;">
+      <span><a href="../index.html">← Duyurulara dön</a> · <strong>HATAY / ARSUZ</strong> · Ek-1 · Petrol-Doğalgaz-III. ve IV. Grup Madenler</span>
+      <span><code>#54565</code> · 24.11.2026</span>
+    </div>
+    <h1>20066936 (Er:1076813) RUHSAT NOLU KROM OCAĞI</h1>
+    <p class="sub">Krommer Mad. Mer. Nak. İth. İhr. San. ve Tic. Ltd. Şti.</p>
+    <div class="badges" style="margin-top:10px;">
+      <span class="badge">Nihai Karar</span>
+      <span class="badge urgent">Madde 14 Askı · 5 gün kaldı (2026-12-04)</span>
+      <span class="badge urgent">2009/7 Revizyon</span> <span class="badge warn">Eski Dosya (1+ yıl)</span>
+      
+    </div>
+    <div class="actions no-print" style="border-top:none;padding-top:4px;">
+      <a class="btn-primary" href="http://eced.csb.gov.tr/jsp/dosya/dosyaGoster.htm?tempAd=signature_file7286848780606216039.imz&amp;orjinalAd=54565_Son_Sekli_Verilen_Rapor.pdf&amp;yuklemeTarihi=2026-09-22" target="_blank" rel="noopener">Resmi PDF Dosyası ↗</a>
+      <a class="btn-secondary" href="http://eced.csb.gov.tr/jsp/ek1/54565" target="_blank" rel="noopener">e-ÇED Portal Kaydı ↗</a>
+      <a class="btn-secondary" href="54565.md">Markdown (.md)</a>
+      <button type="button" class="btn-secondary" onclick="window.print()">Yazdır / PDF</button>
+    </div>
+  </header>
+
+  <table class="kv">
+    <tr><th>Hazırlayan Kuruluş</th><td>MİTUS PROJE ANONİM ŞİRKETİ</td></tr>
+    <tr><th>Sektör / Alt Sektör</th><td>Petrol-Doğalgaz-III. ve IV. Grup Madenler / IV. Grup Madenler</td></tr>
+    <tr><th>Duyuru ve Yükleme</th><td>Duyuru: <code>24.11.2026</code> · Yükleme: <code>16/07/2025 10:52:56</code></td></tr>
+    <tr><th>PDF Kapsamı</th><td>124.57 MB · 1508 sayfa (1317 metin / 191 taranmış) · <a href="https://www.openstreetmap.org/?mlat=36.35227&amp;mlon=36.06715#map=12/36.35227/36.06715" target="_blank" rel="noopener">OpenStreetMap ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=36.35227,36.06715" target="_blank" rel="noopener">Google Haritalar ↗</a></td></tr>
+  </table>
+
+  <div class="card" style="padding:11px 15px;margin:14px 0;font-size:0.84rem;color:var(--text-secondary);"><span class="badge ok">v1 Arşivlendi</span> &nbsp;SHA-256: <code>df600e7e7ea37b3d…</code> · Yükleme: <code>2026-09-22</code> · <span style="color:var(--muted);">Rapor değiştirilirse sürümler arası fark (v1→v2) otomatik kaydedilir.</span></div>
+
+  
+  <h2>Bilimsel Ön Değerlendirme <span class="badge">gemini-4-hydrogen</span></h2>
+  <p class="sub">Resmi PDF'ten seçilen 21 sayfa (s.1, s.2, s.3, s.4, s.5, s.6, s.7, s.8, s.9, s.10, s.11, s.12, s.13, s.14, s.15, s.16, s.17, s.18, s.20, s.21, s.25) üzerinden üretilmiştir; her bulguyu <code>[s. N]</code> kaynağından doğrulayınız.</p>
+  <section class="card ek1" style="margin-top:10px;">
+    <p style="margin-top:0;"><strong>Özet:</strong> Krommer Mad. Mer. Nak. İth. İhr. San. ve Tic. Ltd. Şti. tarafından Hatay İli, Arsuz İlçesi sınırları içerisindeki 1.323,78 hektarlık S:20066936 (ER:1076813) numaralı IV. grup işletme ruhsat sahasının 204,87 hektarlık kısmında (6 poligon ve 11 galeri girişi ile) kapalı galeri yöntemiyle krom ocağı işletilmesi planlanmaktadır [s. 2, 9, 20, 21]. Proje bedeli 8.256.356,10 TL olan tesisin topografik yüzey kullanım alanı İDK sürecindeki DSİ ve DKMPGM görüşleri doğrultusunda 31,63 hektardan 8,74–8,75 hektara düşürülmüş, yüzey pasa depolama alanlarından vazgeçilerek yıllık 20.000 ton (8.000 m³/yıl) pasanın üretimi tamamlanan yeraltı açıklıklarında depolanması öngörülmüştür [s. 2, 20, 21]. Proje sahası Hatay İskenderun–Arsuz Yaban Hayatı Geliştirme Sahası (YHGS) Sürdürülebilir Kullanım Bölgesi, karaçam orman vejetasyonu ve Yılanlı Deresi ile yeraltısuyu kaynak boşalım alanları yakınında yer almaktadır [s. 13, 14, 20, 21]. Sunulan sayfalarda kapasite ve kütle-hacim hesapları arasında açık matematiksel çelişkiler (50.000 ton/yıl ve 70.000 ton/yıl tüvenan krom beyanları), rapor sunum tarihinden (21.09.2026) sonraki bir tarihe (25.12.2026) atıf yapılması ve evsel atıksu bertaraf görüşü ile MAPEG pasa revizyonunun proje/ÇED sonrasına ertelenmesi gibi önemli hukuki ve teknik eksiklikler tespit edilmiştir [s. 2, 20, 21, 25].</p>
+    <details style="margin-top:10px;font-size:0.85rem;color:var(--muted);"><summary style="cursor:pointer;">English summary</summary><p style="margin:6px 0 0;">Krommer Mad. Mer. Nak. İth. İhr. San. ve Tic. Ltd. Şti. proposes an underground gallery chromite mine on 204.87 hectares (six polygons and eleven gallery portals) within the 1,323.78-hectare License No. 20066936 (ER:1076813) in Arsuz District, Hatay Province. Following agency opinions from DSİ and the General Directorate of Nature Conservation and National Parks (DKMPGM), the surface footprint was reduced from 31.63 ha to 8.74–8.75 ha by eliminating surface waste-rock dumps and committing to backfill 20,000 tons/year (8,000 m³/year) of waste rock into mined-out underground galleries. The site lies within the Sustainable Use Zone of the Hatay İskenderun–Arsuz Wildlife Development Area (YHGS), encompasses black pine forest vegetation, and borders the Yılanlı Creek drainage and groundwater discharge points. Review of the available pages reveals major internal inconsistencies in ore production figures (50,000 vs. 70,000 tons/year run-of-mine ore), a post-dated agency opinion citation (25.12.2026 vs. report submission on 21.09.2026), and improper deferral of both MAPEG waste-backfill project approval and domestic wastewater disposal permits until after ÇED approval or operational startup.</p></details>
+    <div class="badges" style="margin-top:10px;">
+      <span class="badge">Saha: Karışık veya yöntemi belirsiz</span>
+      <span class="badge">Mevsimsellik: Belirsiz</span>
+      <span class="badge">Kümülatif: Eksik veya tespit edilemedi</span>
+    </div>
+    <p class="sub" style="margin-top:10px;color:var(--text-secondary);"><strong>Zeytinlik ve Korunan Alanlar:</strong> Proje sahası Hatay İskenderun–Arsuz Yaban Hayatı Geliştirme Sahası (YHGS) Sürdürülebilir Kullanım Bölgesi içinde kalmakta [s. 13, 21] ve karaçam orman vejetasyonu ile meşcere alanlarını içermektedir [s. 10, 13]; Tabiat Varlıklarını Koruma Genel Müdürlüğü alanda tescilli tabiat varlığı veya doğal sit alanı bulunmadığını bildirmiş [s. 25], sunulan sayfalarda ise 3573 sayılı Kanun kapsamında zeytinlik mesafelerine dair bir bulguya rastlanmamıştır.<br/>İçindekiler ve Ekler Dizini&#x27;nde flora ve fauna değerlendirme raporları ile 2026 yılında Arsuz YHGS için hazırlatılan ekolojik ve hidrojeolojik etki değerlendirme raporları ve su kalitesi diyagramları listelenmektedir [s. 10, 14, 16]. Ancak tür listelerinde hem tespit edilen hem de görülmesi muhtemel veya literatür kaydına dayalı türlerin yer aldığı görülmekte [s. 10], incelenen sayfalarda arazi çalışmalarının hangi mevsimleri kapsadığı ve kaç günlük saha gözlemi yapıldığına ilişkin bölüm metinleri bulunmamaktadır [s. 1–18, 20–21, 25]. Aynı şekilde, Tablo III.16–17 başlıklarında RN: 20068401 numaralı başka bir ruhsat sahasına atıf yapılmakla birlikte [s. 11], sunulan sayfalarda nicel bir kümülatif bölgesel etki değerlendirmesi doğrulanamamaktadır.</p>
+  </section>
+  <h3>Danıştay Ölçütlerine Göre Bilimsel ve Hukuki Bulgular</h3><section class="card"><div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">Ölçüm / İç Tutarlılık</span> <strong>Üretim Kapasitesi, Kütle-Hacim Hesabı ve Kurum Görüşü Tarihindeki Açık Çelişkiler</strong> <span class="pno">[s. 2, s. 20, s. 21]</span> — Raporun 20. sayfasında yıllık krom üretim kapasitesi 50.000 ton/yıl olarak belirtilirken, 21. sayfasında önce 70.000 ton/yıl toplam kazının 50.000 tonunun tüvenan krom ve 20.000 tonunun pasa olduğu yazılmış, hemen ardından 16.666 m³/yıl kromun 3,0 ton/m³ yoğunlukla çarpımı 50.000 ton yerine 70.000 ton tüvenan krom (+ 20.000 ton pasa) olarak verilerek tüm çevresel etkilerin bu hatalı değere göre hesaplandığı beyan edilmiştir [s. 20, 21]. Ayrıca 50.000/70.000 oranı %71,43 iken ocak verimi %67,56 olarak gösterilmiş, 21.09.2026 sunum ve 24.11.2026 askı ilan tarihine rağmen DKMPGM İDK görüşü 25.12.2026 gibi gelecek bir tarihle anılmıştır [s. 2, 21]. Buna ek olarak s. 2&#x27;de proje ÇED Yönetmeliği Ek-1 25-a (25 ha üzeri açık işletme) kapsamında sınıflandırılırken s. 20–21&#x27;de açık ocak yapılmayacağı ve tamamen kapalı galeri yöntemiyle 8,74–8,75 ha yüzey kullanılacağı ifade edilmiştir [s. 2, 20, 21].</div>
+<div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">5403 / Orman / Korunan Alan</span> <strong>Arsuz YHGS İçindeki Projede Temel Pasa Bertaraf Onayının ÇED Sonrasına Ertelenmesi</strong> <span class="pno">[s. 10, s. 13, s. 21]</span> — Proje alanı Hatay İskenderun–Arsuz Yaban Hayatı Geliştirme Sahası (YHGS) Sürdürülebilir Kullanım Bölgesi ile karaçam (Pinus nigra subsp. pallasiana) orman vejetasyonu içerisinde kalmakta, çalışma alanı çevresinde endemik Centaurea ptosimopappoides türü bulunmaktadır [s. 10, 13, 21]. DKMPGM görüşü doğrultusunda yüzeydeki tüm pasa depolama alanlarından vazgeçilerek yıllık 20.000 ton (8.000 m³/yıl) pasanın yeraltı ocak açıklıklarında depolanacağı taahhüt edilmiş; ancak bu köklü yöntem değişikliğine dair revize işletme projesinin hazırlanması ve MAPEG uygunluk onayının alınması ÇED Olumlu kararı sonrasına bırakılmıştır [s. 21]. Yeraltı pasa dolgu yönteminin teknik ve jeoteknik yapılabilirliği ÇED aşamasında kesinleştirilmeden karar verilmesi hukuki belirlilik ilkesiyle bağdaşmamaktadır.</div>
+<div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">Su / Hidrojeoloji</span> <strong>Evsel Atıksu Bertaraf Görüşünün İşletme Başlangıcı Sonrasına Ertelenmesi ve Su Kaynakları Riski</strong> <span class="pno">[s. 14, s. 20, s. 25]</span> — Çevre Yönetimi Genel Müdürlüğü Su ve Toprak Yönetimi Dairesi Başkanlığı, SKKY Madde 32 kapsamında evsel nitelikli atıksuların bertaraf yöntemi için İl Müdürlüğünden görüş alınacağının taahhüt edilmesini istemiş; ancak rapor metninde bu görüşün &#x27;faaliyete başlandıktan sonra&#x27; alınacağı taahhüt edilerek zorunlu çevresel bertaraf koşulu faaliyet sonrasına ertelenmiştir [s. 25]. Sahada Yılanlı Deresi, yeraltısuyu (YAS) kaynak boşalım noktası, içme suyu çeşme noktası ve Gümüşoluk Pınarı bulunduğu, DSİ 6. Bölge Müdürlüğü görüşüyle Bitkisel Toprak Depo Alanı-2&#x27;nin dere yatağından uzaklaştırılarak 0,57 ha&#x27;dan 0,36 ha&#x27;ya daraltıldığı görülmektedir [s. 14, 20].</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Kümülatif Etki</span> <strong>Komşu Ruhsat Sahası (RN: 20068401) ve Bölgesel Faaliyetlerle Kümülatif Etkinin Denetlenememesi</strong> <span class="pno">[s. 11, s. 13]</span> — İçindekiler ve Tablolar Dizini&#x27;nde Tablo III.16 ve III.17 başlıklarının &#x27;Farklı Alt Havza İle Temsil Edilen RN: 20066936 Ve RN: 20068401 No.lu Ruhsat Sahasındaki Yeraltı Maden İşletmelerinden Çıkacak Yıllık Pasa Ve Cevher Üretim Miktarları&#x27; ve pasa numunelerine ilişkin olduğu, Şekil II-1&#x27;in ise etki alanındaki işletmeleri gösterdiği anlaşılmaktadır [s. 11, 13]. Ancak sunulan sayfalarda kümülatif hava kalitesi, su bütçesi, patlatma ve habitat parçalanması etkilerinin nasıl hesaplandığına dair metin bulunmadığından bölgesel birikimli etki değerlendirmesi mahallinde ve tam metin üzerinden denetlenmelidir.</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">5403 / Orman / Korunan Alan</span> <strong>Halkın Katılımı Toplantısının (HKT) Halkın Bilgilendirilmek İstememesi Nedeniyle Açılamamış Olması</strong> <span class="pno">[s. 8, s. 16, s. 20]</span> — Projenin geçmişinde 12.10.2020 tarihli HKT pandemi tedbirleri nedeniyle iptal edilmiş, 18.03.2021 tarihli HKT ise &#x27;yöre halkının yoğun katılımı ve bilgilendirilmek istememeleri nedeniyle yapılmamıştır, açılmamıştır&#x27; [s. 20]. Bu tarihten sonra 04.07.2024 tarihinde özel format verilerek 2026 yılında Nihai ÇED Raporu aşamasına geçildiği belirtilmekle birlikte, sunulan sayfalarda yeni bir HKT gerçekleştirildiğine dair bilgi yer almamakta olup katılımcılık sürecinin usulüne uygun tamamlanıp tamamlanmadığı Ek-3.5 ve Bölüm VI üzerinden incelenmelidir [s. 8, 16, 20].</div>
+<div class="hit"><span class="badge muted">DÜŞÜK</span> <span class="badge">Ölçüm / İç Tutarlılık</span> <strong>Yüzey Kullanım Alanı Büyüklüğünde Küçük Tutarsızlık ve Bilgi Eksikliği</strong> <span class="pno">[s. 2, s. 20, s. 21]</span> — Topografik yüzeyde kullanılacak toplam alan 20. sayfada 8,74 hektar, 21. sayfada ise 8,75 hektar olarak belirtilmiştir [s. 20, 21]. Ayrıca Proje Tanıtım/Kimlik Tablosu&#x27;nda &#x27;Proje için seçilen yerin koordinatları: zon&#x27; satırı boş bırakılarak Ek-1&#x27;e atıf yapılmıştır [s. 2].</div></section>
+  <h3>Öne Çıkan Sayısal Bulgular</h3><table class="kv"><tr><th>Ruhsat Alanı</th><td>1.323,78 ha (RN: 20066936, ER: 1076813, IV-c Grubu) <span class="pno">[s. 20]</span></td></tr>
+<tr><th>ÇED Talep Alanı</th><td>204,87 ha (ÇED.1 – ÇED.6 poligonları) <span class="pno">[s. 21]</span></td></tr>
+<tr><th>Yüzey Kullanım Alanı</th><td>31,63 ha&#x27;dan 8,74 ha&#x27;ya (s. 21&#x27;de 8,75 ha) düşürülmüştür <span class="pno">[s. 20]</span></td></tr>
+<tr><th>Planlanan Tüvenan Krom Kapasitesi</th><td>50.000 ton/yıl (s. 21&#x27;de 16.666 m³/yıl ve çelişkili biçimde 70.000 ton/yıl) <span class="pno">[s. 20]</span></td></tr>
+<tr><th>Yıllık Kazı ve Pasa Miktarı</th><td>24.666 m³/yıl toplam kazı; 8.000 m³/yıl (20.000 ton/yıl) pasa <span class="pno">[s. 21]</span></td></tr>
+<tr><th>Proje Bedeli</th><td>8.256.356,10 TL <span class="pno">[s. 2]</span></td></tr>
+<tr><th>Bitkisel Toprak Depo Alanı-2 Revizyonu</th><td>0,57 ha&#x27;dan 0,36 ha&#x27;ya küçültülmüştür (DSİ görüşü ile) <span class="pno">[s. 20]</span></td></tr>
+<tr><th>Rapor Sunum Tarihi</th><td>21.09.2026 <span class="pno">[s. 2]</span></td></tr>
+<tr><th>Ruhsat Yürürlük Dönemi</th><td>31.07.2019 – 31.07.2029 <span class="pno">[s. 20]</span></td></tr></table>
+  <h3>Kurum Görüşleri (DSİ / İl Tarım / OGM / MAPEG)</h3><section class="card"><p style="margin:0;font-size:0.89rem;">DSİ 6. Bölge Müdürlüğü&#x27;nün 21.09.2025 tarihli görüşüyle Yılanlı Deresi drenaj koşulları dikkate alınarak Bitkisel Toprak Depo Alanı-2 dere yatağından uzaklaştırılıp 0,57 ha&#x27;dan 0,36 ha&#x27;ya küçültülmüş ve Ek-3.8&#x27;de Emniyetli Taban Kotu görüşüne yer verilmiştir [s. 16, 20]. DKMPGM tarafından (metinde 25.12.2026 tarihli ve 22645359 sayılı olarak anılan İDK görüşünde) sahanın Arsuz YHGS Sürdürülebilir Kullanım Bölgesi içinde kaldığı belirtilmiş, bunun üzerine yüzey pasa depolamasından vazgeçilerek yeraltı pasa depolaması taahhüt edilmiştir [s. 21]. Tabiat Varlıklarını Koruma Genel Müdürlüğü&#x27;nün 30.09.2025 tarihli yazısında alanda tescilli tabiat varlığı veya doğal sit bulunmadığı bildirilmiştir [s. 25]. Çevre Yönetimi Genel Müdürlüğü Hava Yönetimi Dairesi SKHKKY ve 2024/5 Genelgesi&#x27;ne uyulmasını şart koşmuş, Su ve Toprak Yönetimi Dairesi ise SKKY Madde 32 uyarınca İl Müdürlüğünden görüş alınacağının taahhüt edilmesini istemiş ancak rapor bunu faaliyet başlangıcı sonrasına ertelemiştir [s. 25]. MAPEG, OGM ve İl Tarım/5403-3573 görüşlerinin içerikleri sunulan sayfalarda yer almamaktadır [s. 16, 20–25].</p></section>
+  <h3>Bağlantılı Diğer İdari İzin ve Plan Süreçleri</h3><section class="card"><div class="badges" style="margin-top:0;"><span class="badge rev">MAPEG Revize İşletme Projesi Onayı (yeraltında pasa depolama ve tenör/rezerv uyumu için ÇED sonrası şart koşulmuştur) [s. 21]</span> <span class="badge rev">6831 Sayılı Orman Kanunu Kapsamında Orman İzni (meşcere alanları ve karaçam orman vejetasyonu nedeniyle) [s. 10, 13]</span> <span class="badge rev">DKMPGM / Arsuz Yaban Hayatı Geliştirme Sahası (YHGS) Yönetim Planı Uygunluk ve İzin İşlemleri [s. 21]</span> <span class="badge rev">5403 Sayılı Kanun Kapsamında Tarım Dışı Kullanım İzni ve 1/100.000 Ölçekli Çevre Düzeni Planı Uyum İşlemleri [s. 4, 16]</span></div><p class="sub" style="margin-top:8px;">Projenin sektörü ve kapsamı gereği ÇED sürecine paralel yürüyebilecek diğer ruhsat, lisans veya imar/plan işlemleri.</p></section>
+  <h3>Keşif ve Bilirkişi Heyeti İçin Önerilen Uzmanlık Alanları</h3><section class="card"><div class="badges" style="margin-top:0;"><span class="badge info">Maden Mühendisi (Yeraltı işletme, kapasite ve yeraltı pasa dolgu/tahkimat tekniği)</span> <span class="badge info">Jeoloji / Jeoteknik Mühendisi (Diri fay, heyelan, kaya düşmesi ve galeri stabilitesi)</span> <span class="badge info">Hidrojeoloji Mühendisi (Yılanlı Deresi, YAS boşalım noktaları ve asit maden drenajı riski)</span> <span class="badge info">Biyolog / Ekolog (Arsuz YHGS fauna habitatı ve endemik Centaurea ptosimopappoides florası)</span> <span class="badge info">Orman Mühendisi (Karaçam orman vejetasyonu, meşcere kaybı ve orman izin sınırı)</span> <span class="badge info">Çevre Mühendisi (Toz/gaz emisyonları, patlatma ve evsel atıksu bertarafı)</span> <span class="badge info">Şehir ve Bölge Plancısı (1/100.000 ÇDP ve YHGS arazi kullanım kararlarıyla uyum)</span></div><p class="sub" style="margin-top:8px;">Bilirkişi heyetinin tek sayıda uzmandan oluşması, proje niteliğine uygun tüm disiplinleri içermesi ve plan kararlarıyla ilişkili davalarda Şehir ve Bölge Plancısına yer verilmesi gerekmektedir.</p></section>
+  <div class="section-head-row" style="margin-top:16px;"><h3 style="margin:0;">HKT Tutanakları ve Bilirkişi İçin Taslak Teknik Sorular</h3><button type="button" class="btn-secondary no-print" id="copy-qs-btn">Soruları Kopyala</button></div><section class="card" style="margin-top:8px;"><ul style="margin:0;padding-left:20px;"><li>Raporun 20. sayfasında yıllık kapasite 50.000 ton/yıl belirtilirken 21. sayfasında 16.666 m³/yıl tüvenan kromun 3,0 ton/m³ yoğunlukla çarpımının 50.000 ton yerine 70.000 ton olarak yazılmasının ve ocak veriminin %67,56 gösterilmesinin gerekçesi nedir; ayrıca 21.09.2026 tarihli raporda DKMPGM görüşünün neden 25.12.2026 gibi sonraki bir tarihle anıldığı açıklanabilir mi? <span class="pno">[s. 2, s. 20, s. 21]</span></li>
+<li>Proje 2. sayfada ÇED Yönetmeliği Ek-1 Madde 25-a (25 hektar ve üzeri açık işletmeler) kapsamında gösterilmesine rağmen 20 ve 21. sayfalarda üretimin tamamen kapalı galeri yöntemiyle ve 8,74–8,75 ha yüzey kullanım alanında yapılacağı belirtilmektedir; 204,87 ha&#x27;lık 6 adet ÇED poligonu ile 11 galerinin yeraltı ve yerüstü fiili etki sınırları neden farklı gösterilmiştir? <span class="pno">[s. 2, s. 9, s. 20, s. 21]</span></li>
+<li>Arsuz Yaban Hayatı Geliştirme Sahası (YHGS) içinde planlanan projede yıllık 20.000 ton (8.000 m³/yıl) pasanın yeraltı ocak açıklıklarında depolanmasına ilişkin jeoteknik tahkimat/dolgu tasarımı ve MAPEG revize işletme projesi onayı neden ÇED Olumlu kararı öncesinde alınmamıştır; bu yeraltı depolamasının Yılanlı Deresi, YAS boşalım noktaları ve yakın diri fay hatları açısından riskleri nelerdir? <span class="pno">[s. 14, s. 20, s. 21]</span></li>
+<li>Çevre Yönetimi Genel Müdürlüğü Su ve Toprak Yönetimi Dairesi Başkanlığı&#x27;nın SKKY Madde 32 uyarınca evsel atıksu bertarafı konusunda İl Müdürlüğünden görüş alınmasına dair talebi neden &#x27;faaliyete başlandıktan sonraya&#x27; ertelenmiştir ve 18.03.2021 tarihinde yöre halkınca reddedilen Halkın Katılımı Toplantısı sonrasında 2026 Nihai ÇED öncesi yeni bir toplantı yapılmış mıdır? <span class="pno">[s. 20, s. 25]</span></li></ul><textarea id="qs-plain" style="display:none;">1. Raporun 20. sayfasında yıllık kapasite 50.000 ton/yıl belirtilirken 21. sayfasında 16.666 m³/yıl tüvenan kromun 3,0 ton/m³ yoğunlukla çarpımının 50.000 ton yerine 70.000 ton olarak yazılmasının ve ocak veriminin %67,56 gösterilmesinin gerekçesi nedir; ayrıca 21.09.2026 tarihli raporda DKMPGM görüşünün neden 25.12.2026 gibi sonraki bir tarihle anıldığı açıklanabilir mi? [s. 2, s. 20, s. 21]
+2. Proje 2. sayfada ÇED Yönetmeliği Ek-1 Madde 25-a (25 hektar ve üzeri açık işletmeler) kapsamında gösterilmesine rağmen 20 ve 21. sayfalarda üretimin tamamen kapalı galeri yöntemiyle ve 8,74–8,75 ha yüzey kullanım alanında yapılacağı belirtilmektedir; 204,87 ha&#x27;lık 6 adet ÇED poligonu ile 11 galerinin yeraltı ve yerüstü fiili etki sınırları neden farklı gösterilmiştir? [s. 2, s. 9, s. 20, s. 21]
+3. Arsuz Yaban Hayatı Geliştirme Sahası (YHGS) içinde planlanan projede yıllık 20.000 ton (8.000 m³/yıl) pasanın yeraltı ocak açıklıklarında depolanmasına ilişkin jeoteknik tahkimat/dolgu tasarımı ve MAPEG revize işletme projesi onayı neden ÇED Olumlu kararı öncesinde alınmamıştır; bu yeraltı depolamasının Yılanlı Deresi, YAS boşalım noktaları ve yakın diri fay hatları açısından riskleri nelerdir? [s. 14, s. 20, s. 21]
+4. Çevre Yönetimi Genel Müdürlüğü Su ve Toprak Yönetimi Dairesi Başkanlığı&#x27;nın SKKY Madde 32 uyarınca evsel atıksu bertarafı konusunda İl Müdürlüğünden görüş alınmasına dair talebi neden &#x27;faaliyete başlandıktan sonraya&#x27; ertelenmiştir ve 18.03.2021 tarihinde yöre halkınca reddedilen Halkın Katılımı Toplantısı sonrasında 2026 Nihai ÇED öncesi yeni bir toplantı yapılmış mıdır? [s. 20, s. 25]</textarea></section>
+  <p class="sub" style="margin-top:10px;"><em>İnceleme sınırları:</em> Toplam 1.508 sayfalık (1.317 metin çıkarılabilir, 191 taranmış) Nihai ÇED Raporu PDF dosyasından yalnızca kapak, içindekiler/tablolar/şekiller/ekler dizini, kısaltmalar, teknik olmayan özet ve kurum görüşlerinin bir kısmını içeren 21 sayfa ([1–18, 20–21, 25]) incelenebilmiştir. Bu nedenle Bölüm I–VII gövde metinleri, EK-4.2 (flora, fauna ve 2026 YHGS ekolojik etki raporları), EK-4.3 (hidroloji/hidrojeoloji ve su analizleri), EK-4.4/4.5/4.6/4.7 teknik ekleri ile EK-3 kapsamındaki taranmış resmi kurum görüşleri ve HKT tutanağı doğrudan denetlenememiştir.</p>
+
+
+  <h2>Konum Haritası ve 3 km Çevre Taraması</h2>
+  <div class="map-box">
+    <div id="digest-map"></div>
+    <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (70 nokta, datum: UTM-Z36/ED50, sayfa: s.234, s.416, s.417, s.426, s.427, s.428).</span></div>
+  </div>
+  <h3>Bağımsız Mekânsal Doğrulama (3 km · OpenStreetMap)</h3><table class="kv"><tr><th>Zeytinlik / Meyve Bahçesi (3573 m.20)</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th>Akarsu / Sulak Alan / Su Kaynağı</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th>Korunan Alan / Orman</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th>En Yakın Yerleşimler (Yöre Sakinleri)</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th>Okul / Sağlık Tesisleri</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr></table><p class="sub"><em>Not:</em> OpenStreetMap gönüllü harita verisidir; haritada eksik veya eski kayıtlar olabilir. Kesin mesafe ve zeytinlik/korunan alan tespiti için uydu görüntüsü, İlçe Tarım kayıtları ve mahallinde keşif esas alınmalıdır.</p>
+
+  <h2>Ham Kayıt ve Derin Teknik Ekler</h2>
+  <details class="accordion">
+    <summary>Resmi Duyuru Metni (Bakanlık İlanı)</summary>
+    <div class="accordion-body"><blockquote>HATAY ili ARSUZ,  ilcesinde HATAY İli ARSUZ,  ilcesinde Krommer Mad. Mer. Nak. İth. İhr. San. ve Tic. Ltd. Şti.tarafından yapılması planlanan 20066936 (Er:1076813) RUHSAT NOLU KROM OCAĞI projesi ile ilgili olarak hazırlanan ÇED Raporu , İnceleme ve Değerlendirme Komisyonu (İDK) tarafından incelenerek son şekli verilmiş olup, söz konusu rapor halkın görüş ve önerilerini almak üzere ÇED Yönetmeliği&#x27;nin 14.Maddesi (1) no&#x27;lu bendi kapsamında Bakanlıkta ve Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü&#x27;nde on (10) takvim günü görüşe açılmıştır. Bakanlığa/Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü&#x27;ne iletilen görüşler projeyle ilgili karar alma sürecinde dikkate alınacaktır. Görüş ve öneriler için bu süreç içerisinde Çevre, Şehircilik ve İklim Değişikliği Bakanlığı&#x27;na veya HATAY Çevre ve Şehircilik İl Müdürlüklerine müracaat edilebilir. İlgililere ve kamuoyuna duyurulur.</blockquote></div>
+  </details>
+  <details class="accordion">
+    <summary>Otomatik Metin Taraması (9 Deterministik Kontrol)</summary>
+    <div class="accordion-body">
+      <table class="kv" style="margin-top:0;"><tr><th>Saha veya arazi çalışması ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Literatür taraması ifadesi</th><td><span class="badge warn">Literatür ifadesi mevcut</span></td></tr>
+<tr><th>Mevsimsel örnekleme ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Kümülatif etki değerlendirmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>3573 sayılı Zeytincilik Kanunu veya zeytinlik ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Yeraltı suyu, akifer veya hidrojeoloji ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Endemik tür, IUCN veya Bern Sözleşmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Kapasite artışı, ilave ünite veya eşik değer ifadesi</th><td><span class="badge warn">Metinde geçmektedir — parçalama / 2009/7 kontrolü</span></td></tr>
+<tr><th>2009/7 Genelgesi veya yargı kararı sonrası revizyon ifadesi</th><td><span class="badge warn">Metinde geçmektedir — parçalama / 2009/7 kontrolü</span></td></tr>
+<tr><th>Kurum görüşleri (DSİ, İl Tarım, OGM, MAPEG)</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Deprem, fay hattı veya jeoteknik stabilite ifadesi</th><td><span class="badge warn">Literatür ifadesi mevcut</span></td></tr></table>
+      <p class="sub">Metin katmanı (OCR) bulunmayan taranmış harita ve kurum görüşü ekleri otomatik taramaya dahil edilmemiştir.</p>
+    </div>
+  </details>
+  <details class="accordion">
+    <summary>Sayfa Kaynaklı Ham Alıntılar (7 Teknik Başlık)</summary>
+    <div class="accordion-body"><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Koordinatlar, Parsel ve Alan Büyüklüğü <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(298 sayfa: s.2, s.4, s.5, s.16, s.20, s.21, s.22, s.23, s.27, s.31, s.35, s.39, s.43, s.44 (+284 sayfa))</span></h3><div class="hit"><span class="pno">[s. 2]</span> <code>koordinat</code> — …, Mevkii) Hatay İli, Arsuz İlçesi, S:20066936 Ruhsat Numaralı Saha Pafta numarası: p35b3 Proje için seçilen yerin koordinatları: zon Proje için seçilen yerin koordinatları Ek-1’de verilmiştir. Ruhsat numarası (İR ve ER): RN:20066936 (ER:…</div>
+<div class="hit"><span class="pno">[s. 4]</span> <code>Koordinat</code> — …lanının Tanımlanması ve Neye Göre Belirlendiğinin Açıklanması, Proje Alanı ve Etki Alanının Harita Üzerinde Gösterimi, Koordinat Bilgileri Tanımı (Yer Bulduru Haritası, Proje Alanı ve Yakın Çevresinin Fotoğrafları) ................................…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>Koordinat</code> — …............................................... II-109 II.12.1. Tarımsal Faaliyetler (Tarım Arazileri, Büyüklükleri, Koordinatları, Harita Üzerinde İşaretlenmesi, Ürün Desenleri ve Bunların Yıllık Üretim Miktarı, Tarım Reformu Uygulama Alanları…</div>
+<div class="hit"><span class="pno">[s. 16]</span> <code>KOORDİNAT</code> — …İHR. SAN. VE TİC. LTD. ŞTİ. 20066936 RUHSAT NUMARALI (ER: 1076813) KROM OCAĞI ÇED RAPORU xiv EKLER DİZİNİ EK- 1: KOORDİNATLAR (ÇED Alanı ve Ünite Alanlarına İlişkin Tüm Koordinatlar ve Zon) EK- 2: HARİTALAR EK-2.1: 1/25.000 Ölçekli Topogr…</div>
+<div class="hit"><span class="pno">[s. 16]</span> <code>Koordinat</code> — …R: 1076813) KROM OCAĞI ÇED RAPORU xiv EKLER DİZİNİ EK- 1: KOORDİNATLAR (ÇED Alanı ve Ünite Alanlarına İlişkin Tüm Koordinatlar ve Zon) EK- 2: HARİTALAR EK-2.1: 1/25.000 Ölçekli Topografik Harita EK-2.2: Yer Bulduru Haritası ve Uydu Harita…</div>
+<div class="hit"><span class="pno">[s. 20]</span> <code>323,78 ha</code> — …APORU xvii PROJENİN TEKNİK OLMAYAN ÖZETİ Hatay İli, Arsuz İlçesi, S.20066936 Ruhsat Nolu, İşletme Ruhsat Sahası 1.323,78 ha&#x27;lık sahanın 204,87 ha’lık kısmında Krommer Mad. Mer. Nak. İth. İhr. San. ve Tic. Ltd. Şti. tarafından “20066936 (ER:1…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Su Kullanımı, Hidrojeoloji ve Deşarj <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(167 sayfa: s.5, s.7, s.16, s.18, s.21, s.25, s.26, s.27, s.28, s.29, s.30, s.50, s.70, s.71 (+153 sayfa))</span></h3><div class="hit"><span class="pno">[s. 5]</span> <code>Yeraltısuyu</code> — …Bölgesel Hidrojeolojik Özellikler (Proje Alanının Bağlı Bulunduğu Hidrojeolojik Sistem Tanımlanmalı; Çalışmanın Ölçeği Yeraltısuyu Sistemi Ve Hidrojeolojik Etkileşim İçinde Olabileceği Yerüstü Kütleleri İle Komşu Akiferleri de Kapsayacak Şekilde Seç…</div>
+<div class="hit"><span class="pno">[s. 7]</span> <code>Yeraltı Suyu</code> — …................................. III-68 III.17 Proje Kapsamında Gerçekleştirilecek Faaliyetler Sonucunda Yüzeysel ve Yeraltı Suyu Kaynaklarının Etkilenme Durumları ve Alınacak Tedbirler ........................................................... II…</div>
+<div class="hit"><span class="pno">[s. 16]</span> <code>Atıksu</code> — ….12: Sağlık Koruma Bandı Haritası EK- 3: RESMİ BELGELER EK-3.1: MAPEG Evrakları - Maden İşletme Ruhsatı EK-3.2: Atıksu ve Su Kullanımına İlişkin Görüşler EK-3.3 Meteorolojik Veriler EK-3.4 Madencilik Faaliyetine Ait Noter Onaylı Taahhüt…</div>
+<div class="hit"><span class="pno">[s. 18]</span> <code>Yeraltı Suyu</code> — …adeli Değer vb. ve benzeri VU Hassas W Batı WNW Batı-Kuzeybatı WSW Batı-Güneybatı YAS Yeraltı Suyu μg/m3 mikrogram/metreküp % Yüzde µm mikrometre 0C Santigrat derece</div>
+<div class="hit"><span class="pno">[s. 21]</span> <code>16.666 m3/yıl</code> — …ayacaktır. Son durumda yapılan çalışmalar neticesinde yıllık toplam 24.666 m3 kazı yapılacaktır. Bu kazı miktarının 16.666 m3/yıl (%67,56’ya denk gelmektedir) tüvenan krom, geriye kalan 8.000 m3/yıl (%32,44’e denk gelmektedir.) ise pasa malzeme ola…</div>
+<div class="hit"><span class="pno">[s. 21]</span> <code>8.000 m3/yıl</code> — …24.666 m3 kazı yapılacaktır. Bu kazı miktarının 16.666 m3/yıl (%67,56’ya denk gelmektedir) tüvenan krom, geriye kalan 8.000 m3/yıl (%32,44’e denk gelmektedir.) ise pasa malzeme olacaktır. Krom yoğunluğu 3,0 ton/m3 olup yıllık tüvenan krom üretim mi…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Korunan Alanlar, Orman ve Zeytinlikler <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(41 sayfa: s.4, s.5, s.25, s.31, s.33, s.34, s.108, s.110, s.111, s.112, s.113, s.115, s.119, s.149 (+27 sayfa))</span></h3><div class="hit"><span class="pno">[s. 4]</span> <code>Özel Çevre Koruma</code> — …oruma Alanları, Boğaziçi Kanununa göre koruma altına alınan alanlar, Biyogenetik Rezerv Alanları, Biyosfer Rezervleri, Özel Çevre Koruma Bölgeleri, Özel Koruma Alanları, içme ve kullanma su kaynakları ile ilgili koruma alanları, Turizm Alan ve Merkezleri…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>Mutlak Tarım</code> — …............................................................ II-87 II.10. Toprak Özellikleri ve Arazi Kullanım Durumu (Mutlak Tarım Arazileri, Özel Ürün Arazileri, Dikili Tarım Arazileri, Sulu Tarım Arazileri ve Marjinal Tarım Arazileri) ............…</div>
+<div class="hit"><span class="pno">[s. 25]</span> <code>doğal sit</code> — …i mevzuatı bakımından yapılan inceleme ve değerlendirme sonucunda proje alanında herhangi bir tescilli tabiat varlığı, doğal sit alanının bulunmadığı belirtilmiştir.’’ Tabiat Varlıklarını Koruma Genel Müdürlüğü’nün bila 30.09.2025 tarih ve 1366…</div>
+<div class="hit"><span class="pno">[s. 31]</span> <code>orman alanı</code> — …li mülkiyet izinleri alınacaktır. Gerekli mülkiyet izinleri alınmadan faaliyetlere başlanmayacaktır. Proje alanı ve orman alanı kullanımına ilişkin bilgiler: 1. Proje sahasının toplam yüzölçümü 204,87 ha olup, söz konusu alanın tümü orman alanı…</div>
+<div class="hit"><span class="pno">[s. 33]</span> <code>Mutlak tarım</code> — …apılacak olan etüt çalışması sonucunda tarım arazilerinin bulunması durumunda a) 5403 sayılı Kanunun 13. Maddesinde &quot; Mutlak tarım arazileri, özel ürün arazileri, dikili tarım arazileri ile sulu tarım arazileri tarımsal üretim amacı dışında kullanıl…</div>
+<div class="hit"><span class="pno">[s. 33]</span> <code>3573 sayılı</code> — …kmü kapsamında proje sahası içerisinde kalan tarım arazileri Kanunun bu maddesi kapsamında değerlendirilecektir. 3-) 3573 sayılı Zeytinciliğin Islahı ve Yabanilerinin Aşılattırılması Hakkında Kanun kapsamında yapılacak inceleme ve değerlendirmeler…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Flora, Fauna ve Saha Metodolojisi <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(181 sayfa: s.4, s.7, s.10, s.14, s.16, s.17, s.27, s.28, s.29, s.30, s.73, s.106, s.112, s.113 (+167 sayfa))</span></h3><div class="hit"><span class="pno">[s. 4]</span> <code>Flora ve Fauna</code> — …anına mesafeleri, olası etkileri,) ....................................................................... II-11 II.3. Flora ve Fauna (Proje alanı ve etki alanında bulunan flora türleri, etkilenecek alandaki türler, bu çalışmaların hangi dönemde yap…</div>
+<div class="hit"><span class="pno">[s. 4]</span> <code>endemik</code> — …nesli tehlikeye düşmüş türler, bunların yaşama ortamları ve tehlike kategorilerinin Red Data Book’a göre irdelenmesi, endemik türler ile önemli bitki alanı bulunması durumunda alınacak önlemler, flora tablosunun oluşturulması, alanda bulunan bi…</div>
+<div class="hit"><span class="pno">[s. 4]</span> <code>Bern Sözleşmesi</code> — …incelenmesi, faunanın uygun formda düzenlenmesi, Kara Avcılığı Kanunu ve Yönetmelikleri kapsamında yapılacak işlemler, Bern Sözleşmesi kapsamında bulunan türlerin belirlenmesi, proje faaliyetlerinden etkilenecek canlılar için alınması gereken koruma önl…</div>
+<div class="hit"><span class="pno">[s. 7]</span> <code>endemik</code> — …i Mesafeler ........................ III-70 III.19 Projenin İnşaat ve İşletme Döneminde Flora – Fauna (Mevcut türler, endemik türlerin bulunduğu yerler, önemli bitki alanı bulunan yerler ve varsa nesli tehlike altında olan fauna türlerinin yaş…</div>
+<div class="hit"><span class="pno">[s. 10]</span> <code>IUCN</code> — ….7. Proje alanında ve yakın çevresinde bulunan ve görülmesi muhtemel Mammalia (Memeliler) sınıfına ait tür listesi ile IUCN (Kırmızı Liste) (www.redlist.org), Bern (Avrupa Birliği Bern Sözleşmesi) ve CITES ek listelerindeki koruma durumları (…</div>
+<div class="hit"><span class="pno">[s. 10]</span> <code>Kırmızı Liste</code> — …oje alanında ve yakın çevresinde bulunan ve görülmesi muhtemel Mammalia (Memeliler) sınıfına ait tür listesi ile IUCN (Kırmızı Liste) (www.redlist.org), Bern (Avrupa Birliği Bern Sözleşmesi) ve CITES ek listelerindeki koruma durumları (L.: literatür k…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Emisyonlar, Jeokimya ve Atıklar <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(248 sayfa: s.4, s.5, s.7, s.14, s.16, s.17, s.23, s.24, s.34, s.40, s.57, s.71, s.72, s.75 (+234 sayfa))</span></h3><div class="hit"><span class="pno">[s. 4]</span> <code>Deprem</code> — …enmesi) ........ II-7 II.1.3. Proje Alanı ve Yakın Çevresinde Bulunan Tarım Arazilerinin, Yeraltı ve Yüzey Sularının, Deprem Kuşaklarının, Jeolojik Yapının, Yerleşim Alanlarının, Ulaşım Ağının, Enerji İletim Hatlarının, Boru Hatlarının, Arazi…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>deprem</code> — …...................................................... II-48 II.6. Doğal Afet Durumu (7269 sayılı yasada belirtilen deprem dışındaki heyelan, su baskını, çığ, kaya düşmesi vb. afet riskleri hakkında bilgi verilmeli, ilgili haritaları üzerind…</div>
+<div class="hit"><span class="pno">[s. 7]</span> <code>KÜMÜLATİF</code> — …................................................................................................ III-100 IV. BÖLÜM 4: KÜMÜLATİF ÇEVRESEL ETKİ DEĞERLENDİRME (ÇED Raporunun bu bölümünde planlanan projenin Bölüm III’de belirlenen İnşaat Öncesi, İn…</div>
+<div class="hit"><span class="pno">[s. 14]</span> <code>Deprem</code> — …ası ........................................................... II-79 Şekil- II-36. Ruhsat Alanının AFAD, 2018 Türkiye Deprem Tehlike Haritası Üzerinde Gösterimi II-80 Şekil- II-37. Havzaların Türkiye İçindeki Konumu ...........................…</div>
+<div class="hit"><span class="pno">[s. 16]</span> <code>Deprem</code> — …duru Haritası ve Uydu Haritası EK-2.3: 1/10.000 ölçekli Vaziyet Planı EK-2.4: Jeoloji Haritası / Dirifay Haritası / Deprem Haritası EK-2.5: Hidroloji ve Hidrojeoloji Haritası EK-2.6: Korunan Alan Haritası EK-2.7: Kadastro Haritası, Arazi V…</div>
+<div class="hit"><span class="pno">[s. 17]</span> <code>Gürültü</code> — …icaretine İlişkin Bir Sözleşme ÇDP Çevre Düzeni Planı ÇED Çevresel Etki Değerlendirmesi ÇGKY Çevresel Gürültü Kontrol Yönetmeliği DKMPGM Doğa Koruma ve Milli Parklar Genel Müdürlüğü DSİ Devlet Su İşleri E Doğu…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Proje Bedeli, Güç ve Kapasite <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(97 sayfa: s.2, s.3, s.4, s.20, s.21, s.22, s.25, s.43, s.49, s.63, s.67, s.71, s.74, s.76 (+83 sayfa))</span></h3><div class="hit"><span class="pno">[s. 2]</span> <code>Proje Bedeli</code> — …5900512163 Elazığ Ticaret Sicili Müdürlüğü - 12943 Projenin Adı 20066936 RUHSAT NUMARALI (ER: 1076813) KROM OCAĞI Proje Bedeli 8.256.356,10 TL Proje İçin Seçilen Yerin Açık Adresi (İli, İlçesi, Mevkii) Hatay İli, Arsuz İlçesi, S:20066936 Ru…</div>
+<div class="hit"><span class="pno">[s. 3]</span> <code>Kapasite</code> — …26 I.3.1 Proje Kapsamında Kullanılacak Üretim Yöntemleri ............................................... I-27 I.3.2 Kapasite ve alan bilgilerinin mevcut, planlanan ve toplam olarak tablo şeklinde gösterilmesi ..................................…</div>
+<div class="hit"><span class="pno">[s. 4]</span> <code>Kapasite</code> — …Proje Kapsamındaki Ulaşım Planı (Ulaşım Güzergâhı (alternatif güzergahlar dahil) Güzergâh Yollarının Mevcut Durumu ve Kapasitesi, Hangi Amaçlar İçin Kullanıldığı, Mevcut Trafik Yoğunluğu, Yerleşim Yerlerine Göre Konumu, Yapılması Düşünülen Tamir…</div>
+<div class="hit"><span class="pno">[s. 20]</span> <code>50.000 ton/yıl</code> — …angi bir çalışma yoktur. Söz konusu proje kapsamında 1.323,78 ha’lık ruhsat sahasının 204,87 ha’lık kısmında yıllık 50.000 ton/yıl kapasite ile yeraltı ocak işletmecili ile krom üretim faaliyeti gerçekleştirilmesi planlanmaktadır. Proje kapsamında ü…</div>
+<div class="hit"><span class="pno">[s. 20]</span> <code>kapasite</code> — …a yoktur. Söz konusu proje kapsamında 1.323,78 ha’lık ruhsat sahasının 204,87 ha’lık kısmında yıllık 50.000 ton/yıl kapasite ile yeraltı ocak işletmecili ile krom üretim faaliyeti gerçekleştirilmesi planlanmaktadır. Proje kapsamında üretimin t…</div>
+<div class="hit"><span class="pno">[s. 21]</span> <code>70.000 ton/yıl</code> — …r. ÇED Talep Alanı; ÇED.1, ÇED.2, ÇED.3, ÇED.4, ÇED.5 ve ÇED.6 olarak belirtilmiştir. ÇED Başvuru aşamasında toplam 70.000 ton/yıl kazı yapılması planlanmış, bunun 50.000 ton/yıl tüvenan krom geriye kalan 20.000 ton/yıl pasa malzemesi olarak planlan…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Proje Parçalama, Kapasite Artışı ve Eşik Değerler <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(186 sayfa: s.5, s.13, s.16, s.20, s.22, s.23, s.27, s.28, s.29, s.33, s.34, s.36, s.37, s.39 (+172 sayfa))</span></h3><div class="hit"><span class="pno">[s. 5]</span> <code>Mutlak Tarım</code> — …............................................................ II-87 II.10. Toprak Özellikleri ve Arazi Kullanım Durumu (Mutlak Tarım Arazileri, Özel Ürün Arazileri, Dikili Tarım Arazileri, Sulu Tarım Arazileri ve Marjinal Tarım Arazileri) ............…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>5403 Sayılı</code> — …Dışına Çıkarılacak Tarım Arazilerinin Vasıflarını Gösterir Bilgi ve Belgeler (proje alanı ve etki alanındaki alanların 5403 Sayılı Toprak Koruma Kanunu ve Arazi Kullanımı Kanunu uyarınca değerlendirilmesi), Mera Alanları, Koordinatları, Harita Üzer…</div>
+<div class="hit"><span class="pno">[s. 13]</span> <code>Ruhsat alanı</code> — …Ruhsat alanı genelleştirilmiş stratigrafik dikme kesiti (Ölçeksiz). .............................. II-59 Şekil- II-19. Ruhsat alanı “Jeoloji Haritası ve A- A’ Jeolojik Kesiti”, a: Türkiye’ deki ofiyolitik kayaçların dağılımı (Dilek &amp; Flower, 2003) ye…</div>
+<div class="hit"><span class="pno">[s. 16]</span> <code>ÇED Alanı</code> — …İC. LTD. ŞTİ. 20066936 RUHSAT NUMARALI (ER: 1076813) KROM OCAĞI ÇED RAPORU xiv EKLER DİZİNİ EK- 1: KOORDİNATLAR (ÇED Alanı ve Ünite Alanlarına İlişkin Tüm Koordinatlar ve Zon) EK- 2: HARİTALAR EK-2.1: 1/25.000 Ölçekli Topografik Harita E…</div>
+<div class="hit"><span class="pno">[s. 16]</span> <code>Ruhsat Alanı</code> — …Halkın Bilgilendirilmesi ve Sürece Katılımı Toplantısı Tutanağı Ek-3.6: Mahalli Çevre Kurulu Kararı İle 20066936 Nolu Ruhsat Alanı Kroki ve Uydu Görüntüsü Ek-3.7: DKMP Genel Müdürlüğü görüşüne istinaden hazırlanan Noter Onaylı Taahhütname-Doğa Kor…</div>
+<div class="hit"><span class="pno">[s. 20]</span> <code>Ruhsat Alanı</code> — …Erişim Numarası 1076813 Ruhsat Grubu IV (c) Yürürlüğe Giriş Tarihi 31.07.2019 Ruhsatın Bitim Tarihi 31.07.2029 Ruhsat Alanı 1323,78 ha Ruhsat Safhası İşletme Ruhsat Sahibi Krommer Mad. Mer. Nak. İth. İhr. San. ve Tic. Ltd. Şti. Ruhsa…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Kurum Görüşleri (DSİ, İl Tarım, OGM, MAPEG, SİT) <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(75 sayfa: s.16, s.17, s.20, s.21, s.26, s.27, s.28, s.29, s.30, s.31, s.33, s.50, s.61, s.70 (+61 sayfa))</span></h3><div class="hit"><span class="pno">[s. 16]</span> <code>MAPEG</code> — …Haritası EK-2.11: Sızdırmaz Fosseptik Planı EK-2.12: Sağlık Koruma Bandı Haritası EK- 3: RESMİ BELGELER EK-3.1: MAPEG Evrakları - Maden İşletme Ruhsatı EK-3.2: Atıksu ve Su Kullanımına İlişkin Görüşler EK-3.3 Meteorolojik Veriler EK…</div>
+<div class="hit"><span class="pno">[s. 16]</span> <code>DSİ</code> — …n hazırlanan Noter Onaylı Taahhütname-Doğa Koruma ve Milli Parklar Genel Müdürlügü 7. Bölge Müdürlüğü Görüşü Ek-3.8: DSİ 6.Bölge Müdürlüğü Emniyetli Taban Kotu Görüşü ve Diğer Görüşler EK- 4: RAPORLAR EK-4.1: Maden Atık Yönetim Planı (M…</div>
+<div class="hit"><span class="pno">[s. 17]</span> <code>DSİ</code> — …erlendirmesi ÇGKY Çevresel Gürültü Kontrol Yönetmeliği DKMPGM Doğa Koruma ve Milli Parklar Genel Müdürlüğü DSİ Devlet Su İşleri E Doğu EC Electrical Conductivity (Elektriksel İletkenlik) EN Tehlike Altında…</div>
+<div class="hit"><span class="pno">[s. 17]</span> <code>Devlet Su İşleri</code> — …esi ÇGKY Çevresel Gürültü Kontrol Yönetmeliği DKMPGM Doğa Koruma ve Milli Parklar Genel Müdürlüğü DSİ Devlet Su İşleri E Doğu EC Electrical Conductivity (Elektriksel İletkenlik) EN Tehlike Altında END Endemik ENE…</div>
+<div class="hit"><span class="pno">[s. 17]</span> <code>MAPEG</code> — …ük Risk Lw(dBA) Toplam Ses Gücü m metre m2 metrekare m3 metreküp MAK Merkez Av Komisyonu MAPEG Maden ve Petrol İşleri Genel Müdürlüğü MGM Meteoroloji Genel Müdürlüğü mm milimetre MTA Maden Tetk…</div>
+<div class="hit"><span class="pno">[s. 20]</span> <code>DSİ</code> — …ullanım alanı (galeri giriş alanları, bitkisel toprak ve cevher stok alanı olarak) 8,74 hektara küçültülmüştür. - DSİ 6. Bölge Müdürlüğünün 21.09.2025 tarih ve E-38292074-611.02-6303440 sayılı kurum görüşü doğrultusunda, ÇED-2 Alanında…</div></div></div>
+  </details>
+  <details class="accordion">
+    <summary>Belge Bölüm Haritası (25 başlık)</summary>
+    <div class="accordion-body"><ul style="margin:0;padding-left:20px;"><li><span class="pno">[s. 1]</span> Icindekiler</li>
+<li><span class="pno">[s. 3]</span> İÇİNDEKİLER LİSTESİ</li>
+<li><span class="pno">[s. 9]</span> TABLOLAR DİZİNİ</li>
+<li><span class="pno">[s. 13]</span> ŞEKİLLER DİZİNİ</li>
+<li><span class="pno">[s. 16]</span> EKLER DİZİNİ</li>
+<li><span class="pno">[s. 17]</span> KISALTMALAR LİSTESİ</li>
+<li><span class="pno">[s. 20]</span> PROJENİN TEKNİK OLMAYAN ÖZETİ</li>
+<li><span class="pno">[s. 39]</span> Bolum1</li>
+<li><span class="pno">[s. 39]</span> I.BÖLÜM 1 - PROJENİN TANIMI, AMACI VE ÖZELLİKLERİ</li>
+<li><span class="pno">[s. 39]</span> I.1 Projenin Tanımı ve Amaçları   (Projenin konusu, Ekonomik ve Sosyal Yönden Önem ve Gerekliliği, Hizmet amaçları, Mevcut ve/veya Planlanan Projelerle İlişkisi, Projenin Yatırım ve İşletme Süresi, Zamanlama Tablosu, Projenin İnşaat ve İşletme Aşamala...</li>
+<li><span class="pno">[s. 43]</span> I.2 Proje Kapsamındaki Faaliyet Ünitelerinin Konumu (Bütün idari ve sosyal ünitelerin, teknik altyapı ünitelerinin varsa diğer ünitelerin proje alanı içindeki konumlarının vaziyet planı üzerinde gösterimi, bunlar için belirlenen kapalı ve açık alan bü...</li>
+<li><span class="pno">[s. 49]</span> I.2.1 Yeraltı Faaliyetleri</li>
+<li><span class="pno">[s. 56]</span> I.2.2 Geçici Atık Depolama Tesisi</li>
+<li><span class="pno">[s. 57]</span> I.2.3 Bitkisel Toprak Depolama Alanı</li>
+<li><span class="pno">[s. 60]</span> I.2.4 Cevher Stok Alanı</li>
+<li><span class="pno">[s. 60]</span> I.2.5 Pasa Alanı</li>
+<li><span class="pno">[s. 60]</span> I.2.6 Nakliye Güzergahı</li>
+<li><span class="pno">[s. 62]</span> I.2.7 Şantiye/İdari Bina</li>
+<li><span class="pno">[s. 62]</span> I.2.8 Patlayıcı ve Diğer Kimyasalların Tutulacağı Asıl Üniteden Ayrı Depo/Stok Binası ve Yalıtım Projesi</li>
+<li><span class="pno">[s. 62]</span> I.2.9 Diğer hususlar</li></ul></div>
+  </details>
+
+  <div class="notice">
+    Bu sayfa, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın kamuya açık <code>eced-duyuru.csb.gov.tr</code> duyuru portalındaki kayıtlar esas alınarak bilgilendirme amacıyla hazırlanmıştır. Alıntıların tamamı 1 tabanlı PDF sayfa numarasıyla (<code>[s. N]</code>) gösterilmektedir. Yasal sürelerin ve hukuki başvuru yollarının yetkili hukukçular tarafından teyit edilmesi gerekir.
+  </div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+
+(() => {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('eced_theme');
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  function isDarkNow() {
+    const cur = root.getAttribute('data-theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return cur ? cur === 'dark' : prefersDark;
+  }
+  window.__ecedIsDark = isDarkNow;
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function syncLabel() {
+    btn.textContent = isDarkNow() ? 'Açık Tema' : 'Koyu Tema';
+  }
+  syncLabel();
+  btn.addEventListener('click', () => {
+    const next = isDarkNow() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('eced_theme', next);
+    syncLabel();
+    window.dispatchEvent(new CustomEvent('eced-theme-change', { detail: { dark: next === 'dark' } }));
+  });
+})();
+
+
+function createOsmTileLayer() {
+  return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap katkıda bulunanları'
+  });
+}
+
+(() => {
+  const copyBtn = document.getElementById('copy-qs-btn');
+  const qsTxt = document.getElementById('qs-plain');
+  if (copyBtn && qsTxt) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(qsTxt.value);
+        copyBtn.textContent = 'Kopyalandı ✓';
+        setTimeout(() => (copyBtn.textContent = 'Soruları Kopyala'), 2200);
+      } catch (e) {
+        copyBtn.textContent = 'Kopyalanamadı';
+      }
+    });
+  }
+  if (typeof L === 'undefined') return;
+  const g = {"lat": 36.35227, "lon": 36.06715, "zoom": 12, "precision": "exact_pdf", "points": [[36.1668, 36.5797], [36.28682, 35.98298], [36.2933, 35.99436], [36.29323, 35.99714], [36.29583, 35.98333], [36.29794, 35.98897], [36.24941, 36.03719], [36.28429, 35.99402], [36.28654, 35.9941], [36.29133, 35.98316], [36.3144, 35.95103], [36.32743, 35.97099], [36.32744, 35.97101], [36.33097, 35.97456], [36.32731, 35.97113], [36.35028, 35.94972], [36.35021, 35.95219], [36.33206, 35.94997], [36.33295, 35.97581], [36.31314, 35.98222], [36.3133, 35.98236], [36.31305, 35.98233], [36.29957, 35.9642], [36.29801, 35.95886], [36.30301, 35.9235], [36.35836, 35.93938], [36.35477, 35.94813], [36.34539, 35.97102], [36.34547, 35.97136], [36.34538, 35.97158], [36.33361, 35.95309], [36.33317, 35.96942], [36.35442, 35.94589], [36.35071, 35.95198], [36.34753, 35.96245], [36.34837, 35.97393], [36.33402, 35.9716], [36.32921, 35.97308], [36.32921, 35.97304], [36.32918, 35.97306]], "gis_markers": [], "label": "HATAY / ARSUZ — 20066936 (Er:1076813) RUHSAT NOLU KROM OCAĞI"};
+  const map = L.map('digest-map').setView([g.lat, g.lon], g.zoom);
+  createOsmTileLayer().addTo(map);
+  if (g.precision === 'exact_pdf') {
+    L.circle([g.lat, g.lon], {
+      radius: 3000,
+      color: '#d97706',
+      weight: 1.5,
+      dashArray: '6 5',
+      fillColor: '#d97706',
+      fillOpacity: 0.04
+    }).bindTooltip('3 km yasal referans çemberi (3573 m.20)').addTo(map);
+    for (const gm of (g.gis_markers || [])) {
+      L.circleMarker([gm.lat, gm.lon], {
+        radius: 5,
+        color: '#ffffff',
+        fillColor: gm.color,
+        fillOpacity: 0.9,
+        weight: 1.5
+      }).bindPopup(gm.label).addTo(map);
+    }
+  }
+  if (g.precision === 'exact_pdf' && g.points.length > 1) {
+    const latlngs = g.points.map(p => [p[0], p[1]]);
+    const poly = L.polyline(latlngs, { color: '#175cd3', weight: 3, opacity: 0.85 }).addTo(map);
+    for (const ll of latlngs.slice(0, 30)) {
+      L.circleMarker(ll, { radius: 4, color: '#ffffff', fillColor: '#d92d20', fillOpacity: 0.9, weight: 1 }).addTo(map);
+    }
+    map.fitBounds(poly.getBounds().pad(0.25));
+  } else {
+    L.circleMarker([g.lat, g.lon], {
+      radius: g.precision === 'exact_pdf' ? 8 : 11,
+      color: '#ffffff',
+      fillColor: g.precision === 'exact_pdf' ? '#d92d20' : '#175cd3',
+      fillOpacity: g.precision === 'exact_pdf' ? 0.9 : 0.45,
+      weight: 2
+    }).bindPopup(g.label).addTo(map).openPopup();
+  }
+})();
+</script>
+</body>
+</html>
