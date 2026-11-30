@@ -125,7 +125,7 @@ uv run python -m unittest discover -s tests -v
 
 ## Daily Automated Scheduling (Turkish IP Requirement)
 
-`eced-duyuru.csb.gov.tr` drops TCP connections from foreign datacenter IP ranges (such as GitHub Actions' US runners), so portal polling runs from a **Turkish IP** (a local Linux machine or Turkish VPS), while GitHub Actions deploys `docs/` on every push:
+`eced-duyuru.csb.gov.tr` drops TCP connections from foreign datacenter IP ranges (such as GitHub Actions' US runners), so portal polling runs from a **Turkish IP** (a local Linux machine or Turkish VPS), while GitHub Actions (and/or Cloudflare Pages Git integration) deploys `docs/` on every push:
 
 ```bash
 chmod +x scripts/install-systemd-timer.sh
@@ -133,6 +133,38 @@ chmod +x scripts/install-systemd-timer.sh
 
 systemctl --user list-timers
 journalctl --user -u eced-watchdog.service -n 50 --no-pager
+```
+
+---
+
+## Cloudflare Pages Deployment & Terminal Analytics (`eced-stats`)
+
+The repo includes a zero-vendor, first-party analytics pipeline backed by **Cloudflare Pages** (`wrangler.jsonc`, `docs/_routes.json`) and **Cloudflare Workers Analytics Engine** (`functions/api/event.js`):
+
+- **Unlimited free static assets:** `docs/_routes.json` routes only `POST /api/event` to the Pages Function; all HTML, Markdown, and RSS assets bypass Functions.
+- **Privacy-first by construction:** No cookies, no client IDs, no IPs, no raw search strings — only allowlisted aggregate events (`page_view`, `filter_applied`, `search_used` bucket, `digest_opened`, `official_pdf_clicked`, `portal_clicked`, `copy_action`, `digest_printed`, `map_interacted`, `rss_clicked`, `guide_opened`, `markdown_downloaded`) with coarse country/region and referrer hostname.
+- **GitHub Pages safe:** The client beacon automatically disables itself on `*.github.io`, `localhost`, and `file://`.
+
+### One-Time Cloudflare Setup
+1. **Connect repo in Cloudflare Dashboard:** *Workers & Pages → Create → Pages → Connect to Git* → select `yanekyuk/eced-watchdog`, **Build command:** *(empty)*, **Build output directory:** `docs`. (Cloudflare picks up `wrangler.jsonc` and `functions/api/event.js` automatically — or deploy directly via `npx wrangler pages deploy docs`.)
+2. **Verify Analytics Engine binding:** Confirm `CED_EVENTS` → dataset `eced_watchdog_events` is bound under *Settings → Bindings* (auto-configured from `wrangler.jsonc`), and optionally enable **Cloudflare Web Analytics** under *Metrics* for baseline Core Web Vitals.
+3. **Create a read-only API token** (*My Profile → API Tokens → Create Custom Token* with **Account → Account Analytics → Read**) and add to `.env`:
+   ```bash
+   CLOUDFLARE_ACCOUNT_ID=your_account_id
+   CLOUDFLARE_API_TOKEN=your_read_only_analytics_token
+   ```
+
+### Query Usage from the Terminal
+```bash
+# Last 7 days summary (pageviews, conversion rates, top filings enriched from data/filings.json, provinces, referrers)
+uv run eced-stats
+
+# Last 30 days (up to 90d retention) or JSON output
+uv run eced-stats --days 30
+uv run eced-stats --days 30 --json
+
+# Ad-hoc SQL query against Workers Analytics Engine
+uv run eced-stats --sql "SELECT blob1 AS event, SUM(_sample_interval) AS n FROM eced_watchdog_events GROUP BY event ORDER BY n DESC"
 ```
 
 ---

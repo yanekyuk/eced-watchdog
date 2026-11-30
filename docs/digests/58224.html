@@ -654,7 +654,7 @@ pre.template-box {
 }
 </style>
 </head>
-<body>
+<body data-page="digest">
 <nav class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../index.html">
@@ -664,9 +664,9 @@ pre.template-box {
     </a>
     <div class="nav-links">
       <a class="nav-link " href="../index.html">Duyurular</a>
-      <a class="nav-link " href="../rehber.html">Kullanım Rehberi</a>
-      <a class="nav-link" href="../feed.xml">RSS</a>
-      <a class="nav-link" href="https://eced-duyuru.csb.gov.tr/eced-prod/duyurular.xhtml" target="_blank" rel="noopener">Resmi e-ÇED ↗</a>
+      <a class="nav-link " href="../rehber.html" data-track-event="guide_opened" data-track-detail="topbar">Kullanım Rehberi</a>
+      <a class="nav-link" href="../feed.xml" data-track-event="rss_clicked" data-track-detail="topbar">RSS</a>
+      <a class="nav-link" href="https://eced-duyuru.csb.gov.tr/eced-prod/duyurular.xhtml" target="_blank" rel="noopener" data-track-event="portal_clicked" data-track-detail="topbar">Resmi e-ÇED ↗</a>
       <button id="theme-toggle" class="theme-btn" type="button">Tema</button>
     </div>
   </div>
@@ -686,9 +686,9 @@ pre.template-box {
       
     </div>
     <div class="actions no-print" style="border-top:none;padding-top:4px;">
-      <a class="btn-primary" href="http://eced.csb.gov.tr/jsp/dosya/dosyaGoster.htm?tempAd=dosya_8199187412168823314.tmp&amp;orjinalAd=58224_Son_Sekli_Verilen_Rapor.pdf&amp;yuklemeTarihi=2026-10-27" target="_blank" rel="noopener">Resmi PDF Dosyası ↗</a>
-      <a class="btn-secondary" href="http://eced.csb.gov.tr/jsp/ek1/58224" target="_blank" rel="noopener">e-ÇED Portal Kaydı ↗</a>
-      <a class="btn-secondary" href="58224.md">Markdown (.md)</a>
+      <a class="btn-primary" href="http://eced.csb.gov.tr/jsp/dosya/dosyaGoster.htm?tempAd=dosya_8199187412168823314.tmp&amp;orjinalAd=58224_Son_Sekli_Verilen_Rapor.pdf&amp;yuklemeTarihi=2026-10-27" target="_blank" rel="noopener" data-track-event="official_pdf_clicked" data-track-fid="58224" data-track-prov="BURSA" data-track-stage="iyuk_20a" data-track-detail="digest">Resmi PDF Dosyası ↗</a>
+      <a class="btn-secondary" href="http://eced.csb.gov.tr/jsp/ek1/58224" target="_blank" rel="noopener" data-track-event="portal_clicked" data-track-fid="58224" data-track-prov="BURSA" data-track-stage="iyuk_20a" data-track-detail="digest">e-ÇED Portal Kaydı ↗</a>
+      <a class="btn-secondary" href="58224.md" data-track-event="markdown_downloaded" data-track-fid="58224" data-track-prov="BURSA" data-track-stage="iyuk_20a" data-track-detail="digest">Markdown (.md)</a>
       <button type="button" class="btn-secondary" onclick="window.print()">Yazdır / PDF</button>
     </div>
   </header>
@@ -859,6 +859,62 @@ pre.template-box {
 })();
 
 
+(() => {
+  const host = window.location.hostname || '';
+  const enabled = window.location.protocol !== 'file:'
+    && host !== ''
+    && host !== 'localhost'
+    && host !== '127.0.0.1'
+    && !host.endsWith('.github.io');
+
+  function refHost() {
+    try {
+      if (!document.referrer) return 'direct';
+      const u = new URL(document.referrer);
+      return u.hostname && u.hostname !== host ? u.hostname : 'direct';
+    } catch {
+      return 'direct';
+    }
+  }
+
+  const initialRef = refHost();
+
+  window.__ecedTrack = function(event, props) {
+    if (!enabled || !event) return;
+    try {
+      const p = props || {};
+      const body = JSON.stringify({
+        event: String(event),
+        page: p.page || '',
+        filing_id: p.filing_id || '',
+        province: p.province || '',
+        stage: p.stage || '',
+        detail: p.detail || '',
+        ref_host: p.ref_host || initialRef,
+        value: typeof p.value === 'number' ? p.value : 0
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/event', new Blob([body], { type: 'text/plain' }));
+      } else {
+        fetch('/api/event', { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+      }
+    } catch {}
+  };
+
+  document.addEventListener('click', (ev) => {
+    const el = ev.target && ev.target.closest ? ev.target.closest('[data-track-event]') : null;
+    if (!el) return;
+    window.__ecedTrack(el.dataset.trackEvent, {
+      page: el.dataset.trackPage || document.body.dataset.page || '',
+      filing_id: el.dataset.trackFid || '',
+      province: el.dataset.trackProv || '',
+      stage: el.dataset.trackStage || '',
+      detail: el.dataset.trackDetail || ''
+    });
+  });
+})();
+
+
 function createOsmTileLayer() {
   return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
@@ -867,6 +923,14 @@ function createOsmTileLayer() {
 }
 
 (() => {
+  const trackBase = {"page": "digest", "filing_id": "58224", "province": "BURSA", "stage": "iyuk_20a"};
+  window.__ecedTrack('page_view', trackBase);
+  let printTracked = false;
+  window.addEventListener('beforeprint', () => {
+    if (printTracked) return;
+    printTracked = true;
+    window.__ecedTrack('digest_printed', trackBase);
+  });
   const copyBtn = document.getElementById('copy-qs-btn');
   const qsTxt = document.getElementById('qs-plain');
   if (copyBtn && qsTxt) {
@@ -874,6 +938,7 @@ function createOsmTileLayer() {
       try {
         await navigator.clipboard.writeText(qsTxt.value);
         copyBtn.textContent = 'Kopyalandı ✓';
+        window.__ecedTrack('copy_action', Object.assign({}, trackBase, { detail: 'hkt_questions' }));
         setTimeout(() => (copyBtn.textContent = 'Soruları Kopyala'), 2200);
       } catch (e) {
         copyBtn.textContent = 'Kopyalanamadı';
@@ -900,7 +965,9 @@ function createOsmTileLayer() {
         fillColor: gm.color,
         fillOpacity: 0.9,
         weight: 1.5
-      }).bindPopup(gm.label).addTo(map);
+      }).bindPopup(gm.label).on('popupopen', () => {
+        window.__ecedTrack('map_interacted', Object.assign({}, trackBase, { detail: 'digest_gis_popup' }));
+      }).addTo(map);
     }
   }
   if (g.precision === 'exact_pdf' && g.points.length > 1) {

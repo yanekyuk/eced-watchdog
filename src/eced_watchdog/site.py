@@ -704,6 +704,63 @@ function createOsmTileLayer() {
 }
 """
 
+ANALYTICS_JS = """
+(() => {
+  const host = window.location.hostname || '';
+  const enabled = window.location.protocol !== 'file:'
+    && host !== ''
+    && host !== 'localhost'
+    && host !== '127.0.0.1'
+    && !host.endsWith('.github.io');
+
+  function refHost() {
+    try {
+      if (!document.referrer) return 'direct';
+      const u = new URL(document.referrer);
+      return u.hostname && u.hostname !== host ? u.hostname : 'direct';
+    } catch {
+      return 'direct';
+    }
+  }
+
+  const initialRef = refHost();
+
+  window.__ecedTrack = function(event, props) {
+    if (!enabled || !event) return;
+    try {
+      const p = props || {};
+      const body = JSON.stringify({
+        event: String(event),
+        page: p.page || '',
+        filing_id: p.filing_id || '',
+        province: p.province || '',
+        stage: p.stage || '',
+        detail: p.detail || '',
+        ref_host: p.ref_host || initialRef,
+        value: typeof p.value === 'number' ? p.value : 0
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/event', new Blob([body], { type: 'text/plain' }));
+      } else {
+        fetch('/api/event', { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+      }
+    } catch {}
+  };
+
+  document.addEventListener('click', (ev) => {
+    const el = ev.target && ev.target.closest ? ev.target.closest('[data-track-event]') : null;
+    if (!el) return;
+    window.__ecedTrack(el.dataset.trackEvent, {
+      page: el.dataset.trackPage || document.body.dataset.page || '',
+      filing_id: el.dataset.trackFid || '',
+      province: el.dataset.trackProv || '',
+      stage: el.dataset.trackStage || '',
+      detail: el.dataset.trackDetail || ''
+    });
+  });
+})();
+"""
+
 TR_SIGNAL_LABELS = {
     "coordinates_and_footprint": "Koordinatlar, Parsel ve Alan Büyüklüğü",
     "water_and_discharge": "Su Kullanımı, Hidrojeoloji ve Deşarj",
@@ -759,9 +816,9 @@ def _topbar_html(active: str, prefix: str = "") -> str:
     </a>
     <div class="nav-links">
       <a class="nav-link {'active' if active == 'index' else ''}" href="{prefix}index.html">Duyurular</a>
-      <a class="nav-link {'active' if active == 'guide' else ''}" href="{prefix}rehber.html">Kullanım Rehberi</a>
-      <a class="nav-link" href="{prefix}feed.xml">RSS</a>
-      <a class="nav-link" href="https://eced-duyuru.csb.gov.tr/eced-prod/duyurular.xhtml" target="_blank" rel="noopener">Resmi e-ÇED ↗</a>
+      <a class="nav-link {'active' if active == 'guide' else ''}" href="{prefix}rehber.html" data-track-event="guide_opened" data-track-detail="topbar">Kullanım Rehberi</a>
+      <a class="nav-link" href="{prefix}feed.xml" data-track-event="rss_clicked" data-track-detail="topbar">RSS</a>
+      <a class="nav-link" href="https://eced-duyuru.csb.gov.tr/eced-prod/duyurular.xhtml" target="_blank" rel="noopener" data-track-event="portal_clicked" data-track-detail="topbar">Resmi e-ÇED ↗</a>
       <button id="theme-toggle" class="theme-btn" type="button">Tema</button>
     </div>
   </div>
@@ -1052,6 +1109,16 @@ def render_digest_html(
     analysis = saved["analysis"]
     filing_id = doc_meta.get("filing_id") or "bilinmiyor"
     pdf_url = doc_meta["pdf_urls"][0]["url"] if doc_meta.get("pdf_urls") else ""
+    stage_bucket = _stage_filter_bucket(filing)
+    digest_track_json = json.dumps(
+        {
+            "page": "digest",
+            "filing_id": str(filing_id),
+            "province": filing.get("province", ""),
+            "stage": stage_bucket,
+        },
+        ensure_ascii=False,
+    )
 
     geo = analysis.get("geo") or {}
     if geo.get("lat") and geo.get("lon"):
@@ -1270,7 +1337,7 @@ def render_digest_html(
   <link rel="stylesheet" href="{LEAFLET_CSS}" />
   <style>{BASE_CSS}</style>
 </head>
-<body>
+<body data-page="digest">
 {_topbar_html('digest', prefix='../')}
 <div class="wrap narrow">
   <header style="margin-bottom:16px;">
@@ -1287,9 +1354,9 @@ def render_digest_html(
       {gis_high_badge}
     </div>
     <div class="actions no-print" style="border-top:none;padding-top:4px;">
-      <a class="btn-primary" href="{_esc(pdf_url)}" target="_blank" rel="noopener">Resmi PDF Dosyası ↗</a>
-      <a class="btn-secondary" href="{_esc(doc_meta.get('portal_doc_url', ''))}" target="_blank" rel="noopener">e-ÇED Portal Kaydı ↗</a>
-      <a class="btn-secondary" href="{_esc(raw_md_filename)}">Markdown (.md)</a>
+      <a class="btn-primary" href="{_esc(pdf_url)}" target="_blank" rel="noopener" data-track-event="official_pdf_clicked" data-track-fid="{_esc(filing_id)}" data-track-prov="{_esc(filing['province'])}" data-track-stage="{_esc(stage_bucket)}" data-track-detail="digest">Resmi PDF Dosyası ↗</a>
+      <a class="btn-secondary" href="{_esc(doc_meta.get('portal_doc_url', ''))}" target="_blank" rel="noopener" data-track-event="portal_clicked" data-track-fid="{_esc(filing_id)}" data-track-prov="{_esc(filing['province'])}" data-track-stage="{_esc(stage_bucket)}" data-track-detail="digest">e-ÇED Portal Kaydı ↗</a>
+      <a class="btn-secondary" href="{_esc(raw_md_filename)}" data-track-event="markdown_downloaded" data-track-fid="{_esc(filing_id)}" data-track-prov="{_esc(filing['province'])}" data-track-stage="{_esc(stage_bucket)}" data-track-detail="digest">Markdown (.md)</a>
       <button type="button" class="btn-secondary" onclick="window.print()">Yazdır / PDF</button>
     </div>
   </header>
@@ -1340,8 +1407,17 @@ def render_digest_html(
 <script src="{LEAFLET_JS}"></script>
 <script>
 {THEME_JS}
+{ANALYTICS_JS}
 {CARTO_TILE_HELPER_JS}
 (() => {{
+  const trackBase = {digest_track_json};
+  window.__ecedTrack('page_view', trackBase);
+  let printTracked = false;
+  window.addEventListener('beforeprint', () => {{
+    if (printTracked) return;
+    printTracked = true;
+    window.__ecedTrack('digest_printed', trackBase);
+  }});
   const copyBtn = document.getElementById('copy-qs-btn');
   const qsTxt = document.getElementById('qs-plain');
   if (copyBtn && qsTxt) {{
@@ -1349,6 +1425,7 @@ def render_digest_html(
       try {{
         await navigator.clipboard.writeText(qsTxt.value);
         copyBtn.textContent = 'Kopyalandı ✓';
+        window.__ecedTrack('copy_action', Object.assign({{}}, trackBase, {{ detail: 'hkt_questions' }}));
         setTimeout(() => (copyBtn.textContent = 'Soruları Kopyala'), 2200);
       }} catch (e) {{
         copyBtn.textContent = 'Kopyalanamadı';
@@ -1375,7 +1452,9 @@ def render_digest_html(
         fillColor: gm.color,
         fillOpacity: 0.9,
         weight: 1.5
-      }}).bindPopup(gm.label).addTo(map);
+      }}).bindPopup(gm.label).on('popupopen', () => {{
+        window.__ecedTrack('map_interacted', Object.assign({{}}, trackBase, {{ detail: 'digest_gis_popup' }}));
+      }}).addTo(map);
     }}
   }}
   if (g.precision === 'exact_pdf' && g.points.length > 1) {{
@@ -1471,7 +1550,7 @@ def render_guide_html() -> str:
   <title>Kullanım Rehberi — Türkiye e-ÇED İzleme Platformu</title>
   <style>{BASE_CSS}</style>
 </head>
-<body>
+<body data-page="guide">
 {_topbar_html('guide')}
 <div class="wrap narrow">
   <header style="margin-bottom:20px;">
@@ -1516,6 +1595,8 @@ def render_guide_html() -> str:
 </div>
 <script>
 {THEME_JS}
+{ANALYTICS_JS}
+window.__ecedTrack('page_view', {{ page: 'guide' }});
 </script>
 </body>
 </html>
@@ -1721,17 +1802,17 @@ def build_site(
 
         actions: list[str] = []
         if has_digest:
-            actions.append(f'<a class="btn-primary" href="digests/{_esc(fid)}.html">Ön Özeti Aç →</a>')
+            actions.append(f'<a class="btn-primary" href="digests/{_esc(fid)}.html" data-card-action="digest">Ön Özeti Aç →</a>')
             if pdf_url:
-                actions.append(f'<a class="quiet-link" href="{_esc(pdf_url)}" target="_blank" rel="noopener">Resmi PDF ↗</a>')
+                actions.append(f'<a class="quiet-link" href="{_esc(pdf_url)}" target="_blank" rel="noopener" data-card-action="pdf">Resmi PDF ↗</a>')
             if portal_url:
-                actions.append(f'<a class="quiet-link" href="{_esc(portal_url)}" target="_blank" rel="noopener">e-ÇED ↗</a>')
-            actions.append(f'<a class="quiet-link" href="digests/{_esc(fid)}.md">Markdown</a>')
+                actions.append(f'<a class="quiet-link" href="{_esc(portal_url)}" target="_blank" rel="noopener" data-card-action="portal">e-ÇED ↗</a>')
+            actions.append(f'<a class="quiet-link" href="digests/{_esc(fid)}.md" data-card-action="md">Markdown</a>')
         else:
             if pdf_url:
-                actions.append(f'<a class="btn-secondary" href="{_esc(pdf_url)}" target="_blank" rel="noopener">Resmi PDF ↗</a>')
+                actions.append(f'<a class="btn-secondary" href="{_esc(pdf_url)}" target="_blank" rel="noopener" data-card-action="pdf">Resmi PDF ↗</a>')
             if portal_url:
-                actions.append(f'<a class="quiet-link" href="{_esc(portal_url)}" target="_blank" rel="noopener">e-ÇED Kaydı #{_esc(fid)} ↗</a>')
+                actions.append(f'<a class="quiet-link" href="{_esc(portal_url)}" target="_blank" rel="noopener" data-card-action="portal">e-ÇED Kaydı #{_esc(fid)} ↗</a>')
 
         llm_info = llm_summaries.get(fid)
         llm_badge = ""
@@ -1752,9 +1833,9 @@ def build_site(
 
         title_text = _esc(f.get("project_name", ""))
         if has_digest:
-            title_html = f'<a href="digests/{_esc(fid)}.html">{title_text}</a>'
+            title_html = f'<a href="digests/{_esc(fid)}.html" data-card-action="digest">{title_text}</a>'
         elif portal_url:
-            title_html = f'<a href="{_esc(portal_url)}" target="_blank" rel="noopener">{title_text}</a>'
+            title_html = f'<a href="{_esc(portal_url)}" target="_blank" rel="noopener" data-card-action="portal">{title_text}</a>'
         else:
             title_html = title_text
 
@@ -1771,6 +1852,7 @@ def build_site(
         map_items.append(
             {
                 "idx": idx,
+                "fid": fid,
                 "lat": lat,
                 "lon": lon,
                 "precision": precision,
@@ -1779,6 +1861,7 @@ def build_site(
                 "district": f.get("district", ""),
                 "title": (f.get("project_name") or "")[:120],
                 "stage": f.get("decision_type", ""),
+                "stage_bucket": stage_bucket,
                 "annex": f.get("project_type", ""),
                 "date": f.get("announcement_date_tr", ""),
                 "digest_url": f"digests/{fid}.html" if has_digest else None,
@@ -1797,6 +1880,7 @@ def build_site(
         cards_html.append(
             f"""<article class="{' '.join(card_classes)}"
   data-idx="{idx}"
+  data-fid="{_esc(fid)}"
   data-urgency="{urgency_rank}"
   data-date="{_esc(f.get('announcement_date') or '0000-00-00')}"
   data-province="{_esc(f.get('province', ''))}"
@@ -1844,7 +1928,7 @@ def build_site(
   <link rel="stylesheet" href="{LEAFLET_CSS}" />
   <style>{BASE_CSS}</style>
 </head>
-<body>
+<body data-page="index">
 {_topbar_html('index')}
 <div class="wrap">
   <header class="masthead">
@@ -1854,7 +1938,7 @@ def build_site(
     </div>
     <div class="masthead-right">
       <span>Güncelleme: <code>{_esc(built_at)}</code></span>
-      <a class="btn-secondary" href="rehber.html">Nasıl Kullanılır? →</a>
+      <a class="btn-secondary" href="rehber.html" data-track-event="guide_opened" data-track-detail="hero">Nasıl Kullanılır? →</a>
     </div>
   </header>
 
@@ -1944,6 +2028,7 @@ def build_site(
 <script src="{LEAFLET_JS}"></script>
 <script>
 {THEME_JS}
+{ANALYTICS_JS}
 {CARTO_TILE_HELPER_JS}
 (() => {{
   const PAGE_SIZE = 20;
@@ -2015,6 +2100,7 @@ def build_site(
     const collapsed = mapBox.classList.toggle('collapsed');
     mapToggle.textContent = collapsed ? 'Haritayı Göster' : 'Haritayı Gizle';
     localStorage.setItem('eced_map_hidden', collapsed ? '1' : '0');
+    window.__ecedTrack('map_interacted', {{ page: 'index', detail: collapsed ? 'toggle_hide' : 'toggle_show' }});
     if (!collapsed && map) {{
       setTimeout(() => map.invalidateSize(), 60);
     }}
@@ -2079,8 +2165,8 @@ def build_site(
         fillOpacity: isExact ? 0.92 : 0.52
       }});
       const links = [];
-      if (item.digest_url) links.push(`<a href="${{item.digest_url}}"><strong>Ön Özeti Aç →</strong></a>`);
-      if (item.portal_url) links.push(`<a href="${{item.portal_url}}" target="_blank" rel="noopener">e-ÇED ↗</a>`);
+      if (item.digest_url) links.push(`<a href="${{item.digest_url}}" data-track-event="digest_opened" data-track-page="index" data-track-fid="${{escHtml(item.fid)}}" data-track-prov="${{escHtml(item.province)}}" data-track-stage="${{escHtml(item.stage_bucket)}}" data-track-detail="map"><strong>Ön Özeti Aç →</strong></a>`);
+      if (item.portal_url) links.push(`<a href="${{item.portal_url}}" target="_blank" rel="noopener" data-track-event="portal_clicked" data-track-page="index" data-track-fid="${{escHtml(item.fid)}}" data-track-prov="${{escHtml(item.province)}}" data-track-stage="${{escHtml(item.stage_bucket)}}" data-track-detail="map">e-ÇED ↗</a>`);
       const locNote = isExact ? 'Kesin PDF koordinatı' : 'Yaklaşık il merkezi';
       marker.bindPopup(
         `<strong>${{escHtml(item.province)}} / ${{escHtml(item.district)}}</strong><br/>` +
@@ -2088,6 +2174,15 @@ def build_site(
         `<span style="color:#667085">${{escHtml(item.stage)}} · ${{escHtml(item.annex)}} · ${{escHtml(item.date)}} · ${{locNote}}</span><br/>` +
         links.join(' · ')
       );
+      marker.on('popupopen', () => {{
+        window.__ecedTrack('map_interacted', {{
+          page: 'index',
+          filing_id: item.fid || '',
+          province: item.province || '',
+          stage: item.stage_bucket || '',
+          detail: 'marker_popup'
+        }});
+      }});
       marker.addTo(layerGroup);
       bounds.push([item.lat, item.lon]);
     }}
@@ -2140,7 +2235,49 @@ def build_site(
     }}
     syncUrl();
     renderMap(matchedSet);
+    return matchedCards.length;
   }}
+
+  let searchTimer = null;
+  function bucketCount(n) {{
+    if (n <= 0) return '0';
+    if (n <= 5) return '1-5';
+    if (n <= 20) return '6-20';
+    return '20+';
+  }}
+
+  function trackFilter(detail, matched) {{
+    window.__ecedTrack('filter_applied', {{
+      page: 'index',
+      province: prov.value || '',
+      stage: stageSel.value || mode,
+      detail: detail,
+      value: matched
+    }});
+  }}
+
+  cardsContainer.addEventListener('click', (ev) => {{
+    const link = ev.target && ev.target.closest ? ev.target.closest('[data-card-action]') : null;
+    if (!link) return;
+    const card = link.closest('article');
+    if (!card) return;
+    const act = link.dataset.cardAction;
+    const evMap = {{
+      digest: 'digest_opened',
+      pdf: 'official_pdf_clicked',
+      portal: 'portal_clicked',
+      md: 'markdown_downloaded'
+    }};
+    const evName = evMap[act];
+    if (!evName) return;
+    window.__ecedTrack(evName, {{
+      page: 'index',
+      filing_id: card.dataset.fid || '',
+      province: card.dataset.province || '',
+      stage: card.dataset.stage || '',
+      detail: 'card'
+    }});
+  }});
 
   loadMoreBtn.addEventListener('click', () => {{
     pageLimit += PAGE_SIZE;
@@ -2154,6 +2291,12 @@ def build_site(
     try {{
       await navigator.clipboard.writeText(window.location.href);
       shareBtn.textContent = 'Kopyalandı ✓';
+      window.__ecedTrack('copy_action', {{
+        page: 'index',
+        province: prov.value || '',
+        stage: stageSel.value || mode,
+        detail: 'share_filter_url'
+      }});
       setTimeout(() => (shareBtn.textContent = 'Bağlantıyı Kopyala'), 2000);
     }} catch (e) {{
       shareBtn.textContent = 'Kopyalanamadı';
@@ -2163,7 +2306,8 @@ def build_site(
     pills.forEach(x => x.classList.remove('active'));
     p.classList.add('active');
     mode = p.dataset.filter;
-    apply(true);
+    const n = apply(true);
+    trackFilter(`pill:${{mode}}`, n);
   }}));
   resetBtn.addEventListener('click', () => {{
     q.value = '';
@@ -2173,15 +2317,41 @@ def build_site(
     pills.forEach(x => x.classList.toggle('active', x.dataset.filter === 'all'));
     apply(true);
   }});
-  q.addEventListener('input', () => apply(true));
-  prov.addEventListener('change', () => apply(true));
-  stageSel.addEventListener('change', () => apply(true));
+  q.addEventListener('input', () => {{
+    const n = apply(true);
+    clearTimeout(searchTimer);
+    if (q.value.trim().length >= 2) {{
+      searchTimer = setTimeout(() => {{
+        window.__ecedTrack('search_used', {{
+          page: 'index',
+          province: prov.value || '',
+          stage: stageSel.value || mode,
+          detail: bucketCount(n),
+          value: n
+        }});
+      }}, 900);
+    }}
+  }});
+  prov.addEventListener('change', () => {{
+    const n = apply(true);
+    trackFilter('province', n);
+  }});
+  stageSel.addEventListener('change', () => {{
+    const n = apply(true);
+    trackFilter('stage', n);
+  }});
   sortSel.addEventListener('change', () => {{
     sortCards();
-    apply(true);
+    const n = apply(true);
+    trackFilter(`sort:${{sortSel.value}}`, n);
   }});
   sortCards();
   apply(false);
+  window.__ecedTrack('page_view', {{
+    page: 'index',
+    province: prov.value || '',
+    stage: stageSel.value || (mode !== 'all' ? mode : '')
+  }});
 }})();
 </script>
 </body>
@@ -2191,6 +2361,14 @@ def build_site(
     (docs_dir / "rehber.html").write_text(render_guide_html(), encoding="utf-8")
     rss_xml = build_rss(shown_filings, digests_index, site_url)
     (docs_dir / "feed.xml").write_text(rss_xml, encoding="utf-8")
+    routes_cfg = {
+        "version": 1,
+        "include": ["/api/event"],
+        "exclude": [],
+    }
+    (docs_dir / "_routes.json").write_text(
+        json.dumps(routes_cfg, indent=2) + "\n", encoding="utf-8"
+    )
 
     return {
         "total": total,
