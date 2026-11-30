@@ -87,45 +87,38 @@ class TestAnalyticsStats(unittest.TestCase):
         self.assertIn("digest->PDF 40.0%", txt)
         self.assertIn("zero-hit searches 2/6", txt)
 
-    def test_edge_function_validation_in_node(self) -> None:
+    def test_edge_worker_validation_in_node(self) -> None:
         node = shutil.which("node")
         if not node:
             self.skipTest("node not installed")
-        fn_path = Path(__file__).resolve().parents[1] / "functions" / "api" / "event.js"
+        fn_path = Path(__file__).resolve().parents[1] / "worker.js"
         script = f"""
-import {{ onRequestPost }} from {json.dumps(fn_path.as_uri())};
+import worker from {json.dumps(fn_path.as_uri())};
 const written = [];
 const env = {{ CED_EVENTS: {{ writeDataPoint: (dp) => written.push(dp) }} }};
-function mkReq(body, cf = {{ country: 'TR', region: 'Izmir' }}) {{
-  const r = new Request('https://example.org/api/event', {{ method: 'POST', body }});
+function mkReq(path, method, body, cf = {{ country: 'TR', region: 'Izmir' }}) {{
+  const r = new Request('https://example.org' + path, {{ method, body }});
   r.cf = cf;
   return r;
 }}
-const ok = await onRequestPost({{
-  request: mkReq(JSON.stringify({{
-    event: 'copy_action',
-    page: 'digest',
-    filing_id: '58476',
-    province: 'İZMİR',
-    stage: 'iyuk_20a',
-    detail: 'hkt_questions',
-    ref_host: 'https://t.co/secret-path?foo=bar',
-    value: 1
-  }})),
-  env
-}});
-const badEvent = await onRequestPost({{
-  request: mkReq(JSON.stringify({{ event: 'evil_event' }})),
-  env
-}});
-const tooBig = await onRequestPost({{
-  request: mkReq('x'.repeat(2000)),
-  env
-}});
+const ok = await worker.fetch(mkReq('/api/event', 'POST', JSON.stringify({{
+  event: 'copy_action',
+  page: 'digest',
+  filing_id: '58476',
+  province: 'İZMİR',
+  stage: 'iyuk_20a',
+  detail: 'hkt_questions',
+  ref_host: 'https://t.co/secret-path?foo=bar',
+  value: 1
+}})), env);
+const badEvent = await worker.fetch(mkReq('/api/event', 'POST', JSON.stringify({{ event: 'evil_event' }})), env);
+const tooBig = await worker.fetch(mkReq('/api/event', 'POST', 'x'.repeat(2000)), env);
+const notFound = await worker.fetch(mkReq('/nonexistent', 'GET', null), env);
 console.log(JSON.stringify({{
   okStatus: ok.status,
   badStatus: badEvent.status,
   bigStatus: tooBig.status,
+  notFoundStatus: notFound.status,
   written
 }}));
 """
@@ -139,6 +132,7 @@ console.log(JSON.stringify({{
         self.assertEqual(out["okStatus"], 204)
         self.assertEqual(out["badStatus"], 400)
         self.assertEqual(out["bigStatus"], 400)
+        self.assertEqual(out["notFoundStatus"], 404)
         self.assertEqual(len(out["written"]), 1)
         dp = out["written"][0]
         self.assertEqual(dp["indexes"], ["copy_action"])

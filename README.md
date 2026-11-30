@@ -137,18 +137,17 @@ journalctl --user -u eced-watchdog.service -n 50 --no-pager
 
 ---
 
-## Cloudflare Pages Deployment & Terminal Analytics (`eced-stats`)
+## Cloudflare Workers Deployment & Terminal Analytics (`eced-stats`)
 
-The repo includes a zero-vendor, first-party analytics pipeline backed by **Cloudflare Pages** (`wrangler.jsonc`, `docs/_routes.json`) and **Cloudflare Workers Analytics Engine** (`functions/api/event.js`):
+The repo includes a zero-vendor, first-party analytics pipeline backed by **Cloudflare Workers with Static Assets** (`wrangler.jsonc`, `worker.js`) and **Cloudflare Workers Analytics Engine**:
 
-- **Unlimited free static assets:** `docs/_routes.json` routes only `POST /api/event` to the Pages Function; all HTML, Markdown, and RSS assets bypass Functions.
+- **Unlimited free static assets:** Cloudflare serves everything in `docs/` directly from static assets without invoking the Worker; only unmatched API calls (`POST /api/event`) hit `worker.js`.
 - **Privacy-first by construction:** No cookies, no client IDs, no IPs, no raw search strings — only allowlisted aggregate events (`page_view`, `filter_applied`, `search_used` bucket, `digest_opened`, `official_pdf_clicked`, `portal_clicked`, `copy_action`, `digest_printed`, `map_interacted`, `rss_clicked`, `guide_opened`, `markdown_downloaded`) with coarse country/region and referrer hostname.
 - **GitHub Pages safe:** The client beacon automatically disables itself on `*.github.io`, `localhost`, and `file://`.
 
 ### One-Time Cloudflare Setup
-1. **Connect repo in Cloudflare Dashboard:** *Workers & Pages → Create → Pages → Connect to Git* → select `yanekyuk/eced-watchdog`, **Build command:** *(empty)*, **Build output directory:** `docs`. (Cloudflare picks up `wrangler.jsonc` and `functions/api/event.js` automatically — or deploy directly via `npx wrangler pages deploy docs`.)
-2. **Verify Analytics Engine binding:** Confirm `CED_EVENTS` → dataset `eced_watchdog_events` is bound under *Settings → Bindings* (auto-configured from `wrangler.jsonc`), and optionally enable **Cloudflare Web Analytics** under *Metrics* for baseline Core Web Vitals.
-3. **Create a read-only API token** (*My Profile → API Tokens → Create Custom Token* with **Account → Account Analytics → Read**) and add to `.env`:
+1. **Connect repo in Cloudflare Dashboard:** *Workers & Pages → Create application → Import a repository* → select `yanekyuk/eced-watchdog`, **Build command:** *(empty)*, **Deploy command:** `npx wrangler deploy`, click **Deploy**. Cloudflare automatically deploys `docs/` as static assets, `worker.js` for `/api/event`, and binds `CED_EVENTS` → `eced_watchdog_events` from `wrangler.jsonc`.
+2. **Create a read-only API token** (*My Profile → API Tokens → Create Custom Token* with **Account → Account Analytics → Read**) and add to `.env`:
    ```bash
    CLOUDFLARE_ACCOUNT_ID=your_account_id
    CLOUDFLARE_API_TOKEN=your_read_only_analytics_token

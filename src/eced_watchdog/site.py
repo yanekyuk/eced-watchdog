@@ -2361,14 +2361,6 @@ def build_site(
     (docs_dir / "rehber.html").write_text(render_guide_html(), encoding="utf-8")
     rss_xml = build_rss(shown_filings, digests_index, site_url)
     (docs_dir / "feed.xml").write_text(rss_xml, encoding="utf-8")
-    routes_cfg = {
-        "version": 1,
-        "include": ["/api/event"],
-        "exclude": [],
-    }
-    (docs_dir / "_routes.json").write_text(
-        json.dumps(routes_cfg, indent=2) + "\n", encoding="utf-8"
-    )
 
     return {
         "total": total,

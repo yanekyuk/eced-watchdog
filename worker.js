@@ -1,8 +1,9 @@
 /**
- * Cloudflare Pages Function: POST /api/event
+ * Cloudflare Worker entrypoint for `eced-watchdog` (Workers with Static Assets).
  *
- * First-party, cookieless, privacy-preserving product telemetry backed by
- * Cloudflare Workers Analytics Engine (`CED_EVENTS` -> `eced_watchdog_events`).
+ * Static files in `./docs` are served directly by Cloudflare's edge (free & unlimited)
+ * without invoking this Worker. Only unmatched routes — specifically `POST /api/event` —
+ * reach `fetch()` here.
  *
  * Privacy contract:
  *   - No cookies, no localStorage client IDs, no IP addresses, no User-Agent.
@@ -57,7 +58,6 @@ function cleanFilingId(val) {
 function cleanRefHost(val) {
   const s = cleanStr(val, 128).toLowerCase();
   if (!s || s === "direct") return "direct";
-  // Accept bare hostname only; strip scheme/path if accidentally passed
   try {
     const host = s.includes("://") ? new URL(s).hostname : s.split("/")[0];
     return /^[a-z0-9.-]{1,128}$/.test(host) ? host : "direct";
@@ -66,7 +66,7 @@ function cleanRefHost(val) {
   }
 }
 
-export async function onRequestPost({ request, env }) {
+export async function handleEventPost(request, env) {
   if (!env || !env.CED_EVENTS) {
     return new Response(null, { status: 204 });
   }
@@ -135,9 +135,21 @@ export async function onRequestPost({ request, env }) {
   });
 }
 
-export async function onRequestOptions() {
-  return new Response(null, {
-    status: 204,
-    headers: { Allow: "POST, OPTIONS" },
-  });
-}
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/event") {
+      if (request.method === "POST") {
+        return handleEventPost(request, env);
+      }
+      if (request.method === "OPTIONS") {
+        return new Response(null, {
+          status: 204,
+          headers: { Allow: "POST, OPTIONS" },
+        });
+      }
+      return new Response(null, { status: 405, headers: { Allow: "POST, OPTIONS" } });
+    }
+    return new Response("Not Found", { status: 404 });
+  },
+};
