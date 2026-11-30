@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>e-ÇED Ön Özet #60446 — İZMİR / BERGAMA</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+:root {
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --surface-subtle: #f2f4f7;
+  --border: #e4e7ec;
+  --border-strong: #cfd5df;
+  --text: #101828;
+  --text-secondary: #344054;
+  --muted: #667085;
+  --accent: #175cd3;
+  --accent-soft: #eff8ff;
+  --red: #b42318;
+  --red-soft: #fef3f2;
+  --red-border: #fecdca;
+  --amber: #b54708;
+  --amber-soft: #fffaeb;
+  --amber-border: #fedf89;
+  --green: #067647;
+  --green-soft: #ecfdf3;
+  --green-border: #abefc6;
+  --violet: #5925dc;
+  --violet-soft: #f4f3ff;
+  --violet-border: #d9d6fe;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f131a;
+    --surface: #161b24;
+    --surface-subtle: #1d2430;
+    --border: #273040;
+    --border-strong: #39465c;
+    --text: #eaedf2;
+    --text-secondary: #c5cdd9;
+    --muted: #8a95a6;
+    --accent: #6cb0ff;
+    --accent-soft: rgba(108, 176, 255, 0.14);
+    --red: #ff857a;
+    --red-soft: rgba(248, 81, 73, 0.13);
+    --red-border: rgba(248, 81, 73, 0.36);
+    --amber: #f0b849;
+    --amber-soft: rgba(210, 153, 34, 0.13);
+    --amber-border: rgba(210, 153, 34, 0.36);
+    --green: #4cc38a;
+    --green-soft: rgba(63, 185, 80, 0.13);
+    --green-border: rgba(63, 185, 80, 0.36);
+    --violet: #bda3ff;
+    --violet-soft: rgba(158, 119, 237, 0.15);
+    --violet-border: rgba(158, 119, 237, 0.38);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f131a;
+  --surface: #161b24;
+  --surface-subtle: #1d2430;
+  --border: #273040;
+  --border-strong: #39465c;
+  --text: #eaedf2;
+  --text-secondary: #c5cdd9;
+  --muted: #8a95a6;
+  --accent: #6cb0ff;
+  --accent-soft: rgba(108, 176, 255, 0.14);
+  --red: #ff857a;
+  --red-soft: rgba(248, 81, 73, 0.13);
+  --red-border: rgba(248, 81, 73, 0.36);
+  --amber: #f0b849;
+  --amber-soft: rgba(210, 153, 34, 0.13);
+  --amber-border: rgba(210, 153, 34, 0.36);
+  --green: #4cc38a;
+  --green-soft: rgba(63, 185, 80, 0.13);
+  --green-border: rgba(63, 185, 80, 0.36);
+  --violet: #bda3ff;
+  --violet-soft: rgba(158, 119, 237, 0.15);
+  --violet-border: rgba(158, 119, 237, 0.38);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Unified Sticky Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+}
+.brand:hover { text-decoration: none; color: var(--accent); }
+.brand-scope {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.nav-link {
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.nav-link:hover { background: var(--surface-subtle); text-decoration: none; color: var(--text); }
+.nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.theme-btn {
+  margin-left: 4px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.79rem;
+  font-weight: 500;
+}
+.theme-btn:hover { border-color: var(--border-strong); color: var(--text); }
+
+/* Layout */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 22px 20px 72px; }
+.wrap.narrow { max-width: 900px; }
+h1 { margin: 0 0 6px; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.02em; }
+h2 { margin: 28px 0 10px; font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.01em; }
+h3 { margin: 16px 0 8px; font-size: 0.96rem; line-height: 1.35; }
+.sub { color: var(--muted); font-size: 0.91rem; margin: 0; }
+
+/* Compact Masthead */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 16px;
+}
+.masthead-left { max-width: 720px; }
+.masthead-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.kpi-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.84rem;
+  color: var(--muted);
+  box-shadow: var(--shadow);
+}
+.kpi-item { display: inline-flex; align-items: baseline; gap: 5px; }
+.kpi-item strong {
+  color: var(--text);
+  font-size: 0.96rem;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-item.accent strong { color: var(--accent); }
+.kpi-item.rev strong { color: var(--violet); }
+.kpi-sep { color: var(--border-strong); user-select: none; }
+
+/* Map Card */
+.map-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.map-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 9px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.map-box.collapsed .map-bar { border-bottom: none; }
+.map-box.collapsed #map { display: none; }
+.map-legend-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+#map { width: 100%; height: 320px; background: var(--surface-subtle); }
+#digest-map { width: 100%; height: 300px; background: var(--surface-subtle); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+/* Streamlined Controls */
+.controls-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.controls-row + .controls-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.advanced-row { display: none; }
+.advanced-row.open { display: flex; }
+input[type="search"], select.filter-select {
+  padding: 7px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.87rem;
+}
+input[type="search"]:focus, select.filter-select:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+input[type="search"] { flex: 1 1 240px; }
+select.filter-select { min-width: 155px; }
+button.pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+button.pill:hover { background: var(--surface-subtle); color: var(--text); }
+button.pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; }
+button.pill.rev-pill.active { background: var(--violet); border-color: var(--violet); }
+.ctrl-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+button.ghost-btn {
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.79rem;
+  font-weight: 500;
+}
+button.ghost-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-subtle); }
+
+/* Calm Two-Tier Cards */
+.list-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.cards { display: flex; flex-direction: column; gap: 10px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.12s;
+}
+.card:hover { border-color: var(--border-strong); }
+.card.urgent-edge { border-left: 3px solid var(--red); }
+.card.ek1 { border-left: 3px solid var(--accent); }
+.card.has-rev { border-left: 3px solid var(--violet); }
+.card.urgent-edge.has-rev { border-left: 3px solid var(--red); }
+
+/* Tier 1: Quiet Metadata Context Row (zero boxes!) */
+.card-ctx {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 0.79rem;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.ctx-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ctx-loc { color: var(--text-secondary); font-weight: 600; }
+.ctx-ek1 { color: var(--accent); font-weight: 600; }
+.ctx-geo { color: var(--green); font-weight: 500; }
+.ctx-sep { color: var(--border-strong); }
+.ctx-right { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.title { font-weight: 650; font-size: 1.01rem; line-height: 1.38; color: var(--text); margin: 0; }
+.title a { color: var(--text); }
+.title a:hover { color: var(--accent); text-decoration: none; }
+.owner-line { font-size: 0.82rem; color: var(--muted); margin: 3px 0 0; }
+
+/* Tier 2: Signal Pills (Status, Clock, Findings, Revision ONLY) */
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.badge.urgent { background: var(--red-soft); border-color: var(--red-border); color: var(--red); font-weight: 600; }
+.badge.warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); font-weight: 600; }
+.badge.ok { background: var(--green-soft); border-color: var(--green-border); color: var(--green); font-weight: 600; }
+.badge.info { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+.badge.rev { background: var(--violet-soft); border-color: var(--violet-border); color: var(--violet); font-weight: 600; }
+.badge.muted { color: var(--muted); }
+
+/* Calm 2-line Clamped Summary */
+.summary-clamp {
+  margin: 9px 0 0;
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.52;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.summary-clamp.muted { color: var(--muted); }
+
+.rev-inline {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--violet-soft);
+  border: 1px solid var(--violet-border);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.rev-inline strong { color: var(--violet); }
+
+/* Quiet Action Row */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: 0.82rem;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.81rem;
+}
+.btn-primary:hover { text-decoration: none; filter: brightness(1.06); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.81rem;
+  cursor: pointer;
+}
+.btn-secondary:hover { text-decoration: none; border-color: var(--border-strong); color: var(--text); }
+.quiet-link { color: var(--muted); font-weight: 500; }
+.quiet-link:hover { color: var(--accent); }
+
+/* Pagination Bar */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.pager button {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pager button:hover { border-color: var(--accent); color: var(--accent); }
+.pager .pager-all {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Digest & Guide Tables, Accordions, Callouts */
+table.kv {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.88rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+table.kv th, table.kv td {
+  border-bottom: 1px solid var(--border);
+  padding: 9px 13px;
+  text-align: left;
+  vertical-align: top;
+}
+table.kv tr:last-child th, table.kv tr:last-child td { border-bottom: none; }
+table.kv th { width: 240px; background: var(--surface-subtle); color: var(--text); font-weight: 600; }
+table.data-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.84rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+table.data-tbl th, table.data-tbl td {
+  border-bottom: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+table.data-tbl th { background: var(--surface-subtle); font-weight: 600; color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; }
+table.data-tbl tr:last-child td { border-bottom: none; }
+code {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.84em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-subtle);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+}
+.callout {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin: 14px 0;
+}
+.callout.rev { background: var(--violet-soft); border-color: var(--violet-border); }
+details.accordion {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 10px 0;
+  overflow: hidden;
+}
+details.accordion summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+}
+details.accordion summary::-webkit-details-marker { display: none; }
+details.accordion summary::after {
+  content: "+";
+  font-size: 1.1rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+details.accordion[open] summary::after { content: "−"; }
+details.accordion[open] summary { border-bottom: 1px solid var(--border); background: var(--surface-subtle); }
+.accordion-body { padding: 14px 16px; }
+.timeline {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0 0 0 18px;
+  border-left: 2px solid var(--border-strong);
+}
+.timeline li { position: relative; margin: 0 0 9px; padding-left: 8px; font-size: 0.86rem; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+.hit { margin: 8px 0; font-size: 0.87rem; line-height: 1.55; }
+.pno { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.notice {
+  margin-top: 32px;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.toc-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 20px; }
+.toc-pills a {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.81rem;
+  font-weight: 500;
+}
+.toc-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin: 14px 0 22px;
+}
+.step-num {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+pre.template-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.leaflet-popup-content { color: #101828; font-size: 0.84rem; line-height: 1.45; }
+/* Calm muted editorial map styling on free OSM tiles (markers on overlay-pane stay full color) */
+.leaflet-tile-pane {
+  filter: saturate(0.32) contrast(0.96) brightness(1.03);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) saturate(0.32) brightness(0.88) contrast(0.94);
+  }
+}
+:root[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) saturate(0.32) brightness(0.88) contrast(0.94);
+}
+@media (max-width: 700px) {
+  table.kv th { width: 140px; }
+  #map { height: 270px; }
+  .topbar-inner { padding: 9px 14px; }
+  .wrap { padding: 16px 14px 54px; }
+}
+@media print {
+  .topbar, .no-print, #digest-map, .map-box { display: none !important; }
+  body { background: #ffffff; color: #000000; font-size: 11pt; }
+  .card, table.kv, table.data-tbl, details.accordion { box-shadow: none; break-inside: avoid; }
+  details.accordion { border: 1px solid #ccc; }
+  a { color: #000000; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+      <span>Türkiye e-ÇED İzleme</span>
+      <span class="brand-scope">81 İl</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link " href="../index.html">Duyurular</a>
+      <a class="nav-link " href="../rehber.html">Kullanım Rehberi</a>
+      <a class="nav-link" href="../feed.xml">RSS</a>
+      <a class="nav-link" href="https://eced-duyuru.csb.gov.tr/eced-prod/duyurular.xhtml" target="_blank" rel="noopener">Resmi e-ÇED ↗</a>
+      <button id="theme-toggle" class="theme-btn" type="button">Tema</button>
+    </div>
+  </div>
+</nav>
+<div class="wrap narrow">
+  <header style="margin-bottom:16px;">
+    <div class="card-ctx no-print" style="margin-bottom:8px;">
+      <span><a href="../index.html">← Duyurulara dön</a> · <strong>İZMİR / BERGAMA</strong> · Ek-1 · Enerji</span>
+      <span><code>#60446</code> · 24.11.2026</span>
+    </div>
+    <h1>Güneş Enerji Santrali (39,5 MWe /57,2 MWm -56,35 Ha)</h1>
+    <p class="sub">SOMA ÇİMENTO MADENCİLİK BETON   SAN. VE TİC. A.Ş.</p>
+    <div class="badges" style="margin-top:10px;">
+      <span class="badge">Nihai Karar</span>
+      <span class="badge urgent">Madde 14 Askı · 4 gün kaldı (2026-12-04)</span>
+      <span class="badge urgent">2009/7 Revizyon</span>
+      
+    </div>
+    <div class="actions no-print" style="border-top:none;padding-top:4px;">
+      <a class="btn-primary" href="http://eced.csb.gov.tr/jsp/dosya/dosyaGoster.htm?tempAd=sign6555315478479622824.pdf&amp;orjinalAd=60446_Son_Sekli_Verilen_Rapor.pdf&amp;yuklemeTarihi=2026-11-23" target="_blank" rel="noopener">Resmi PDF Dosyası ↗</a>
+      <a class="btn-secondary" href="http://eced.csb.gov.tr/jsp/ek1/60446" target="_blank" rel="noopener">e-ÇED Portal Kaydı ↗</a>
+      <a class="btn-secondary" href="60446.md">Markdown (.md)</a>
+      <button type="button" class="btn-secondary" onclick="window.print()">Yazdır / PDF</button>
+    </div>
+  </header>
+
+  <table class="kv">
+    <tr><th>Hazırlayan Kuruluş</th><td>ANATOLİA ÇEVRE MÜHENDİSLİK MÜŞ. MAD. İNŞ. ARAÇ KİR. TİC. LTD. ŞTİ.</td></tr>
+    <tr><th>Sektör / Alt Sektör</th><td>Enerji / Güneş Enerji Santralleri</td></tr>
+    <tr><th>Duyuru ve Yükleme</th><td>Duyuru: <code>24.11.2026</code> · Yükleme: <code>06/07/2026 04:05:15</code></td></tr>
+    <tr><th>PDF Kapsamı</th><td>62.11 MB · 1177 sayfa (906 metin / 271 taranmış) · <a href="https://www.openstreetmap.org/?mlat=39.20602&amp;mlon=27.46447#map=12/39.20602/27.46447" target="_blank" rel="noopener">OpenStreetMap ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=39.20602,27.46447" target="_blank" rel="noopener">Google Haritalar ↗</a></td></tr>
+  </table>
+
+  <div class="card" style="padding:11px 15px;margin:14px 0;font-size:0.84rem;color:var(--text-secondary);"><span class="badge ok">v1 Arşivlendi</span> &nbsp;SHA-256: <code>82dbfaa8a59517b8…</code> · Yükleme: <code>2026-11-23</code> · <span style="color:var(--muted);">Rapor değiştirilirse sürümler arası fark (v1→v2) otomatik kaydedilir.</span></div>
+
+  
+  <h2>Bilimsel Ön Değerlendirme <span class="badge">gemini-4-hydrogen</span></h2>
+  <p class="sub">Resmi PDF'ten seçilen 26 sayfa (s.1, s.2, s.4, s.5, s.6, s.7, s.8, s.9, s.14, s.17, s.19, s.21, s.22, s.38, s.40, s.41, s.72, s.73, s.129, s.194, s.195, s.314, s.315, s.316, s.1049, s.1050) üzerinden üretilmiştir; her bulguyu <code>[s. N]</code> kaynağından doğrulayınız.</p>
+  <section class="card ek1" style="margin-top:10px;">
+    <p style="margin-top:0;"><strong>Özet:</strong> Soma Çimento Madencilik Beton San. ve Tic. A.Ş. tarafından İzmir İli, Bergama İlçesi, Sarıcalar Mahallesi sınırları içerisindeki Bergama Belediyesine ait 109 ada 87 ve 170 numaralı parsellerde 39,5 MWe / 57,2 MWm kurulu gücünde ve 56,35 hektar alanda Sarıcalar Güneş Enerji Santrali kurulması planlanmaktadır [s. 1, 21]. Proje bedeli 980.000.000 TL olarak öngörülen tesisin üreteceği yıllık 90.000.000 kWh elektrik enerjisinin yaklaşık 6,4 km uzunluğunda bir enerji nakil hattı ile Soma Çimento Fabrikasının şalt sahasına bağlanarak fabrikanın yıllık elektrik tüketiminin %64,29&#x27;unu karşılaması hedeflenmektedir [s. 2, 17, 22]. Çevresel etki açısından başlıca riskler, proje sahasının 1/100.000 ölçekli Çevre Düzeni Planında orman alanı, sulama alanı ve tarım arazisinde kalmasına karşın kuru marjinal tarım arazisi olarak tanımlanması, Kızılcabayır ve Karataş derelerine sırasıyla 95 m ve 45 m mesafede bulunması ve inşaat aşaması toz emisyonlarının mevzuat sınır değerini aşmasıdır [s. 17, 38, 129, 314]. Ayrıca 160 m mesafedeki mevcut Bergama Belediyesi GES tesisi ile 6,4 km&#x27;lik enerji nakil hattını kapsamlı biçimde analiz etmeyen yüzeysel kümülatif etki değerlendirmesi ile incelenen sayfalarda flora-fauna temel arazi verilerinin yer almaması önemli denetim boşlukları oluşturmaktadır [s. 17, 72, 314].</p>
+    <details style="margin-top:10px;font-size:0.85rem;color:var(--muted);"><summary style="cursor:pointer;">English summary</summary><p style="margin:6px 0 0;">Soma Çimento Madencilik Beton San. ve Tic. A.Ş. proposes to construct and operate the 39.5 MWe / 57.2 MWm Sarıcalar Solar Power Plant covering 56.35 hectares on municipal parcels (block 109, parcels 87 and 170) in Sarıcalar Neighborhood, Bergama District, İzmir Province, with an estimated investment cost of 980,000,000 TL [s. 1, 2, 21]. The facility is projected to generate 90,000,000 kWh annually and connect via an approximately 6.4 km power transmission line to the Soma Cement Factory substation to supply 64.29% of the factory&#x27;s electricity demand [s. 17, 22]. Primary environmental and legal stakes center on a land-use conflict in which the 1/100,000 Regional Environmental Plan designates the site as forest land, irrigation area, and agricultural land while the report classifies the parcels as dry marginal farmland, alongside proximity to Karataş Creek (45 m) and Kızılcabayır Creek (95 m) and construction dust emissions exceeding the regulatory 1.0 kg/h dispersion-modeling threshold [s. 17, 38, 129, 314]. Furthermore, the cumulative impact chapter dismisses cumulative effects with an existing municipal solar plant 160 m away and omits the 6.4 km transmission corridor, while baseline flora-fauna and protected-area chapters fall outside the excerpted pages [s. 17, 72, 314].</p></details>
+    <div class="badges" style="margin-top:10px;">
+      <span class="badge">Saha: İncelenen sayfalarda tespit edilemedi</span>
+      <span class="badge">Mevsimsellik: İncelenen sayfalarda tespit edilemedi</span>
+      <span class="badge">Kümülatif: Yüzeysel veya şablon düzeyinde</span>
+    </div>
+    <p class="sub" style="margin-top:10px;color:var(--text-secondary);"><strong>Zeytinlik ve Korunan Alanlar:</strong> İncelenen alıntı sayfalarda 3573 sayılı Kanun kapsamında zeytinlik mesafe analizine veya flora-fauna bölümlerine ilişkin doğrudan metin yer almamakta; ancak 1/100.000 ölçekli Çevre Düzeni Planının zeytinliklere ilişkin 8.7.6 maddesi aktarılmakta [s. 41], parsellerin Palamutlu Tarla vasıflı kuru marjinal tarım arazisi olduğu belirtilmekte [s. 17] ve ÇDP&#x27;ye göre sahanın orman alanı, sulama alanı ve tarım arazisinde kaldığı ifade edilmektedir [s. 38].<br/>İncelenen 26 sayfalık alıntı kümesinde Ek-23 Hidrojeolojik Değerlendirme Raporu, Ek-25 toz dağılım modellemesi ve Ek-26 Akustik Raporun varlığına atıf yapılmakta ancak flora, fauna, orman ve korunan alanlara ilişkin II.2.7-II.2.9 numaralı başlıklar alıntı kapsamı dışında kalmaktadır [s. 4, 129, 314]. Bu nedenle proje öncesi saha çalışmasının niteliği ve mevsimsel örneklemenin tamamlanıp tamamlanmadığı verilen sayfalardan doğrulanamamıştır [s. 4, 5]. Buna karşın Bölüm IV kümülatif etki değerlendirmesi incelendiğinde, 160 m mesafedeki mevcut Bergama Belediyesi GES tesisi ve 6,4 km uzunluğundaki enerji nakil hattının ekosistem, hidroloji ve arazi kullanımı üzerindeki birikimli etkilerinin nicel olarak analiz edilmediği görülmektedir [s. 17, 72, 314].</p>
+  </section>
+  <h3>Danıştay Ölçütlerine Göre Bilimsel ve Hukuki Bulgular</h3><section class="card"><div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">5403 / Orman / Korunan Alan</span> <strong>1/100.000 Ölçekli Çevre Düzeni Planındaki Orman ve Sulama Alanı Statüsü ile Parsel Niteliği Arasındaki Çelişki</strong> <span class="pno">[s. 17, s. 38, s. 40, s. 41]</span> — Raporun I.2 bölümünde projenin İzmir-Manisa Planlama Bölgesi 1/100.000 ölçekli Çevre Düzeni Planında orman alanı, sulama alanı ve tarım arazisinde kaldığı açıkça belirtilmiştir [s. 38]. Aynı planın 8.7.2 ve 8.7.9 maddeleri fiilen sulanan veya sulama projesi kapsamında kalan tarım arazilerinin tarımsal üretim amaçlı korunmasını esas almakta, 8.11 maddesi ise orman alanlarını 6831 sayılı Orman Kanunu hükümlerine tabi tutmaktadır [s. 40, 41]. Buna rağmen raporun giriş bölümünde parsellerin yalnızca Palamutlu Tarla vasıflı kuru marjinal tarım arazisi olduğu ifade edilmekte olup, sulama alanı ve orman alanı kısımlarına ilişkin 5403 ve 6831 sayılı kanunlar uyarınca alınmış kesin izinler veya plan uyumluluğu incelenen sayfalarda ortaya konulmamıştır [s. 17, 38, 40].</div>
+<div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">Kümülatif Etki</span> <strong>160 m Mesafedeki Mevcut GES ve 6,4 km Enerji Nakil Hattını Dışlayan Yüzeysel Kümülatif Etki Değerlendirmesi</strong> <span class="pno">[s. 17, s. 22, s. 72, s. 314]</span> — Proje alanının kuş uçuşu 160 m güneybatısında Bergama Belediyesine ait işletmede olan bir güneş enerji santrali bulunduğu belirtilmesine rağmen, Bölüm IV kümülatif çevresel etki değerlendirmesinde bu tesisle birlikte oluşacak arazi örtüsü değişimi, yüzeysel akış artışı, habitat parçalanması ve görsel/mikroiklimsel etkiler hiçbir nicel analiz yapılmadan yalnızca kümülatif etki söz konusu değildir ifadesiyle geçiştirilmiştir [s. 72, 314]. Ayrıca proje kapsamında Soma Çimento Fabrikasına uzanan yaklaşık 6,4 km uzunluğunda bir enerji nakil hattı planlanmasına karşın bu hattın güzergahı boyunca geçeceği tarım, orman veya dere yatakları üzerindeki kümülatif etkileri Bölüm IV&#x27;te hiç değerlendirilmemiştir [s. 17, 22, 314].</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Su / Hidrojeoloji</span> <strong>Dere Yataklarına Yakınlık, Taşıma Su Kaynağının Belirsizliği ve Sulama Alanı Etkileşimi</strong> <span class="pno">[s. 6, s. 19, s. 129, s. 194, s. 195]</span> — Proje alanı Bakırçay Alt Havzası içinde yer almakta olup Karataş Deresi doğu-güneydoğu sınırına yaklaşık 45 m, Kızılcabayır Deresi ise kuzey sınırına yaklaşık 95 m mesafededir [s. 129]. İnşaat aşamasında 20 hektarlık alandan 10.000 m3 bitkisel toprak sıyrılacağı ve 8.000 m3 hafriyat kazısı yapılacağı belirtilirken, inşaat ve işletme aşamasında panel temizliği dahil kullanılacak suyun taşıma yolu ile temin edileceği ifade edilmekte ancak alıntı sayfalarda suyun hangi kaynaktan ve hangi DSİ izniyle sağlanacağı açıklanmamaktadır [s. 19, 194, 195]. Taşkın riski, yüzeysel akış rejimindeki değişim ve 2006/27 sayılı Başbakanlık Genelgesi hükümleri yönünden mahallinde keşif yapılması gerekmektedir [s. 6, 129].</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Ölçüm / İç Tutarlılık</span> <strong>Sınır Değeri Aşan İnşaat Toz Emisyonu ile Lisanssız Öz Tüketim ve Satış Beyanı Arasındaki İç Çelişki</strong> <span class="pno">[s. 17, s. 22, s. 38, s. 72, s. 314]</span> — Bölüm IV&#x27;te inşaat aşamasında oluşacak toz emisyonu debisinin kontrollü durumda dahi 2,833 kg/saat ile SKHKKY&#x27;de belirtilen 1,0 kg/saat sınır değerinin neredeyse üç katına ulaştığı kabul edilmekte, buna karşın sahanın 340 m batısında ve 520 m güneyinde tapulu alanlar içinde yapılar bulunmaktadır [s. 72, 314]. Öte yandan raporun 17. ve 22. sayfalarında projenin 12.05.2019 tarihli Yönetmelik kapsamında lisanssız olarak işletileceği ve elektriğin Soma Çimento Fabrikasının kendi tüketiminde kullanılacağı belirtilirken, 38. sayfada fabrikanın naklinden sonra ihtiyaç fazlasının dışarıya satışının planlandığı beyan edilerek tesisin hukuki ve lisans statüsü bakımından açıklığa kavuşturulması gereken bir çelişki yaratılmıştır [s. 17, 22, 38].</div></section>
+  <h3>Öne Çıkan Sayısal Bulgular</h3><table class="kv"><tr><th>Kurulu Güç (Elektriksel / Mekanik Revizyonu sonrası) [s. 21]</th><td>39,5 MWe / 57,2 MWm (önceki 53,76 MWm&#x27;den artırılmıştır) [s. 21] <span class="pno">[s. 21]</span></td></tr>
+<tr><th>Toplam ÇED Proje Alanı</th><td>563.490,89 m2 (56,35 hektar; 87 parselde 440.490,69 m2, 170 parselde 123.000,20 m2) [s. 21] <span class="pno">[s. 21]</span></td></tr>
+<tr><th>Proje Bedeli</th><td>980.000.000 TL [s. 2] <span class="pno">[s. 2]</span></td></tr>
+<tr><th>Yıllık Üretim ve Fabrika Tüketim Payı</th><td>90.000.000 kWh/yıl (Soma Çimento&#x27;nun 140.000.000 kWh/yıl tüketiminin %64,29&#x27;u) [s. 22] <span class="pno">[s. 22]</span></td></tr>
+<tr><th>Enerji Nakil Hattı Uzunluğu</th><td>Yaklaşık 6,4 km [s. 17] <span class="pno">[s. 17]</span></td></tr>
+<tr><th>Planlanan Tesis Ekonomik Ömrü</th><td>49 yıl [s. 38] <span class="pno">[s. 38]</span></td></tr>
+<tr><th>En Yakın Yerleşim ve Tapulu Yapılar</th><td>Sarıcalar Mahallesi 990 m; batıda 340 m ve güneyde 520 m mesafede tapulu yapılar [s. 72] <span class="pno">[s. 72]</span></td></tr>
+<tr><th>Mevcut Komşu GES Mesafesi</th><td>Güneybatıda kuş uçuşu yaklaşık 160 m [s. 314] <span class="pno">[s. 314]</span></td></tr>
+<tr><th>Yüzeysel Su Kaynaklarına Mesafe</th><td>Karataş Deresi doğu-güneydoğuda ~45 m, Kızılcabayır Deresi kuzeyde ~95 m [s. 129] <span class="pno">[s. 129]</span></td></tr>
+<tr><th>İnşaat Toz Emisyonu Debisi</th><td>Kontrolsüz 5,662 kg/saat, kontrollü 2,833 kg/saat (1,0 kg/saat sınır değerinin üzerinde) [s. 314] <span class="pno">[s. 314]</span></td></tr></table>
+  <h3>Kurum Görüşleri (DSİ / İl Tarım / OGM / MAPEG)</h3><section class="card"><p style="margin:0;font-size:0.89rem;">İncelenen sayfalarda Bergama Belediye Başkanlığının 109 ada 87 ve 170 numaralı parseller için 29.04.2026 tarih ve 26/362 sayılı encümen kararıyla irtifak hakkı verdiği (Ek-2) [s. 21, 38], TEİAŞ&#x27;ın 3800678 sayılı lisanssız üretim çağrı mektubu ve Teknik Değerlendirme Raporu düzenlediği (Ek-3) [s. 17, 21], Çevre, Şehircilik ve İklim Değişikliği Bakanlığının 17140356 sayılı yazısıyla mekanik gücün 53,76 MWm&#x27;den 57,20 MWm&#x27;ye çıkarılmasına ilişkin ÇED sürecinin devamını bildirdiği (Ek-28) [s. 21] ve İl Tarım ve Orman Müdürlüğünün parsellerin Palamutlu Tarla vasıflı kuru marjinal tarım arazisi olduğuna dair yazılarının bulunduğu (Ek-4) [s. 17] anlaşılmaktadır. Ancak 1/100.000 ÇDP&#x27;de görülen orman alanı ve sulama alanı statülerine ilişkin Orman Genel Müdürlüğü ve DSİ görüşlerinin, Karayolları 2. Bölge Müdürlüğü ve Kültür Varlıkları Koruma Kurulu görüşlerinin içerik ve koşulları verilen alıntılarda yer almamaktadır [s. 9, 38, 40].</p></section>
+  <h3>Bağlantılı Diğer İdari İzin ve Plan Süreçleri</h3><section class="card"><div class="badges" style="margin-top:0;"><span class="badge rev">5403 Sayılı Kanun Kapsamında Tarım Dışı Amaçlı Kullanım İzni ve DSİ Sulama Alanı Uygunluk Görüşü</span> <span class="badge rev">6831 Sayılı Orman Kanunu Uyarınca Orman Tahsis / Geçiş İzni</span> <span class="badge rev">1/100.000 Ölçekli Çevre Düzeni Planı Uygunluğu ile 1/5.000 ve 1/1.000 Ölçekli İmar Planları / Yapı Ruhsatı</span> <span class="badge rev">Lisanssız Elektrik Üretim Bağlantı Anlaşması ve 6,4 km ENH Güzergah/Kamulaştırma İzinleri</span></div><p class="sub" style="margin-top:8px;">Projenin sektörü ve kapsamı gereği ÇED sürecine paralel yürüyebilecek diğer ruhsat, lisans veya imar/plan işlemleri.</p></section>
+  <h3>Keşif ve Bilirkişi Heyeti İçin Önerilen Uzmanlık Alanları</h3><section class="card"><div class="badges" style="margin-top:0;"><span class="badge info">Şehir ve Bölge Plancısı</span> <span class="badge info">Çevre Mühendisi</span> <span class="badge info">Ziraat Mühendisi (Toprak ve Arazi Kullanımı / Sulama Uzmanı) [s. 38]</span> <span class="badge info">Orman Mühendisi</span> <span class="badge info">Hidrojeoloji Mühendisi</span> <span class="badge info">Biyolog</span> <span class="badge info">Elektrik Mühendisi</span></div><p class="sub" style="margin-top:8px;">Bilirkişi heyetinin tek sayıda uzmandan oluşması, proje niteliğine uygun tüm disiplinleri içermesi ve plan kararlarıyla ilişkili davalarda Şehir ve Bölge Plancısına yer verilmesi gerekmektedir.</p></section>
+  <div class="section-head-row" style="margin-top:16px;"><h3 style="margin:0;">HKT Tutanakları ve Bilirkişi İçin Taslak Teknik Sorular</h3><button type="button" class="btn-secondary no-print" id="copy-qs-btn">Soruları Kopyala</button></div><section class="card" style="margin-top:8px;"><ul style="margin:0;padding-left:20px;"><li>Proje alanı İzmir-Manisa 1/100.000 ölçekli Çevre Düzeni Planında orman alanı, sulama alanı ve tarım arazisi olarak görünmesine rağmen raporda parsellerin kuru marjinal tarım arazisi olduğu belirtilmektedir; sahanın tam olarak kaç hektarının orman alanı ve kaç hektarının sulama alanı içinde kaldığı neden çakıştırma haritasıyla ortaya konulmamıştır ve 5403 ile 6831 sayılı kanunlar uyarınca kesin kurum izinleri alınmış mıdır? <span class="pno">[s. 17, s. 38, s. 40, s. 41]</span></li>
+<li>Kuş uçuşu 160 m güneybatıda işletmede olan Bergama Belediyesi GES tesisi ile Soma Çimento Fabrikasına bağlanacak yaklaşık 6,4 km uzunluğundaki enerji nakil hattının arazi kullanımı, drenaj, tarım-orman parselleri ve habitat bütünlüğü üzerindeki kümülatif etkileri Bölüm IV&#x27;te neden nicel olarak modellenmemiştir? <span class="pno">[s. 17, s. 22, s. 72, s. 314]</span></li>
+<li>Karataş Deresine 45 m ve Kızılcabayır Deresine 95 m mesafede yürütülecek 20 hektarlık bitkisel toprak sıyırma ve 8.000 m3 hafriyat çalışmalarında dere yataklarına rüsubat taşınımı ve taşkın riskine karşı hangi mühendislik önlemleri alınmıştır ve taşıma yolu ile sağlanacak suyun yasal temin kaynağı neresidir? <span class="pno">[s. 19, s. 129, s. 194, s. 195]</span></li>
+<li>İnşaat aşamasında kontrollü toz emisyonu 2,833 kg/saat ile 1,0 kg/saat sınır değerinin üzerinde hesaplanmasına rağmen 340 m ve 520 m mesafedeki tapulu yapılara yönelik toz bastırma ve izleme planı neden somut ölçüm takvimine bağlanmamıştır; ayrıca lisanssız öz tüketim tesisi olarak tanımlanan santralden ihtiyaç fazlası elektriğin dışarıya satılacağı beyanı yürürlükteki lisanssız üretim mevzuatıyla uyumlu mudur? <span class="pno">[s. 17, s. 22, s. 38, s. 72, s. 314]</span></li></ul><textarea id="qs-plain" style="display:none;">1. Proje alanı İzmir-Manisa 1/100.000 ölçekli Çevre Düzeni Planında orman alanı, sulama alanı ve tarım arazisi olarak görünmesine rağmen raporda parsellerin kuru marjinal tarım arazisi olduğu belirtilmektedir; sahanın tam olarak kaç hektarının orman alanı ve kaç hektarının sulama alanı içinde kaldığı neden çakıştırma haritasıyla ortaya konulmamıştır ve 5403 ile 6831 sayılı kanunlar uyarınca kesin kurum izinleri alınmış mıdır? [s. 17, s. 38, s. 40, s. 41]
+2. Kuş uçuşu 160 m güneybatıda işletmede olan Bergama Belediyesi GES tesisi ile Soma Çimento Fabrikasına bağlanacak yaklaşık 6,4 km uzunluğundaki enerji nakil hattının arazi kullanımı, drenaj, tarım-orman parselleri ve habitat bütünlüğü üzerindeki kümülatif etkileri Bölüm IV&#x27;te neden nicel olarak modellenmemiştir? [s. 17, s. 22, s. 72, s. 314]
+3. Karataş Deresine 45 m ve Kızılcabayır Deresine 95 m mesafede yürütülecek 20 hektarlık bitkisel toprak sıyırma ve 8.000 m3 hafriyat çalışmalarında dere yataklarına rüsubat taşınımı ve taşkın riskine karşı hangi mühendislik önlemleri alınmıştır ve taşıma yolu ile sağlanacak suyun yasal temin kaynağı neresidir? [s. 19, s. 129, s. 194, s. 195]
+4. İnşaat aşamasında kontrollü toz emisyonu 2,833 kg/saat ile 1,0 kg/saat sınır değerinin üzerinde hesaplanmasına rağmen 340 m ve 520 m mesafedeki tapulu yapılara yönelik toz bastırma ve izleme planı neden somut ölçüm takvimine bağlanmamıştır; ayrıca lisanssız öz tüketim tesisi olarak tanımlanan santralden ihtiyaç fazlası elektriğin dışarıya satılacağı beyanı yürürlükteki lisanssız üretim mevzuatıyla uyumlu mudur? [s. 17, s. 22, s. 38, s. 72, s. 314]</textarea></section>
+  <p class="sub" style="margin-top:10px;"><em>İnceleme sınırları:</em> Toplam 1177 sayfadan oluşan ÇED raporunun 271 sayfası taranmış/görüntü formatında olup yalnızca metni çıkarılabilen 26 sayfalık seçili alıntılar incelenebilmiştir. İklim, jeoloji, doğal afetler, toprak, tarım-mera, orman, kültür varlıkları/SİT ve flora-fauna envanterini içeren Bölüm II.2.1-II.2.9 (rapor içi s. 64-170), su temini ve orman-tarım etkilerini içeren Bölüm III.1.10-III.1.17 (rapor içi s. 228-262) ile Ek-2 (irtifak kararı), Ek-3 (TEİAŞ), Ek-4 (İl Tarım yazıları), Ek-23 (Hidrojeolojik Değerlendirme Raporu), Ek-25 (toz dağılım modellemesi) ve Ek-26 (Akustik Rapor) alıntı kapsamı dışında kaldığından tam dosya üzerinden ayrıca denetlenmelidir.</p>
+
+
+  <h2>Konum Haritası ve 3 km Çevre Taraması</h2>
+  <div class="map-box">
+    <div id="digest-map"></div>
+    <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (81 nokta, datum: UTM-Z35/ED50, sayfa: s.54, s.55).</span></div>
+  </div>
+  
+
+  <h2>Ham Kayıt ve Derin Teknik Ekler</h2>
+  <details class="accordion">
+    <summary>Resmi Duyuru Metni (Bakanlık İlanı)</summary>
+    <div class="accordion-body"><blockquote>İZMİR ili BERGAMA,  ilcesinde İZMİR İli BERGAMA,  ilcesinde SOMA ÇİMENTO MADENCİLİK BETON   SAN. VE TİC. A.Ş. tarafından yapılması planlanan Güneş Enerji Santrali (39,5 MWe /57,2 MWm -56,35 Ha) projesi ile ilgili olarak hazırlanan ÇED Raporu , İnceleme ve Değerlendirme Komisyonu (İDK) tarafından incelenerek son şekli verilmiş olup, söz konusu rapor halkın görüş ve önerilerini almak üzere ÇED Yönetmeliği&#x27;nin 14.Maddesi (1) no&#x27;lu bendi kapsamında Bakanlıkta ve Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü&#x27;nde on (10) takvim günü görüşe açılmıştır. Bakanlığa/Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü&#x27;ne iletilen görüşler projeyle ilgili karar alma sürecinde dikkate alınacaktır. Görüş ve öneriler için bu süreç içerisinde Çevre, Şehircilik ve İklim Değişikliği Bakanlığı&#x27;na veya İZMİR Çevre ve Şehircilik İl Müdürlüklerine müracaat edilebilir. İlgililere ve kamuoyuna duyurulur.</blockquote></div>
+  </details>
+  <details class="accordion">
+    <summary>Otomatik Metin Taraması (9 Deterministik Kontrol)</summary>
+    <div class="accordion-body">
+      <table class="kv" style="margin-top:0;"><tr><th>Saha veya arazi çalışması ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Literatür taraması ifadesi</th><td><span class="badge warn">Literatür ifadesi mevcut</span></td></tr>
+<tr><th>Mevsimsel örnekleme ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Kümülatif etki değerlendirmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>3573 sayılı Zeytincilik Kanunu veya zeytinlik ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Yeraltı suyu, akifer veya hidrojeoloji ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Endemik tür, IUCN veya Bern Sözleşmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Kapasite artışı, ilave ünite veya eşik değer ifadesi</th><td><span class="badge warn">Metinde geçmektedir — parçalama / 2009/7 kontrolü</span></td></tr>
+<tr><th>2009/7 Genelgesi veya yargı kararı sonrası revizyon ifadesi</th><td><span class="badge warn">Metinde geçmektedir — parçalama / 2009/7 kontrolü</span></td></tr>
+<tr><th>Kurum görüşleri (DSİ, İl Tarım, OGM, MAPEG)</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Deprem, fay hattı veya jeoteknik stabilite ifadesi</th><td><span class="badge warn">Literatür ifadesi mevcut</span></td></tr></table>
+      <p class="sub">Metin katmanı (OCR) bulunmayan taranmış harita ve kurum görüşü ekleri otomatik taramaya dahil edilmemiştir.</p>
+    </div>
+  </details>
+  <details class="accordion">
+    <summary>Sayfa Kaynaklı Ham Alıntılar (7 Teknik Başlık)</summary>
+    <div class="accordion-body"><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Koordinatlar, Parsel ve Alan Büyüklüğü <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(783 sayfa: s.1, s.2, s.3, s.4, s.5, s.6, s.7, s.8, s.9, s.10, s.11, s.12, s.13, s.14 (+769 sayfa))</span></h3><div class="hit"><span class="pno">[s. 1]</span> <code>56,35 Ha</code> — SOMA ÇİMENTO MADENCİLİK BETON SAN. VE TİC. A.Ş. SARICALAR GÜNEŞ ENERJİ SANTRALİ (39,5 MWe / 57,2 MWm - 56,35 Ha) SON ŞEKLİ VERİLEN ÇED RAPORU ÇED Başvuru Dosyası ÇED Raporu…</div>
+<div class="hit"><span class="pno">[s. 2]</span> <code>56,35 Ha</code> — …: -- E-POSTA : oyilmaz@somacimento.com PROJENİN ADI (…ha- MWm/MWe) GÜNEŞ ENERJİ SANTRALİ (39,5 MWe / 57,2 MWm - 56,35 Ha) PROJE BEDELİ (TL) 980.000.000 TL PROJE İÇİN SEÇİLEN YERİN AÇIK ADRESİ (İLİ, İLÇESİ, MEVKİİ) İZMİR İLİ, BERGAMA İ…</div>
+<div class="hit"><span class="pno">[s. 3]</span> <code>56,35 Ha</code> — SOMA ÇİMENTO MADENCİLİK BETON SAN. VE TİC. A.Ş. GÜNEŞ ENERJİ SANTRALİ (39,5 MWe / 57,2 MWm - 56,35 Ha) SON ŞEKLİ VERİLEN ÇED RAPORU i İÇİNDEKİLER Sayfa No İÇİNDEKİLER ...........................................…</div>
+<div class="hit"><span class="pno">[s. 4]</span> <code>56,35 Ha</code> — SOMA ÇİMENTO MADENCİLİK BETON SAN. VE TİC. A.Ş. GÜNEŞ ENERJİ SANTRALİ (39,5 MWe / 57,2 MWm - 56,35 Ha) SON ŞEKLİ VERİLEN ÇED RAPORU ii II.1.2. ÇED İnceleme Alanı ve Etki Alanının Mülkiyet Durumu, Arazi Kullanım D…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>56,35 Ha</code> — SOMA ÇİMENTO MADENCİLİK BETON SAN. VE TİC. A.Ş. GÜNEŞ ENERJİ SANTRALİ (39,5 MWe / 57,2 MWm - 56,35 Ha) SON ŞEKLİ VERİLEN ÇED RAPORU iii Tür Çalışmalar Yapıldığı, Çalışma Metotları, Çalışmanın Yapıldığı Dönemdeki…</div>
+<div class="hit"><span class="pno">[s. 6]</span> <code>56,35 Ha</code> — SOMA ÇİMENTO MADENCİLİK BETON SAN. VE TİC. A.Ş. GÜNEŞ ENERJİ SANTRALİ (39,5 MWe / 57,2 MWm - 56,35 Ha) SON ŞEKLİ VERİLEN ÇED RAPORU iv III.1.5. Zemin Emniyeti İçin Yapılacak İşlemler, Alınacak Önlemler; Taşkın ve…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Su Kullanımı, Hidrojeoloji ve Deşarj <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(99 sayfa: s.6, s.7, s.14, s.19, s.43, s.68, s.129, s.131, s.132, s.135, s.137, s.138, s.139, s.140 (+85 sayfa))</span></h3><div class="hit"><span class="pno">[s. 6]</span> <code>Yeraltı Suyu</code> — …Emniyeti İçin Yapılacak İşlemler, Alınacak Önlemler; Taşkın ve Heyelan Riski; Yüzeysel (Kuru Dere Yatakları Dahil) ve Yeraltı Suyu Kaynaklarının Etkilenme Durumları ve Alınacak Önlemler; “Dere Yatakları ve Taşkınlar” Konulu 2006/27 Sayılı Başbakanlı…</div>
+<div class="hit"><span class="pno">[s. 6]</span> <code>Deşarj</code> — …i (Bu Bilgilerin Detaylı Bir Tablo Halinde Sunulması); Oluşacak Atık Suların Cins ve Miktarları, Bertaraf Yöntemleri, Deşarj Edileceği Ortamlar; Bir Kroki Üzerinde Atıksu Hatları İle Varsa Arıtma Tesisi Yerinin Gösterilmesi, Atıksuların Birikt…</div>
+<div class="hit"><span class="pno">[s. 6]</span> <code>Atıksu</code> — …nulması); Oluşacak Atık Suların Cins ve Miktarları, Bertaraf Yöntemleri, Deşarj Edileceği Ortamlar; Bir Kroki Üzerinde Atıksu Hatları İle Varsa Arıtma Tesisi Yerinin Gösterilmesi, Atıksuların Biriktirilmesi Halinde Fosseptik Planının Rapora Ekl…</div>
+<div class="hit"><span class="pno">[s. 7]</span> <code>Atıksu</code> — …i; Panellerin Nasıl Temizleneceği, Kullanılacaksa Suyunun Nereden Temin Edileceği, Ne Kadar Su Kullanılacağı, Oluşacak Atıksu Miktarı ve Bertaraf Yöntemi, Çevreyi Etkileyebilecek Olası Sorunların Belirlenmesi, Alıcı Ortamla Etkileşimi, Kümülati…</div>
+<div class="hit"><span class="pno">[s. 14]</span> <code>atıksu</code> — …: kilokalori/gram ton/m3 : ton/metreküp r : yarıçap h : yükseklik sa : saat L : litre q : atıksu debisi kişi/km2 : kişi/kilometrekare lt/gün : litre/gün lt/kişi.gün : litre/kişi x gün m3/saat : metreküp/…</div>
+<div class="hit"><span class="pno">[s. 19]</span> <code>atıksu</code> — …caktır. Planlanan güneş enerji santralinin inşaatı aşamasında çalışacak personelden kaynaklı olarak evsel nitelikli atıksu ve evsel nitelikli katı atık; kullanılacak makine- ekipmandan kaynaklı olarak egzoz emisyonları, toz emisyonları ve gür…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Korunan Alanlar, Orman ve Zeytinlikler <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(43 sayfa: s.4, s.38, s.40, s.41, s.43, s.47, s.75, s.157, s.158, s.160, s.161, s.162, s.164, s.165 (+29 sayfa))</span></h3><div class="hit"><span class="pno">[s. 4]</span> <code>Orman Alanı</code> — ….......................................................................................... 139 II.2.7. Orman Alanları (Orman Alanı Miktarı -m2-), Meşçere Tipi, Kapalılığı, Mevcut ve Planlanan Koruma ve/veya Kullanım Amaçları, Proje Sahasının İşaretl…</div>
+<div class="hit"><span class="pno">[s. 4]</span> <code>Doğal Sit</code> — …at Anıtları, Tabiatı Koruma Alanları, Yaban Hayatı Korunma Alanları, Biyogenetik Rezerv Alanları, Biyosfer Rezervleri, Doğal Sit ve Anıtlar, Arkeolojik, Tarihi, Kültürel Sitler, Özel Çevre Koruma Bölgeleri, Özel Koruma Alanları, Turizm Alan ve Me…</div>
+<div class="hit"><span class="pno">[s. 4]</span> <code>Özel Çevre Koruma</code> — …Alanları, Biyogenetik Rezerv Alanları, Biyosfer Rezervleri, Doğal Sit ve Anıtlar, Arkeolojik, Tarihi, Kültürel Sitler, Özel Çevre Koruma Bölgeleri, Özel Koruma Alanları, Turizm Alan ve Merkezleri, Mera Kanunu Kapsamındaki vb. Alanlar, Hassasiyet Derecesi,…</div>
+<div class="hit"><span class="pno">[s. 38]</span> <code>orman alanı</code> — …leri ile çevre düzeni planı gösterimi rapor ekinde sunulmuştur (Bkz. Ek-15,16). Proje alanı, çevre düzeni planına göre orman alanı, sulama alanı ve tarım arazisinde kalmaktadır. 1/100.000 ölçekli Çevre Düzeni Planı Gösterimi aşağıda sunulmuştur.…</div>
+<div class="hit"><span class="pno">[s. 40]</span> <code>orman alanı</code> — …ALİ (39,5 MWe / 57,2 MWm - 56,35 Ha) SON ŞEKLİ VERİLEN ÇED RAPORU 25 &quot;8.11. ORMAN ALANLARI 8.11.1. Bu planda orman alanı olarak gösterilen alanlar, devlet ormanları, hükmi şahsiyeti haiz amme müesseselerine ait ormanlar, özel ormanlar ve m…</div>
+<div class="hit"><span class="pno">[s. 41]</span> <code>Zeytinlik</code> — …i sınıflamalarına göre tarımsal amaçlı yapılaşmalar bu planda belirlenen koşullara göre gerçekleştirilecektir. 8.7.6. Zeytinlik alanlarda, 3573 sayılı “Zeytinciliğin Islahı ve Yabanilerinin Aşılattırılması Hakkında Kanun” hükümleri uygulanır. Bu…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Flora, Fauna ve Saha Metodolojisi <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(147 sayfa: s.4, s.14, s.129, s.131, s.132, s.134, s.135, s.137, s.149, s.150, s.164, s.169, s.171, s.172 (+133 sayfa))</span></h3><div class="hit"><span class="pno">[s. 4]</span> <code>Flora ve Fauna</code> — …i Alanında Varsa Koruma Statülü Alanların Mesafelerinin Harita Üzerinde Gösterimi, ...................... 147 II.2.9. Flora ve Fauna (Türlerin Belirlenmesi; Belirlenen Türlerin Tehlike Kategorileri, Endemiklik Durumları, Nispi Bolluk Dereceleri, Ulusl…</div>
+<div class="hit"><span class="pno">[s. 4]</span> <code>Bern Sözleşmesi</code> — …i; Belirlenen Türlerin Tehlike Kategorileri, Endemiklik Durumları, Nispi Bolluk Dereceleri, Uluslararası Anlaşmalarla (Bern Sözleşmesi vb.) Koruma Altına Alınan Türler; Nadir ve Nesli Tehlikeye Düşmüş Türler ve Bunların Yaşama Ortamları, Av Hayvanları,…</div>
+<div class="hit"><span class="pno">[s. 14]</span> <code>IUCN</code> — …let Su İşleri Genel Müdürlüğü ER : Erişim Numarası HKDYY : Hava Kalitesi Değerlendirme ve Yönetimi Yönetmeliği IUCN : Uluslararası Doğal Hayatı ve Doğal Kaynakları Koruma Birliği İDK : İnceleme Değerlendirme Komisyonu KVS :…</div>
+<div class="hit"><span class="pno">[s. 129]</span> <code>mevsimsel</code> — …isinde yer almaktadır. Bölgedeki yüzeysel drenaj sistemi, topoğrafik eğim koşullarına bağlı olarak gelişmiş sürekli ve mevsimsel akışlı dere yataklarından oluşmaktadır. Proje alanının kuzeyinde Kızılcabayır Deresi, doğu-güneydoğusunda Karataş Der…</div>
+<div class="hit"><span class="pno">[s. 131]</span> <code>mevsimsel</code> — …esi, Kırkgeçit, Galinos Çayı Cumalıdere, Ilıcadere, Kocadere, Keçikaya Deresi, Karaderedir. Proje alanı civarındaki mevsimsel dereler, Bakırçay nehrinin yan kollarından biri olan Yağcılı dereye drene olmaktadır. Hidrojeolojik Değerlendirme R…</div>
+<div class="hit"><span class="pno">[s. 131]</span> <code>arazi çalışması</code> — …idrojeolojik Değerlendirme Raporu kapsamında elde edilmesi gereken verileri temin etmek amacı ile 05.10.2026 tarihinde arazi çalışması yapılmıştır. Sahada yapılan hidrojeolojik ve hidrolojik verileri toplama çalışmaları neticesinde civarda bulunan kayna…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Emisyonlar, Jeokimya ve Atıklar <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(172 sayfa: s.4, s.5, s.6, s.7, s.8, s.10, s.11, s.15, s.19, s.20, s.36, s.50, s.63, s.70 (+158 sayfa))</span></h3><div class="hit"><span class="pno">[s. 4]</span> <code>Deprem</code> — …i, Çığ, Su Baskını Vb.), Duyarlılık Analizi; Heyelan Yağış İlişkisi, Yamaç Stabilitesi, Kayma Analizi; Depremsellik ve Deprem Riski; Heyelan Risk Haritası, Faaliyet Alanını da İçine Alan Büyük Ölçekli Diri Fay Haritası ile Türkiye Deprem Tehli…</div>
+<div class="hit"><span class="pno">[s. 4]</span> <code>Gürültü</code> — …lar, vb.); ................ 169 II.2.13. ÇED İnceleme Alanı ve Etki Alanının Mevcut Kirlilik Yükü (Hava, Su, Toprak ve Gürültü Açısından Mevcut Kirlilik Yükünün Belirlenmesi, Bu Çalışma Yapılırken Hangi Tarihler Arasında Ne</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>KÜMÜLATİF</code> — …TE ALINARAK- ÇEVREYİ ETKİLEYEBİLECEK OLASI SORUNLARIN BELİRLENMESİ, KİRLETİCİLERİN MİKTARI, ALICI ORTAMLA ETKİLEŞİMİ, KÜMÜLATİF ETKİLERİ, PROJENİN İKLİM ÜZERİNDEKİ ETKİSİ (SERA GAZI EMİSYONLARININ NİTELİĞİ VE BÜYÜKLÜĞÜ) VE PROJENİN İKLİM DEĞİŞİKL…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>Kümülatif</code> — …ğın Hangi Amaçlar İçin Kullanılacağı, Çevreyi Etkileyebilecek Olası Sorunların Belirlenmesi, Alıcı Ortamla Etkileşimi, Kümülatif Etkilerin Belirlenmesi, Çevreye Olabilecek Olumsuz Etkilerinin Azaltılması İçin Alınacak Önlemler, Düzenleme ve Restor…</div>
+<div class="hit"><span class="pno">[s. 6]</span> <code>Kümülatif</code> — …psamında Değerlendirmeler Yapılması, Çevreyi Etkileyebilecek Olası Sorunların Belirlenmesi, Alıcı Ortamla Etkileşimi, Kümülatif Etkilerin Belirlenmesi, Çevreye Olabilecek Olumsuz Etkilerinin Azaltılması İçin Alınacak Önlemler, ...................…</div>
+<div class="hit"><span class="pno">[s. 7]</span> <code>Kümülatif</code> — …için Riskli ve Tehlikeli Olan İşler, Çevreyi Etkileyebilecek Olası Sorunların Belirlenmesi, Alıcı Ortamla Etkileşimi, Kümülatif Etkilerin Belirlenmesi, Çevreye Olabilecek Olumsuz Etkilerinin Azaltılması için Alınacak Önlemler, ...................…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Proje Bedeli, Güç ve Kapasite <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(104 sayfa: s.2, s.3, s.7, s.16, s.17, s.21, s.22, s.24, s.25, s.32, s.33, s.36, s.41, s.43 (+90 sayfa))</span></h3><div class="hit"><span class="pno">[s. 2]</span> <code>PROJE BEDELİ</code> — …TA : oyilmaz@somacimento.com PROJENİN ADI (…ha- MWm/MWe) GÜNEŞ ENERJİ SANTRALİ (39,5 MWe / 57,2 MWm - 56,35 Ha) PROJE BEDELİ (TL) 980.000.000 TL PROJE İÇİN SEÇİLEN YERİN AÇIK ADRESİ (İLİ, İLÇESİ, MEVKİİ) İZMİR İLİ, BERGAMA İLÇESİ, SARICA…</div>
+<div class="hit"><span class="pno">[s. 2]</span> <code>980.000.000 TL</code> — …imento.com PROJENİN ADI (…ha- MWm/MWe) GÜNEŞ ENERJİ SANTRALİ (39,5 MWe / 57,2 MWm - 56,35 Ha) PROJE BEDELİ (TL) 980.000.000 TL PROJE İÇİN SEÇİLEN YERİN AÇIK ADRESİ (İLİ, İLÇESİ, MEVKİİ) İZMİR İLİ, BERGAMA İLÇESİ, SARICALAR MAHALLESİ (109 A…</div>
+<div class="hit"><span class="pno">[s. 3]</span> <code>PROJE BEDELİ</code> — …............................................................................... 38 I.5. PROJENİN EKONOMİK ÖZELLİKLERİ (PROJE BEDELİNİN HESAPLANMA ŞEKLİ (BİLGİ VE BELGELERİYLE GÜNCEL, AÇIKLAYICI OLMASI) İLGİLİ YATIRIM PROGRAMI, FİNANS KAYNAKLARI, BU K…</div>
+<div class="hit"><span class="pno">[s. 7]</span> <code>Kapasite</code> — …min Nasıl Kurulacağı, Kullanılacak Panellerin Sayısı, Özellikleri, Boyutları, Tesisin Faaliyet Aşamasındaki Ana Üretim Kapasitesi, Elektrik Bağlantı Hattı vb., Tesiste Kullanılacak Yardımcı Maddeler Cinsi, Miktarı, vb.),..........................…</div>
+<div class="hit"><span class="pno">[s. 16]</span> <code>Kapasite</code> — …encilik Beton San. ve Tic. A.Ş. tarafından yapılması planlanan &#x27;&#x27;Sarıcalar Güneş Enerjisi Santrali (39,5 MWe/53,76 MWm Kapasite-56,35 Ha)&#x27;&#x27; projesi kapsamında yürütülmekte olan ÇED süreci içerisinde, tesisin 53,76 MWm olan DC gücünün, 57,20 MWm…</div>
+<div class="hit"><span class="pno">[s. 16]</span> <code>90.000.000 kW</code> — …). Projeye konu faaliyet kapsamında AC (alternatif akım) 39,5 MWe gücünde güneş enerji santrali kurulması ve yıllık 90.000.000 kWh elektrik enerjisi elde edilmesi planlanmaktadır.</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Proje Parçalama, Kapasite Artışı ve Eşik Değerler <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(50 sayfa: s.38, s.40, s.41, s.42, s.43, s.44, s.57, s.70, s.75, s.76, s.77, s.131, s.134, s.135 (+36 sayfa))</span></h3><div class="hit"><span class="pno">[s. 38]</span> <code>ÇED alanı</code> — …llanımının açıklanması ve çevre düzeni planında hangi kullanım/kullanımlarda kaldığının belirtilmesi; Projeye konu ÇED alanı İzmir İli, Bergama İlçesi, Sarıcalar Mahallesi sınırları içerisinde yer almaktadır. Projeye konu güneş enerji santrali…</div>
+<div class="hit"><span class="pno">[s. 40]</span> <code>5403 Sayılı</code> — …ektir. İzmir – Manisa Planlama Bölgesi 1/100.000 Ölçekli Çevre Düzeni Planı plan hükümlerinde 8.7. Tarım Arazileri (5403 Sayılı Toprak Koruma ve Arazi Kullanımı Kanununa Tabi Araziler) başlığında aşağıdaki bilgiler verilmiştir. &quot;8.7. TARIM ARA…</div>
+<div class="hit"><span class="pno">[s. 40]</span> <code>5403 SAYILI</code> — …Koruma ve Arazi Kullanımı Kanununa Tabi Araziler) başlığında aşağıdaki bilgiler verilmiştir. &quot;8.7. TARIM ARAZİLERİ (5403 SAYILI TOPRAK KORUMA VE ARAZİ KULLANIMI KANUNUNA TABİ ARAZİLER) 8.7.1. Bu kapsamdaki tarım arazileri, 5403 sayılı Toprak Kor…</div>
+<div class="hit"><span class="pno">[s. 41]</span> <code>5403 sayılı</code> — …. VE TİC. A.Ş. GÜNEŞ ENERJİ SANTRALİ (39,5 MWe / 57,2 MWm - 56,35 Ha) SON ŞEKLİ VERİLEN ÇED RAPORU 26 8.7.5. 5403 sayılı Toprak Koruma ve Arazi Kullanım Kanunu uyarınca belirlenmiş/belirlenecek tarım arazileri sınıflamalarına göre tarımsal…</div>
+<div class="hit"><span class="pno">[s. 42]</span> <code>5403 sayılı</code> — …k, seracılık gibi) yapılar ile çiftçinin barınabileceği yapılar dışındaki yapılara izin verilmez.&quot; Proje kapsamında 5403 sayılı Toprak Koruma ve Arazi Kullanımı Kanunu hükümlerine riayet edilecektir. İzmir – Manisa Planlama Bölgesi 1/100.000 Ö…</div>
+<div class="hit"><span class="pno">[s. 43]</span> <code>kapasite artışı</code> — …hükmün yürürlüğe girdiği tarihinden önce onaylanan yenilenebilir enerji kaynaklarına dayalı enerji üretim tesislerinin kapasite artışı içermeyen imar planı değişikliklikleri, ilgili kurum ve kuruluşların görüşleri doğrultusunda ilgili idaresince onayla…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Kurum Görüşleri (DSİ, İl Tarım, OGM, MAPEG, SİT) <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(77 sayfa: s.6, s.14, s.17, s.41, s.49, s.70, s.132, s.133, s.136, s.139, s.141, s.145, s.150, s.154 (+63 sayfa))</span></h3><div class="hit"><span class="pno">[s. 6]</span> <code>DSİ</code> — …Tamamlanması İhtiyaç Duyulan Suyun Yeraltı Suyundan veya Yerüstü Su Kaynağından Temin Edilmek İstenmesi Halinde İlgili DSİ Bölge Müdürlüğü’nden Uygun Görüş Alınması ve Rapora Eklenmesi); Su Temini Planı; Suların Kullanım Amaçlarına Göre Mikt…</div>
+<div class="hit"><span class="pno">[s. 14]</span> <code>DSİ</code> — …emleri ÇED : Çevresel Etki Değerlendirmesi ÇGDYY : Çevresel Gürültünün Değerlendirilmesi ve Yönetimi Yönetmeliği DSİ : Devlet Su İşleri Genel Müdürlüğü ER : Erişim Numarası HKDYY : Hava Kalitesi Değerlendirme ve Yönetimi Yön…</div>
+<div class="hit"><span class="pno">[s. 14]</span> <code>Devlet Su İşleri</code> — …D : Çevresel Etki Değerlendirmesi ÇGDYY : Çevresel Gürültünün Değerlendirilmesi ve Yönetimi Yönetmeliği DSİ : Devlet Su İşleri Genel Müdürlüğü ER : Erişim Numarası HKDYY : Hava Kalitesi Değerlendirme ve Yönetimi Yönetmeliği IUCN : Ulu…</div>
+<div class="hit"><span class="pno">[s. 14]</span> <code>MAPEG</code> — …ma Birliği İDK : İnceleme Değerlendirme Komisyonu KVS : Kısa Vadeli Sınır Değer MAK : Merkez Av Komisyonu MAPEG : Maden ve Petrol İşleri Genel Müdürlüğü MİGEM : Maden İşleri Genel Müdürlüğü MTA : Maden Tetkik ve Arama Gene…</div>
+<div class="hit"><span class="pno">[s. 17]</span> <code>İl Tarım ve Orman</code> — …0 no.lu parseller “Palamutlu Tarla” vasıflı Kuru Marjinal Tarım Arazisi niteliğindedir. Söz konusu parsellere ilişkin İl Tarım ve Orman Müdürlüğü yazıları ekler bölümünde sunulmuştur. (Bkz. EK-4).</div>
+<div class="hit"><span class="pno">[s. 41]</span> <code>İl Tarım ve Orman</code> — …” hükmünde tanımlanan zeytinyağı fabrikaları, zeytin işleme tesisleri v.b. tesisler, T.C. Tarım ve Orman Bakanlığının /İl Tarım ve Orman Müdürlüğünün izni doğrultusunda yapılabilir. Tarımsal amaçlı yapı olarak kabul edilen zeytinin işlenmesine yönelik tes…</div></div></div>
+  </details>
+  <details class="accordion">
+    <summary>Belge Bölüm Haritası (13 başlık)</summary>
+    <div class="accordion-body"><ul style="margin:0;padding-left:20px;"><li><span class="pno">[s. 5]</span> BÖLÜM III - PROJENİN İNŞAAT ÖNCESİ, İNŞAAT VE İŞLETME AŞAMASINDA ÇEVRESEL</li>
+<li><span class="pno">[s. 8]</span> ÇEVRESEL VE SOSYAL RİSKLERİN YEREL MEVZUAT VE/VEYA ULUSLARARASI</li>
+<li><span class="pno">[s. 8]</span> ÇEVRESEL VE SOSYAL GEREKLİLİKLERE UYUM SAĞLANMASI İÇİN GEREKLİ</li>
+<li><span class="pno">[s. 9]</span> BÖLÜM VI: HALKIN BILGILENDIRILMESI VE SÜRECE KATILIMI ILE PAYDAŞ KATILIM</li>
+<li><span class="pno">[s. 21]</span> BÖLÜM I: PROJENİN TANIMI, KONUMU VE ÖZELLİKLERİ</li>
+<li><span class="pno">[s. 72]</span> BÖLÜM II: PROJE YERİ VE ETKİ ALANININ MEVCUT ÇEVRESEL</li>
+<li><span class="pno">[s. 194]</span> BÖLÜM III</li>
+<li><span class="pno">[s. 314]</span> BÖLÜM IV: KÜMÜLATIF ÇEVRESEL ETKI DEĞERLENDIRME</li>
+<li><span class="pno">[s. 315]</span> BÖLÜM V: ÇEVRESEL VE SOSYAL EYLEM PLANI</li>
+<li><span class="pno">[s. 328]</span> BÖLÜM VI: HALKIN BILGILENDIRILMESI VE SÜRECE KATILIMI ILE</li>
+<li><span class="pno">[s. 332]</span> BÖLÜM VII: SONUÇLAR</li>
+<li><span class="pno">[s. 354]</span> BÖLÜM VIII - NOTLAR, KAYNAKLAR VE EKLER</li>
+<li><span class="pno">[s. 1049]</span> ÇEVRESEL VE SOSYAL YÖNETİM PLANI</li></ul></div>
+  </details>
+
+  <div class="notice">
+    Bu sayfa, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın kamuya açık <code>eced-duyuru.csb.gov.tr</code> duyuru portalındaki kayıtlar esas alınarak bilgilendirme amacıyla hazırlanmıştır. Alıntıların tamamı 1 tabanlı PDF sayfa numarasıyla (<code>[s. N]</code>) gösterilmektedir. Yasal sürelerin ve hukuki başvuru yollarının yetkili hukukçular tarafından teyit edilmesi gerekir.
+  </div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+
+(() => {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('eced_theme');
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  function isDarkNow() {
+    const cur = root.getAttribute('data-theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return cur ? cur === 'dark' : prefersDark;
+  }
+  window.__ecedIsDark = isDarkNow;
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function syncLabel() {
+    btn.textContent = isDarkNow() ? 'Açık Tema' : 'Koyu Tema';
+  }
+  syncLabel();
+  btn.addEventListener('click', () => {
+    const next = isDarkNow() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('eced_theme', next);
+    syncLabel();
+    window.dispatchEvent(new CustomEvent('eced-theme-change', { detail: { dark: next === 'dark' } }));
+  });
+})();
+
+
+function createOsmTileLayer() {
+  return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap katkıda bulunanları'
+  });
+}
+
+(() => {
+  const copyBtn = document.getElementById('copy-qs-btn');
+  const qsTxt = document.getElementById('qs-plain');
+  if (copyBtn && qsTxt) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(qsTxt.value);
+        copyBtn.textContent = 'Kopyalandı ✓';
+        setTimeout(() => (copyBtn.textContent = 'Soruları Kopyala'), 2200);
+      } catch (e) {
+        copyBtn.textContent = 'Kopyalanamadı';
+      }
+    });
+  }
+  if (typeof L === 'undefined') return;
+  const g = {"lat": 39.20602, "lon": 27.46447, "zoom": 12, "precision": "exact_pdf", "points": [[39.20785, 27.47031], [39.20655, 27.46972], [39.20598, 27.46905], [39.20649, 27.46852], [39.20591, 27.46835], [39.20578, 27.46645], [39.20552, 27.46617], [39.20548, 27.46604], [39.20536, 27.46584], [39.20511, 27.46554], [39.205, 27.46536], [39.20479, 27.46504], [39.20462, 27.46479], [39.2045, 27.46458], [39.20443, 27.4645], [39.2045, 27.46433], [39.20523, 27.46466], [39.20539, 27.46479], [39.20556, 27.46492], [39.20616, 27.46533], [39.2062, 27.46514], [39.20625, 27.46493], [39.20635, 27.46462], [39.20643, 27.4644], [39.2065, 27.46421], [39.20644, 27.46412], [39.20632, 27.46395], [39.20615, 27.46373], [39.20609, 27.46365], [39.2059, 27.46349], [39.20578, 27.46339], [39.2057, 27.46353], [39.20562, 27.46345], [39.20529, 27.46312], [39.20518, 27.46302], [39.20505, 27.46315], [39.20499, 27.46319], [39.20487, 27.46307], [39.20483, 27.46302], [39.2048, 27.46304]], "gis_markers": [], "label": "İZMİR / BERGAMA — Güneş Enerji Santrali (39,5 MWe /57,2 MWm -56,35 Ha)"};
+  const map = L.map('digest-map').setView([g.lat, g.lon], g.zoom);
+  createOsmTileLayer().addTo(map);
+  if (g.precision === 'exact_pdf') {
+    L.circle([g.lat, g.lon], {
+      radius: 3000,
+      color: '#d97706',
+      weight: 1.5,
+      dashArray: '6 5',
+      fillColor: '#d97706',
+      fillOpacity: 0.04
+    }).bindTooltip('3 km yasal referans çemberi (3573 m.20)').addTo(map);
+    for (const gm of (g.gis_markers || [])) {
+      L.circleMarker([gm.lat, gm.lon], {
+        radius: 5,
+        color: '#ffffff',
+        fillColor: gm.color,
+        fillOpacity: 0.9,
+        weight: 1.5
+      }).bindPopup(gm.label).addTo(map);
+    }
+  }
+  if (g.precision === 'exact_pdf' && g.points.length > 1) {
+    const latlngs = g.points.map(p => [p[0], p[1]]);
+    const poly = L.polyline(latlngs, { color: '#175cd3', weight: 3, opacity: 0.85 }).addTo(map);
+    for (const ll of latlngs.slice(0, 30)) {
+      L.circleMarker(ll, { radius: 4, color: '#ffffff', fillColor: '#d92d20', fillOpacity: 0.9, weight: 1 }).addTo(map);
+    }
+    map.fitBounds(poly.getBounds().pad(0.25));
+  } else {
+    L.circleMarker([g.lat, g.lon], {
+      radius: g.precision === 'exact_pdf' ? 8 : 11,
+      color: '#ffffff',
+      fillColor: g.precision === 'exact_pdf' ? '#d92d20' : '#175cd3',
+      fillOpacity: g.precision === 'exact_pdf' ? 0.9 : 0.45,
+      weight: 2
+    }).bindPopup(g.label).addTo(map).openPopup();
+  }
+})();
+</script>
+</body>
+</html>

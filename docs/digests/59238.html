@@ -745,7 +745,7 @@ pre.template-box {
     <div id="digest-map"></div>
     <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (14 nokta, datum: WGS84, sayfa: s.136).</span></div>
   </div>
-  
+  <h3>Bağımsız Mekânsal Doğrulama (3 km · OpenStreetMap)</h3><div class="callout rev" style="margin-top:10px;"><div class="hit"><span class="badge info">BİLGİ</span> <strong>1 km içinde yerleşim yeri (~926 m (Yeni))</strong> — Yakın mahalle/köy sakinleri İYUK m.2 uyarınca doğrudan ve en güçlü dava ehliyetine sahiptir.</div></div><table class="kv"><tr><th>Zeytinlik / Meyve Bahçesi (3573 m.20)</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th>Akarsu / Sulak Alan / Su Kaynağı</th><td><strong>13 kayıt</strong> · en yakın <code>~880 m</code> — Dere / Akarsu (~880 m), Yaylaçay Deresi (~921 m), Dere / Akarsu (~1049 m)</td></tr><tr><th>Korunan Alan / Orman</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th>En Yakın Yerleşimler (Yöre Sakinleri)</th><td><strong>2 kayıt</strong> · en yakın <code>~926 m</code> — Yeni (~926 m), Deliktaş (~2420 m)</td></tr><tr><th>Okul / Sağlık Tesisleri</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr></table><p class="sub"><em>Not:</em> OpenStreetMap gönüllü harita verisidir; haritada eksik veya eski kayıtlar olabilir. Kesin mesafe ve zeytinlik/korunan alan tespiti için uydu görüntüsü, İlçe Tarım kayıtları ve mahallinde keşif esas alınmalıdır.</p>
 
   <h2>Ham Kayıt ve Derin Teknik Ekler</h2>
   <details class="accordion">
@@ -887,7 +887,7 @@ function createOsmTileLayer() {
     });
   }
   if (typeof L === 'undefined') return;
-  const g = {"lat": 40.44325, "lon": 40.79796, "zoom": 12, "precision": "exact_pdf", "points": [[40.44215, 40.79795], [40.44201, 40.79767], [40.4427, 40.7967], [40.44429, 40.79567], [40.44446, 40.7962], [40.44395, 40.79928], [40.44342, 40.7996], [40.44279, 40.79878], [40.44308, 40.79863], [40.44233, 40.79796], [40.44344, 40.79819], [40.44355, 40.79808], [40.44371, 40.79832], [40.4436, 40.79843]], "gis_markers": [], "label": "ERZURUM / PAZARYOLU — ANFO ÜRETİM TESİSİ (30.000 ton/yıl)"};
+  const g = {"lat": 40.44325, "lon": 40.79796, "zoom": 12, "precision": "exact_pdf", "points": [[40.44215, 40.79795], [40.44201, 40.79767], [40.4427, 40.7967], [40.44429, 40.79567], [40.44446, 40.7962], [40.44395, 40.79928], [40.44342, 40.7996], [40.44279, 40.79878], [40.44308, 40.79863], [40.44233, 40.79796], [40.44344, 40.79819], [40.44355, 40.79808], [40.44371, 40.79832], [40.4436, 40.79843]], "gis_markers": [{"lat": 40.43534, "lon": 40.79757, "color": "#0284c7", "label": "Dere / Akarsu: Adsız (~880 m)"}, {"lat": 40.4365, "lon": 40.79166, "color": "#0284c7", "label": "Nehir: Yaylaçay Deresi (~921 m)"}, {"lat": 40.43499, "lon": 40.79938, "color": "#7c3aed", "label": "Semt: Yeni (~926 m)"}, {"lat": 40.42164, "lon": 40.79451, "color": "#7c3aed", "label": "Semt: Deliktaş (~2420 m)"}], "label": "ERZURUM / PAZARYOLU — ANFO ÜRETİM TESİSİ (30.000 ton/yıl)"};
   const map = L.map('digest-map').setView([g.lat, g.lon], g.zoom);
   createOsmTileLayer().addTo(map);
   if (g.precision === 'exact_pdf') {
