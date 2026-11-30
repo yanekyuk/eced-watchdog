@@ -18,6 +18,10 @@ from .revisions import build_revision_index, parse_pdf_url_meta
 
 LEAFLET_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
 LEAFLET_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+DEFAULT_SITE_URL = "https://ced.yanekyuk.com/"
+LEGACY_GITHUB_HOST = "yanekyuk.github.io"
+LEGACY_GITHUB_PREFIX = "/eced-watchdog"
+LEGACY_WORKERS_HOST = "eced-watchdog.my-account-c56.workers.dev"
 
 BASE_CSS = """
 :root {
@@ -806,6 +810,30 @@ def _esc(val: Any) -> str:
     return html.escape(str(val or ""), quote=True)
 
 
+def _canonical_head_html(site_url: str, rel_path: str = "") -> str:
+    base = (site_url or DEFAULT_SITE_URL).rstrip("/")
+    rel = rel_path.lstrip("/")
+    canonical = f"{base}/{rel}" if rel else f"{base}/"
+    parts = [f'  <link rel="canonical" href="{_esc(canonical)}" />']
+    if base.startswith("http") and LEGACY_GITHUB_HOST not in base:
+        target_js = json.dumps(base)
+        gh_js = json.dumps(LEGACY_GITHUB_HOST)
+        wk_js = json.dumps(LEGACY_WORKERS_HOST)
+        prefix_re = LEGACY_GITHUB_PREFIX.replace("/", r"\/")
+        if LEGACY_WORKERS_HOST in base:
+            cond = f"location.hostname==={gh_js}"
+            path_expr = f"location.pathname.replace(/^{prefix_re}/,'')||'/'"
+        else:
+            cond = f"location.hostname==={gh_js}||location.hostname==={wk_js}"
+            path_expr = f"(location.hostname==={gh_js}?location.pathname.replace(/^{prefix_re}/,''):location.pathname)||'/'"
+        parts.append(
+            f"  <script>if({cond}){{"
+            f"var p={path_expr};"
+            f"location.replace({target_js}+p+location.search+location.hash);}}</script>"
+        )
+    return "\n".join(parts)
+
+
 def _topbar_html(active: str, prefix: str = "") -> str:
     return f"""<nav class="topbar">
   <div class="topbar-inner">
@@ -1101,6 +1129,7 @@ def render_digest_html(
     raw_md_filename: str,
     rev_entry: dict[str, Any] | None = None,
     gis_entry: dict[str, Any] | None = None,
+    site_url: str = DEFAULT_SITE_URL,
 ) -> str:
     filing = saved["filing"]
     docs = filing.get("documents") or [{}]
@@ -1333,6 +1362,7 @@ def render_digest_html(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+{_canonical_head_html(site_url, f"digests/{filing_id}")}
   <title>e-ÇED Ön Özet #{_esc(filing_id)} — {_esc(filing['province'])} / {_esc(filing['district'])}</title>
   <link rel="stylesheet" href="{LEAFLET_CSS}" />
   <style>{BASE_CSS}</style>
@@ -1541,12 +1571,13 @@ def build_rss(filings: list[dict[str, Any]], digests_index: set[str], site_url: 
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(rss, encoding="unicode")
 
 
-def render_guide_html() -> str:
+def render_guide_html(site_url: str = DEFAULT_SITE_URL) -> str:
     return f"""<!doctype html>
 <html lang="tr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+{_canonical_head_html(site_url, "rehber")}
   <title>Kullanım Rehberi — Türkiye e-ÇED İzleme Platformu</title>
   <style>{BASE_CSS}</style>
 </head>
@@ -1664,7 +1695,7 @@ def build_site(
     *,
     digests_dir: Path,
     docs_dir: Path,
-    site_url: str = "https://yanekyuk.github.io/eced-watchdog/",
+    site_url: str = DEFAULT_SITE_URL,
     max_cards: int = 300,
     revisions_out: Path | None = None,
     gis_cache: dict[str, dict[str, Any]] | None = None,
@@ -1718,7 +1749,7 @@ def build_site(
         if md_src.exists():
             shutil.copyfile(md_src, docs_digests / md_dst_name)
         rev_entry = rev_index["by_filing_id"].get(fid)
-        html_out = render_digest_html(saved, md_dst_name, rev_entry=rev_entry, gis_entry=gis_by_fid.get(fid))
+        html_out = render_digest_html(saved, md_dst_name, rev_entry=rev_entry, gis_entry=gis_by_fid.get(fid), site_url=site_url)
         (docs_digests / f"{fid}.html").write_text(html_out, encoding="utf-8")
 
     recent_pool = filings[:max_cards]
@@ -1923,6 +1954,7 @@ def build_site(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+{_canonical_head_html(site_url, "")}
   <title>Türkiye e-ÇED İzleme Platformu — 81 İl Yasal Süre ve Revizyon Takibi</title>
   <link rel="alternate" type="application/rss+xml" title="Türkiye e-ÇED İzleme RSS" href="feed.xml" />
   <link rel="stylesheet" href="{LEAFLET_CSS}" />
@@ -2358,7 +2390,7 @@ def build_site(
 </html>
 """
     (docs_dir / "index.html").write_text(index_html, encoding="utf-8")
-    (docs_dir / "rehber.html").write_text(render_guide_html(), encoding="utf-8")
+    (docs_dir / "rehber.html").write_text(render_guide_html(site_url=site_url), encoding="utf-8")
     rss_xml = build_rss(shown_filings, digests_index, site_url)
     (docs_dir / "feed.xml").write_text(rss_xml, encoding="utf-8")
 

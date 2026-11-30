@@ -19,7 +19,7 @@ from .fetcher import _quick_row_signature, fetch_announcements, merge_filings
 from .gis import enrich_digests_gis, load_gis_cache
 from .llm import DEFAULT_EK1_MODEL, DEFAULT_EK2_MODEL, choose_gemini_model, resolve_api_key
 from .revisions import has_pdf_changed
-from .site import build_site
+from .site import DEFAULT_SITE_URL, build_site
 
 # Approximate USD per 1M tokens (input, output) as of late 2026
 MODEL_PRICING_PER_1M: dict[str, tuple[float, float]] = {
@@ -220,7 +220,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--site-url",
-        default="https://yanekyuk.github.io/eced-watchdog/",
+        default=DEFAULT_SITE_URL,
         help="Public GitHub Pages base URL for RSS feed",
     )
     args = parser.parse_args()

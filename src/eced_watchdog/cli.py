@@ -18,7 +18,7 @@ from .fetcher import (
 )
 from .gis import enrich_digests_gis, load_gis_cache
 from .llm import DEFAULT_EK1_MODEL, DEFAULT_EK2_MODEL, resolve_api_key
-from .site import build_site
+from .site import DEFAULT_SITE_URL, build_site
 
 
 def parse_provinces(raw: list[str] | None) -> list[tuple[str, str]]:
@@ -137,7 +137,7 @@ def main() -> None:
     parser.add_argument("--max-gis", type=int, default=15, help="Max new Overpass GIS queries per run when --enrich-gis is enabled (default: 15)")
     parser.add_argument(
         "--site-url",
-        default="https://yanekyuk.github.io/eced-watchdog/",
+        default=DEFAULT_SITE_URL,
         help="Public GitHub Pages base URL for RSS feed links",
     )
     args = parser.parse_args()
