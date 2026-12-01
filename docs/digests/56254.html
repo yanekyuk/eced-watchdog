@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="canonical" href="https://ced.yanekyuk.com/digests/56254" />
+  <script>if(location.hostname==="yanekyuk.github.io"||location.hostname==="eced-watchdog.my-account-c56.workers.dev"){var p=(location.hostname==="yanekyuk.github.io"?location.pathname.replace(/^\/eced-watchdog/,''):location.pathname)||'/';location.replace("https://ced.yanekyuk.com"+p+location.search+location.hash);}</script>
+  <title>e-ÇED Ön Özet #56254 — KARABÜK / SAFRANBOLU</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+:root {
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --surface-subtle: #f2f4f7;
+  --border: #e4e7ec;
+  --border-strong: #cfd5df;
+  --text: #101828;
+  --text-secondary: #344054;
+  --muted: #667085;
+  --accent: #175cd3;
+  --accent-soft: #eff8ff;
+  --red: #b42318;
+  --red-soft: #fef3f2;
+  --red-border: #fecdca;
+  --amber: #b54708;
+  --amber-soft: #fffaeb;
+  --amber-border: #fedf89;
+  --green: #067647;
+  --green-soft: #ecfdf3;
+  --green-border: #abefc6;
+  --violet: #5925dc;
+  --violet-soft: #f4f3ff;
+  --violet-border: #d9d6fe;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f131a;
+    --surface: #161b24;
+    --surface-subtle: #1d2430;
+    --border: #273040;
+    --border-strong: #39465c;
+    --text: #eaedf2;
+    --text-secondary: #c5cdd9;
+    --muted: #8a95a6;
+    --accent: #6cb0ff;
+    --accent-soft: rgba(108, 176, 255, 0.14);
+    --red: #ff857a;
+    --red-soft: rgba(248, 81, 73, 0.13);
+    --red-border: rgba(248, 81, 73, 0.36);
+    --amber: #f0b849;
+    --amber-soft: rgba(210, 153, 34, 0.13);
+    --amber-border: rgba(210, 153, 34, 0.36);
+    --green: #4cc38a;
+    --green-soft: rgba(63, 185, 80, 0.13);
+    --green-border: rgba(63, 185, 80, 0.36);
+    --violet: #bda3ff;
+    --violet-soft: rgba(158, 119, 237, 0.15);
+    --violet-border: rgba(158, 119, 237, 0.38);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f131a;
+  --surface: #161b24;
+  --surface-subtle: #1d2430;
+  --border: #273040;
+  --border-strong: #39465c;
+  --text: #eaedf2;
+  --text-secondary: #c5cdd9;
+  --muted: #8a95a6;
+  --accent: #6cb0ff;
+  --accent-soft: rgba(108, 176, 255, 0.14);
+  --red: #ff857a;
+  --red-soft: rgba(248, 81, 73, 0.13);
+  --red-border: rgba(248, 81, 73, 0.36);
+  --amber: #f0b849;
+  --amber-soft: rgba(210, 153, 34, 0.13);
+  --amber-border: rgba(210, 153, 34, 0.36);
+  --green: #4cc38a;
+  --green-soft: rgba(63, 185, 80, 0.13);
+  --green-border: rgba(63, 185, 80, 0.36);
+  --violet: #bda3ff;
+  --violet-soft: rgba(158, 119, 237, 0.15);
+  --violet-border: rgba(158, 119, 237, 0.38);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Unified Sticky Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+}
+.brand:hover { text-decoration: none; color: var(--accent); }
+.brand-scope {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.nav-link {
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.nav-link:hover { background: var(--surface-subtle); text-decoration: none; color: var(--text); }
+.nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.theme-btn {
+  margin-left: 4px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.79rem;
+  font-weight: 500;
+}
+.theme-btn:hover { border-color: var(--border-strong); color: var(--text); }
+
+/* Layout */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 22px 20px 72px; }
+.wrap.narrow { max-width: 900px; }
+h1 { margin: 0 0 6px; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.02em; }
+h2 { margin: 28px 0 10px; font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.01em; }
+h3 { margin: 16px 0 8px; font-size: 0.96rem; line-height: 1.35; }
+.sub { color: var(--muted); font-size: 0.91rem; margin: 0; }
+
+/* Compact Masthead */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 16px;
+}
+.masthead-left { max-width: 720px; }
+.masthead-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.kpi-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.84rem;
+  color: var(--muted);
+  box-shadow: var(--shadow);
+}
+.kpi-item { display: inline-flex; align-items: baseline; gap: 5px; }
+.kpi-item strong {
+  color: var(--text);
+  font-size: 0.96rem;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-item.accent strong { color: var(--accent); }
+.kpi-item.rev strong { color: var(--violet); }
+.kpi-sep { color: var(--border-strong); user-select: none; }
+
+/* Map Card */
+.map-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.map-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 9px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.map-box.collapsed .map-bar { border-bottom: none; }
+.map-box.collapsed #map { display: none; }
+.map-legend-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+#map { width: 100%; height: 320px; background: var(--surface-subtle); }
+#digest-map { width: 100%; height: 300px; background: var(--surface-subtle); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+/* Streamlined Controls */
+.controls-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.controls-row + .controls-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.advanced-row { display: none; }
+.advanced-row.open { display: flex; }
+input[type="search"], select.filter-select {
+  padding: 7px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.87rem;
+}
+input[type="search"]:focus, select.filter-select:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+input[type="search"] { flex: 1 1 240px; }
+select.filter-select { min-width: 155px; }
+button.pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+button.pill:hover { background: var(--surface-subtle); color: var(--text); }
+button.pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; }
+button.pill.rev-pill.active { background: var(--violet); border-color: var(--violet); }
+.ctrl-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+button.ghost-btn {
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.79rem;
+  font-weight: 500;
+}
+button.ghost-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-subtle); }
+
+/* Calm Two-Tier Cards */
+.list-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.cards { display: flex; flex-direction: column; gap: 10px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.12s;
+}
+.card:hover { border-color: var(--border-strong); }
+.card.urgent-edge { border-left: 3px solid var(--red); }
+.card.ek1 { border-left: 3px solid var(--accent); }
+.card.has-rev { border-left: 3px solid var(--violet); }
+.card.urgent-edge.has-rev { border-left: 3px solid var(--red); }
+
+/* Tier 1: Quiet Metadata Context Row (zero boxes!) */
+.card-ctx {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 0.79rem;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.ctx-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ctx-loc { color: var(--text-secondary); font-weight: 600; }
+.ctx-ek1 { color: var(--accent); font-weight: 600; }
+.ctx-geo { color: var(--green); font-weight: 500; }
+.ctx-sep { color: var(--border-strong); }
+.ctx-right { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.title { font-weight: 650; font-size: 1.01rem; line-height: 1.38; color: var(--text); margin: 0; }
+.title a { color: var(--text); }
+.title a:hover { color: var(--accent); text-decoration: none; }
+.owner-line { font-size: 0.82rem; color: var(--muted); margin: 3px 0 0; }
+
+/* Tier 2: Signal Pills (Status, Clock, Findings, Revision ONLY) */
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.badge.urgent { background: var(--red-soft); border-color: var(--red-border); color: var(--red); font-weight: 600; }
+.badge.warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); font-weight: 600; }
+.badge.ok { background: var(--green-soft); border-color: var(--green-border); color: var(--green); font-weight: 600; }
+.badge.info { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+.badge.rev { background: var(--violet-soft); border-color: var(--violet-border); color: var(--violet); font-weight: 600; }
+.badge.muted { color: var(--muted); }
+
+/* Calm 2-line Clamped Summary */
+.summary-clamp {
+  margin: 9px 0 0;
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.52;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.summary-clamp.muted { color: var(--muted); }
+
+.rev-inline {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--violet-soft);
+  border: 1px solid var(--violet-border);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.rev-inline strong { color: var(--violet); }
+
+/* Quiet Action Row */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: 0.82rem;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.81rem;
+}
+.btn-primary:hover { text-decoration: none; filter: brightness(1.06); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.81rem;
+  cursor: pointer;
+}
+.btn-secondary:hover { text-decoration: none; border-color: var(--border-strong); color: var(--text); }
+.quiet-link { color: var(--muted); font-weight: 500; }
+.quiet-link:hover { color: var(--accent); }
+
+/* Pagination Bar */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.pager button {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pager button:hover { border-color: var(--accent); color: var(--accent); }
+.pager .pager-all {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Digest & Guide Tables, Accordions, Callouts */
+table.kv {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.88rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+table.kv th, table.kv td {
+  border-bottom: 1px solid var(--border);
+  padding: 9px 13px;
+  text-align: left;
+  vertical-align: top;
+}
+table.kv tr:last-child th, table.kv tr:last-child td { border-bottom: none; }
+table.kv th { width: 240px; background: var(--surface-subtle); color: var(--text); font-weight: 600; }
+table.data-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.84rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+table.data-tbl th, table.data-tbl td {
+  border-bottom: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+table.data-tbl th { background: var(--surface-subtle); font-weight: 600; color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; }
+table.data-tbl tr:last-child td { border-bottom: none; }
+code {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.84em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-subtle);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+}
+.callout {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin: 14px 0;
+}
+.callout.rev { background: var(--violet-soft); border-color: var(--violet-border); }
+details.accordion {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 10px 0;
+  overflow: hidden;
+}
+details.accordion summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+}
+details.accordion summary::-webkit-details-marker { display: none; }
+details.accordion summary::after {
+  content: "+";
+  font-size: 1.1rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+details.accordion[open] summary::after { content: "−"; }
+details.accordion[open] summary { border-bottom: 1px solid var(--border); background: var(--surface-subtle); }
+.accordion-body { padding: 14px 16px; }
+.timeline {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0 0 0 18px;
+  border-left: 2px solid var(--border-strong);
+}
+.timeline li { position: relative; margin: 0 0 9px; padding-left: 8px; font-size: 0.86rem; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+.hit { margin: 8px 0; font-size: 0.87rem; line-height: 1.55; }
+.pno { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.notice {
+  margin-top: 32px;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.toc-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 20px; }
+.toc-pills a {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.81rem;
+  font-weight: 500;
+}
+.toc-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin: 14px 0 22px;
+}
+.step-num {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+pre.template-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.leaflet-popup-content { color: #101828; font-size: 0.84rem; line-height: 1.45; }
+/* Calm muted editorial map styling on free OSM tiles (markers on overlay-pane stay full color) */
+.leaflet-tile-pane {
+  filter: saturate(0.32) contrast(0.96) brightness(1.03);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) saturate(0.32) brightness(0.88) contrast(0.94);
+  }
+}
+:root[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) saturate(0.32) brightness(0.88) contrast(0.94);
+}
+@media (max-width: 700px) {
+  table.kv th { width: 140px; }
+  #map { height: 270px; }
+  .topbar-inner { padding: 9px 14px; }
+  .wrap { padding: 16px 14px 54px; }
+}
+@media print {
+  .topbar, .no-print, #digest-map, .map-box { display: none !important; }
+  body { background: #ffffff; color: #000000; font-size: 11pt; }
+  .card, table.kv, table.data-tbl, details.accordion { box-shadow: none; break-inside: avoid; }
+  details.accordion { border: 1px solid #ccc; }
+  a { color: #000000; text-decoration: underline; }
+}
+</style>
+</head>
+<body data-page="digest">
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+      <span>Türkiye e-ÇED İzleme</span>
+      <span class="brand-scope">81 İl</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link " href="../index.html">Duyurular</a>
+      <a class="nav-link " href="../rehber.html" data-track-event="guide_opened" data-track-detail="topbar">Kullanım Rehberi</a>
+      <a class="nav-link" href="../feed.xml" data-track-event="rss_clicked" data-track-detail="topbar">RSS</a>
+      <a class="nav-link" href="https://eced-duyuru.csb.gov.tr/eced-prod/duyurular.xhtml" target="_blank" rel="noopener" data-track-event="portal_clicked" data-track-detail="topbar">Resmi e-ÇED ↗</a>
+      <button id="theme-toggle" class="theme-btn" type="button">Tema</button>
+    </div>
+  </div>
+</nav>
+<div class="wrap narrow">
+  <header style="margin-bottom:16px;">
+    <div class="card-ctx no-print" style="margin-bottom:8px;">
+      <span><a href="../index.html">← Duyurulara dön</a> · <strong>KARABÜK / SAFRANBOLU</strong> · Ek-1 · Hayvancılık</span>
+      <span><code>#56254</code> · 30.11.2026</span>
+    </div>
+    <h1>Yumurta Tavukçuluğu ve Yumurta Üretim Tesisi Kapasite Artışı</h1>
+    <p class="sub">Kalemler Gıda San. ve Tic. Ltd. Şti.</p>
+    <div class="badges" style="margin-top:10px;">
+      <span class="badge">Nihai Karar</span>
+      <span class="badge warn">Madde 14 Askı · 9 gün kaldı (2026-12-10)</span>
+      <span class="badge urgent">2009/7 Revizyon</span> <span class="badge warn">Eski Dosya (1+ yıl)</span>
+      
+    </div>
+    <div class="actions no-print" style="border-top:none;padding-top:4px;">
+      <a class="btn-primary" href="http://eced.csb.gov.tr/jsp/dosya/dosyaGoster.htm?tempAd=sign8471306406427216999.pdf&amp;orjinalAd=56254_Son_Sekli_Verilen_Rapor.pdf&amp;yuklemeTarihi=2026-09-23" target="_blank" rel="noopener" data-track-event="official_pdf_clicked" data-track-fid="56254" data-track-prov="KARABÜK" data-track-stage="aski_10d" data-track-detail="digest">Resmi PDF Dosyası ↗</a>
+      <a class="btn-secondary" href="http://eced.csb.gov.tr/jsp/ek1/56254" target="_blank" rel="noopener" data-track-event="portal_clicked" data-track-fid="56254" data-track-prov="KARABÜK" data-track-stage="aski_10d" data-track-detail="digest">e-ÇED Portal Kaydı ↗</a>
+      <a class="btn-secondary" href="56254.md" data-track-event="markdown_downloaded" data-track-fid="56254" data-track-prov="KARABÜK" data-track-stage="aski_10d" data-track-detail="digest">Markdown (.md)</a>
+      <button type="button" class="btn-secondary" onclick="window.print()">Yazdır / PDF</button>
+    </div>
+  </header>
+
+  <table class="kv">
+    <tr><th>Hazırlayan Kuruluş</th><td>KAR-ÇED DAN.MÜH.MAD.TUR.İNŞ.SAN VE TİC.LTD.ŞTİ</td></tr>
+    <tr><th>Sektör / Alt Sektör</th><td>Hayvancılık / Kümes Hayvanları  Yetiştirme Tesisleri</td></tr>
+    <tr><th>Duyuru ve Yükleme</th><td>Duyuru: <code>30.11.2026</code> · Yükleme: <code>06/08/2025 05:30:39</code></td></tr>
+    <tr><th>PDF Kapsamı</th><td>206.24 MB · 922 sayfa (739 metin / 183 taranmış) · <a href="https://www.openstreetmap.org/?mlat=41.21529&amp;mlon=32.74815#map=12/41.21529/32.74815" target="_blank" rel="noopener">OpenStreetMap ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=41.21529,32.74815" target="_blank" rel="noopener">Google Haritalar ↗</a></td></tr>
+  </table>
+
+  <div class="card" style="padding:11px 15px;margin:14px 0;font-size:0.84rem;color:var(--text-secondary);"><span class="badge ok">v1 Arşivlendi</span> &nbsp;SHA-256: <code>1c35d91e848e7249…</code> · Yükleme: <code>2026-09-23</code> · <span style="color:var(--muted);">Rapor değiştirilirse sürümler arası fark (v1→v2) otomatik kaydedilir.</span></div>
+
+  
+  <h2>Bilimsel Ön Değerlendirme <span class="badge">gemini-4-hydrogen</span></h2>
+  <p class="sub">Resmi PDF'ten seçilen 26 sayfa (s.1, s.2, s.3, s.4, s.5, s.6, s.7, s.10, s.12, s.13, s.15, s.16, s.17, s.29, s.30, s.32, s.39, s.60, s.61, s.65, s.116, s.123, s.124, s.175, s.181, s.182) üzerinden üretilmiştir; her bulguyu <code>[s. N]</code> kaynağından doğrulayınız.</p>
+  <section class="card ek1" style="margin-top:10px;">
+    <p style="margin-top:0;"><strong>Özet:</strong> Kalemler Gıda San. ve Tic. Ltd. Şti. tarafından Karabük İli, Safranbolu İlçesi, Kuzyaka Köseler Köyü, Çay Boyu Mevkiinde toplam 22.379,64 m² alanda işletilen yumurta tavukçuluğu tesisinin kapasitesinin 200.564 adetten 484.497 adet kanatlı hayvana (91.386 civciv ve 393.111 tavuk) çıkarılması planlanmaktadır. Proje kapsamında mevcut kümeslerin kafes sistemlerinde dizayn değişikliği yapılacak, kullanılmayan gübre kurutma tesisine ait depo alanı 8 nolu kümese dönüştürülecek ve civciv kümesi 284,5 m² genişletilecektir. Faaliyet alanı, 1/100.000 ölçekli Çevre Düzeni Planında Tarım Arazisi ve Turizm/Konaklama Koridoru içinde, Karabük Ovası Yeraltı Suyu İşletme Sahası dahilinde ve Araç Çayı&#x27;nın kuşuçumu yaklaşık 25 metre güneyinde yer almaktadır. Başlıca çevresel riskler; yetersiz hidrojeolojik veri ve güncel DSİ değerlendirmesi olmaksızın yeraltı suyu ve Araç Çayı yakınında kapasite artışı yapılması, tek günlük karasal flora-fauna çalışmasına karşın sucul ekosistemin incelenmemesi ve inşaat faaliyetlerine ilişkin rapor içi çelişkilerdir.</p>
+    <details style="margin-top:10px;font-size:0.85rem;color:var(--muted);"><summary style="cursor:pointer;">English summary</summary><p style="margin:6px 0 0;">Kalemler Gıda San. ve Tic. Ltd. Şti. proposes to expand an existing egg-laying poultry facility in Kuzyaka Köseler Village, Safranbolu District, Karabük Province, increasing capacity from 200,564 to 484,497 birds (91,386 chicks and 393,111 hens) across 22,379.64 m² of land. The expansion relies on cage-system redesigns in existing coops, converting an unused manure-drying storage building into Coop No. 8, and adding 284.5 m² to the chick coop. The site lies within an Agricultural Land and Tourism/Accommodation Corridor under the 1/100,000 Environmental Plan, inside the Karabük Plain Groundwater Operating Area, and roughly 25 meters south of the Araç Stream. Primary environmental concerns include reliance on an outdated 2016 DSİ exemption and acknowledged gaps in groundwater flow data near the Araç Stream, a single-day terrestrial ecological survey that omitted aquatic habitats, and internal contradictions regarding construction and excavation works.</p></details>
+    <div class="badges" style="margin-top:10px;">
+      <span class="badge">Saha: Belgelenmiş saha çalışması mevcut</span>
+      <span class="badge">Mevsimsellik: Yalnızca onay sonrasına ertelenmiş</span>
+      <span class="badge">Kümülatif: Eksik veya tespit edilemedi</span>
+    </div>
+    <p class="sub" style="margin-top:10px;color:var(--text-secondary);"><strong>Zeytinlik ve Korunan Alanlar:</strong> İncelenen sayfalarda 3573 sayılı Kanun kapsamında zeytinlik varlığına dair bilgi bulunmamaktadır. Proje alanı 1/100.000 ölçekli Zonguldak-Bartın-Karabük Çevre Düzeni Planında Tarım Arazisi ve Turizm/Konaklama Koridoru gösteriminde kalmaktadır [s. 65]. Faaliyet alanının 1.000 m yarıçaplı çevresinde Milli Park ve Ramsar sulak alanı bulunmadığı, Baklabostan Tabiat Parkının 17.610 m ve Eskipazar Türbe Çamı Tabiat Anıtının 39.450 m uzaklıkta olduğu belirtilmiştir [s. 181, 182]. Tesis, Karabük Ovası Yeraltı Suyu İşletme Sahası içinde ve Araç Çayı&#x27;nın yaklaşık 25 m yakınında yer almaktadır [s. 124].<br/>Flora ve fauna değerlendirmesi için 27.05.2026 tarihinde iki uzman biyolog tarafından yalnızca 200 m yarıçaplı alanda tek günlük bir saha çalışması gerçekleştirilmiştir [s. 60, 61]. Tesisin 25 m kuzeyinden geçen Araç Çayı ve Filyos Havzası sucul ekosistemleri için ise bilimsel ve detaylı çalışma bulunmadığından akarsuların yalnızca ismen belirtildiği ifade edilmiştir [s. 182]. Hidrojeoloji bölümünde yeraltısuyu akım yönü hakkında net bilgi verebilecek yeterli veri bulunmadığı kabul edilmiş ve yeraltısuyu kalite izlemesinin işletme aşamasında gerek duyulması halinde kuyu açılarak yapılacağı taahhüt edilmiştir [s. 123, 124]. Kümülatif Etki Değerlendirmesi bölümü (Bölüm IV, rapor s. 301) ise incelenen alıntı sayfalar arasında yer almamaktadır [s. 7].</p>
+  </section>
+  <h3>Danıştay Ölçütlerine Göre Bilimsel ve Hukuki Bulgular</h3><section class="card"><div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">Su / Hidrojeoloji</span> <strong>YAS İşletme Sahası ve Araç Çayı&#x27;na 25 m Mesafede Eksik Hidrojeolojik Veri ve Eski DSİ Muafiyeti</strong> <span class="pno">[s. 32, s. 39, s. 123, s. 124]</span> — Tesis, Karabük Ovası Yeraltı Suyu (YAS) İşletme Sahası içinde, yarı geçirimli ve geçirimli klastik-karbonatlı birimler üzerinde ve Araç Çayı&#x27;nın kuşuçumu 25 m güneyinde konumlanmaktadır [s. 123, 124]. Raporda yeraltısuyu akım yönü ile ilgili net bilgi verebilecek yeterli veri bulunmadığı açıkça belirtilmesine rağmen akımın Araç Çayı yönünde gelişeceği varsayılmış, izleme kuyularının açılması ve su kalitesi analizleri ise proje sonrasına ve gerek duyulması şartına bağlanmıştır [s. 123, 124]. Ayrıca kapasitenin 200.564&#x27;ten 484.497 hayvana çıkarılması için güncel DSİ su tahsis ve hidrojeolojik etki görüşü yerine 25.04.2016 tarihli 10 m altı kuyu muafiyet yazısına dayanılmakta, 5 m derinliğindeki ölü piliç gömme çukurunun YAS kotu (312-315 m) ve Araç Çayı üzerindeki kirletme riski somut mühendislik verileriyle kanıtlanmamaktadır [s. 32, 39, 124].</div>
+<div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">Flora / Fauna &amp; Mevsimsellik</span> <strong>Tek Günlük Karasal Envanter ve Sucul Ekosistem İncelemesinin Hiç Yapılmaması</strong> <span class="pno">[s. 60, s. 61, s. 124, s. 182]</span> — Biyolojik çeşitlilik incelemesi yalnızca 200 m yarıçaplı bir alanla sınırlandırılmış ve saha çalışması sadece 27.05.2026 tarihinde tek bir günde gerçekleştirilerek diğer mevsimleri kapsayan örnekleme yapılmamıştır [s. 60, 61]. Dahası, tesisin 25 m yakınından geçen ve Soğanlı Çayı ile birleşerek Filyos Irmağını oluşturan Araç Çayı hakkında, bilimsel ve detaylı çalışmalara rastlanılmadığından yalnızca ismen belirtildiği ifade edilmiş ve kendine özgü sucul flora-faunası için hiçbir saha araştırması yapılmamıştır [s. 124, 182].</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Ölçüm / İç Tutarlılık</span> <strong>İnşaat ve Kazı Çalışmaları Konusunda Rapor İçi Açık Çelişki</strong> <span class="pno">[s. 29, s. 30, s. 39, s. 124]</span> — Hidrojeolojik Kavramsal Model başlığı altında proje kapsamında herhangi bir inşaat-kazı çalışması olmayacağı ve sadece üretimsel kapasite artışı yapılacağı beyan edilmektedir [s. 124]. Buna karşılık Bölüm I&#x27;de civciv kümesinin 284,5 m² genişletilmesi amacıyla inşaat çalışması yapılacağı [s. 29, 30] ve acil yıkama durumları için 2 m x 4 m x 4 m boyutlarında ikinci bir sızdırmasız fosseptik çukurunun inşa edileceği [s. 39] belirtilerek rapor kendi içinde çelişmektedir.</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">5403 / Orman / Korunan Alan</span> <strong>1/100.000 ÇDP Plan Kararı ve 5403 Sayılı Kanun Kapsamında Tarım Dışı Kullanım Belirsizliği</strong> <span class="pno">[s. 29, s. 65, s. 181]</span> — Proje alanı 1/100.000 ölçekli Zonguldak-Bartın-Karabük Çevre Düzeni Planında Tarım Arazisi ve Turizm/Konaklama Koridoru gösteriminde yer almakta olup Safranbolu tarihi ve turizm merkezi niteliğindedir [s. 65, 181]. Mevcut kapasitenin iki katından fazla artırılması ve civciv kümesinin 284,5 m² büyütülmesi için 5403 sayılı Kanun kapsamında İl Tarım ve Orman Müdürlüğü izninin ve üst ölçekli plan hükümlerine uygunluğun yerinde doğrulanması gerekmektedir [s. 29, 65].</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Proje Parçalama / Eşik Değer</span> <strong>Önceki ÇED Kararlarının Kademeli Birikimi ve Gübre Kurutma Tesisinin Kümese Dönüştürülmesi</strong> <span class="pno">[s. 15, s. 16, s. 17, s. 30, s. 39]</span> — Tesis geçmişte 2007 (44.000 tavuk ÇED Gerekli Değildir), 2010 (83.000 tavuk ÇED Kapsam Dışı), 2015 (5.000 ton çelik silo ÇED Kapsam Dışı), 2016 (200.564 tavuk ÇED Olumlu) ve 2019 (2.000 ton/yıl Gübre Kurutma ve Paketleme Tesisi ÇED Gerekli Değildir) kararlarıyla aşamalı şekilde büyütülmüştür [s. 15, 16, 17]. Hiç işletilmediği belirtilen 2019 tarihli gübre kurutma tesisine ait depo alanının şimdi 101.304 tavuk kapasiteli 8 nolu kümese çevrilmesi [s. 16, 17, 30] ve tüm gübrenin tesis dışında biyogaz tesisine taşınacağının taahhüt edilmesi [s. 39], yan ünitelerin ve atık/koku yükünün gerçekçi kapasite denetimini gerektirmektedir.</div></section>
+  <h3>Öne Çıkan Sayısal Bulgular</h3><table class="kv"><tr><th>Proje Alanı (Parsel Büyüklüğü)</th><td>22.379,64 m² (kadastral alan 22.371,124 m²; 102 ada 21 parsel ve 108 ada 25 parsel) <span class="pno">[s. 15]</span></td></tr>
+<tr><th>Mevcut Kapasite</th><td>200.564 adet/dönem kanatlı hayvan <span class="pno">[s. 17]</span></td></tr>
+<tr><th>Planlanan Toplam Kapasite</th><td>484.497 adet kanatlı hayvan (91.386 adet civciv ve 393.111 adet tavuk) <span class="pno">[s. 29]</span></td></tr>
+<tr><th>Proje Bedeli</th><td>44.950.000 TL <span class="pno">[s. 2]</span></td></tr>
+<tr><th>Civciv Kümesi Genişlemesi</th><td>934 m² alana 284,5 m² ilave ile 1.218,5 m² <span class="pno">[s. 29]</span></td></tr>
+<tr><th>En Yakın Akarsuya Mesafe</th><td>Araç Çayı&#x27;na kuşuçumu yaklaşık 25 m (kuzeyinden geçmektedir) <span class="pno">[s. 124]</span></td></tr>
+<tr><th>Yüzey ve Yeraltısuyu Kotları</th><td>Tesis yüzey kotu 323-329 m, yeraltısuyu kotu 312-315 m <span class="pno">[s. 124]</span></td></tr>
+<tr><th>Su Temin Kuyusu</th><td>1 adet, 6 m derinliğinde kuyu <span class="pno">[s. 32]</span></td></tr>
+<tr><th>Ölü Piliç Çukuru Boyutları</th><td>10,00 m boy x 3,50 m en x 5,00 m yükseklik (derinlik) <span class="pno">[s. 39]</span></td></tr>
+<tr><th>Ekolojik Etki Alanı ve Saha Tarihi</th><td>200 m yarıçaplı alan; 27.05.2026 tarihli tek günlük çalışma <span class="pno">[s. 60]</span></td></tr></table>
+  <h3>Kurum Görüşleri (DSİ / İl Tarım / OGM / MAPEG)</h3><section class="card"><p style="margin:0;font-size:0.89rem;">Sunulan sayfalarda yalnızca sınırlı sayıda kurum yazısına atıf yapılmıştır: DSİ 23. Bölge Müdürlüğünün 25.04.2016 tarihli ve 276200 sayılı yazısı ile 10 m&#x27;den az derinlikteki kuyular için Yeraltı Suyu Kullanma Belgesi alma mecburiyeti bulunmadığı belirtilmiş ancak 484.497 tavukluk kapasite artışı için güncel bir DSİ uygunluk görüşü sunulmamıştır [s. 32]. Karabük Belediyesi Su ve Kanalizasyon Müdürlüğü ile 26.03.2024 tarihli evsel atıksu protokolü ve 15.09.2026 tarihli 108553 sayılı endüstriyel nitelikli atıksuların vidanjörle belediye arıtma tesisine kabul edileceğine dair yazı bulunduğu ifade edilmiştir [s. 39]. Ayrıca 2007-2024 yılları arasındaki eski ÇED kararları ile 09.02.2024 tarihli İl Müdürlüğü geçerlilik yazısı listelenmiştir [s. 17]. İl Tarım ve Orman Müdürlüğü (5403 sayılı Kanun/hayvancılık), Kültür Varlıklarını Koruma Bölge Kurulu ve Orman Genel Müdürlüğü görüşleri incelenen sayfa alıntılarında yer almamaktadır.</p></section>
+  <h3>Bağlantılı Diğer İdari İzin ve Plan Süreçleri</h3><section class="card"><div class="badges" style="margin-top:0;"><span class="badge rev">5403 sayılı Toprak Koruma ve Arazi Kullanımı Kanunu Kapsamında Tarım Dışı Kullanım İzni ve İl Tarım ve Orman Müdürlüğü Biyogüvenlik Onayı</span> <span class="badge rev">1/100.000 Ölçekli Çevre Düzeni Planı (Tarım Arazisi ve Turizm/Konaklama Koridoru) Hükümlerine Uygunluk ve Civciv Kümesi/Fosseptik İçin İmar ve Yapı Ruhsatları</span> <span class="badge rev">DSİ Yeraltı Suyu Kullanma ve Araç Çayı Taşkın/Dere Koruma Bandı Uygunluk İzinleri</span> <span class="badge rev">İşyeri Açma ve Çalışma Ruhsatı (GSM) ve Çevre İzin/Lisans Belgesi Güncellemesi</span></div><p class="sub" style="margin-top:8px;">Projenin sektörü ve kapsamı gereği ÇED sürecine paralel yürüyebilecek diğer ruhsat, lisans veya imar/plan işlemleri.</p></section>
+  <h3>Keşif ve Bilirkişi Heyeti İçin Önerilen Uzmanlık Alanları</h3><section class="card"><div class="badges" style="margin-top:0;"><span class="badge info">Şehir ve Bölge Plancısı</span> <span class="badge info">Çevre Mühendisi</span> <span class="badge info">Hidrojeoloji Mühendisi</span> <span class="badge info">Ziraat Mühendisi (Zootekni ve Toprak Bilimi)</span> <span class="badge info">Biyolog (Karasal Flora-Fauna ve Sucul Ekosistem)</span> <span class="badge info">Jeoloji / Geoteknik Mühendisi</span></div><p class="sub" style="margin-top:8px;">Bilirkişi heyetinin tek sayıda uzmandan oluşması, proje niteliğine uygun tüm disiplinleri içermesi ve plan kararlarıyla ilişkili davalarda Şehir ve Bölge Plancısına yer verilmesi gerekmektedir.</p></section>
+  <div class="section-head-row" style="margin-top:16px;"><h3 style="margin:0;">HKT Tutanakları ve Bilirkişi İçin Taslak Teknik Sorular</h3><button type="button" class="btn-secondary no-print" id="copy-qs-btn">Soruları Kopyala</button></div><section class="card" style="margin-top:8px;"><ul style="margin:0;padding-left:20px;"><li>Tesis Karabük Ovası YAS İşletme Sahası içinde ve Araç Çayı&#x27;na kuşuçumu 25 m mesafede yer almasına, raporda yeraltısuyu akım yönü hakkında yeterli veri bulunmadığının kabul edilmesine ve su temini için 25.04.2016 tarihli eski DSİ muafiyet yazısına dayanılmasına rağmen [s. 32, 123, 124], kapasite artışı öncesinde neden güncel hidrojeolojik etüt, su bütçesi ve başlangıç yeraltısuyu kimyasal analizi yapılmamıştır? <span class="pno">[s. 32, s. 123, s. 124]</span></li>
+<li>Tesis sahasında 5 m derinliğinde ölü piliç gömme çukuru ve iki adet fosseptik planlanırken [s. 39], tesis yüzey kotu (323-329 m) ile yeraltısuyu kotu (312-315 m) arasındaki mesafe ve 25 m kuzeydeki Araç Çayı dikkate alındığında [s. 124], mevsimsel su yükselimi ve taşkın hallerinde azot, fosfor ve patojen sızıntısına karşı sızdırmazlık nasıl sağlanacaktır? <span class="pno">[s. 39, s. 124]</span></li>
+<li>Biyolojik çeşitlilik incelemesi yalnızca 200 m yarıçaplı alanda ve 27.05.2026 tarihinde tek günlük çalışmayla sınırlandırılmış, 25 m mesafedeki Araç Çayı&#x27;nın sucul flora ve faunası hakkında ise bilimsel çalışma bulunmadığı gerekçesiyle inceleme yapılmamıştır [s. 60, 61, 182]; çok mevsimli karasal ve sucul ekosistem etütleri neden tamamlanmamıştır? <span class="pno">[s. 60, s. 61, s. 182]</span></li>
+<li>Raporun 124. sayfasında hiçbir inşaat ve kazı çalışması olmayacağı beyan edilirken 29-30. sayfalarda civciv kümesinin 284,5 m² genişletileceği ve 39. sayfada ikinci fosseptik çukurunun yapılacağı belirtilmekte, ayrıca 2019 tarihli gübre kurutma tesisi deposu 8 nolu kümese çevrilmektedir [s. 16, 17, 29, 39, 124]; bu çelişkilerin giderilmesi ve 1/100.000 ÇDP Tarım Arazisi/Turizm Koridoru kararlarına uyumun [s. 65] sağlanması için hangi plan ve ruhsat onayları alınmıştır? <span class="pno">[s. 16, s. 17, s. 29, s. 30, s. 39, s. 65, s. 124]</span></li></ul><textarea id="qs-plain" style="display:none;">1. Tesis Karabük Ovası YAS İşletme Sahası içinde ve Araç Çayı&#x27;na kuşuçumu 25 m mesafede yer almasına, raporda yeraltısuyu akım yönü hakkında yeterli veri bulunmadığının kabul edilmesine ve su temini için 25.04.2016 tarihli eski DSİ muafiyet yazısına dayanılmasına rağmen [s. 32, 123, 124], kapasite artışı öncesinde neden güncel hidrojeolojik etüt, su bütçesi ve başlangıç yeraltısuyu kimyasal analizi yapılmamıştır? [s. 32, s. 123, s. 124]
+2. Tesis sahasında 5 m derinliğinde ölü piliç gömme çukuru ve iki adet fosseptik planlanırken [s. 39], tesis yüzey kotu (323-329 m) ile yeraltısuyu kotu (312-315 m) arasındaki mesafe ve 25 m kuzeydeki Araç Çayı dikkate alındığında [s. 124], mevsimsel su yükselimi ve taşkın hallerinde azot, fosfor ve patojen sızıntısına karşı sızdırmazlık nasıl sağlanacaktır? [s. 39, s. 124]
+3. Biyolojik çeşitlilik incelemesi yalnızca 200 m yarıçaplı alanda ve 27.05.2026 tarihinde tek günlük çalışmayla sınırlandırılmış, 25 m mesafedeki Araç Çayı&#x27;nın sucul flora ve faunası hakkında ise bilimsel çalışma bulunmadığı gerekçesiyle inceleme yapılmamıştır [s. 60, 61, 182]; çok mevsimli karasal ve sucul ekosistem etütleri neden tamamlanmamıştır? [s. 60, s. 61, s. 182]
+4. Raporun 124. sayfasında hiçbir inşaat ve kazı çalışması olmayacağı beyan edilirken 29-30. sayfalarda civciv kümesinin 284,5 m² genişletileceği ve 39. sayfada ikinci fosseptik çukurunun yapılacağı belirtilmekte, ayrıca 2019 tarihli gübre kurutma tesisi deposu 8 nolu kümese çevrilmektedir [s. 16, 17, 29, 39, 124]; bu çelişkilerin giderilmesi ve 1/100.000 ÇDP Tarım Arazisi/Turizm Koridoru kararlarına uyumun [s. 65] sağlanması için hangi plan ve ruhsat onayları alınmıştır? [s. 16, s. 17, s. 29, s. 30, s. 39, s. 65, s. 124]</textarea></section>
+  <p class="sub" style="margin-top:10px;"><em>İnceleme sınırları:</em> Toplam 922 sayfalık Nihai ÇED Raporu PDF&#x27;sinin yalnızca 26 seçili metin sayfası (s. 1-7, 10, 12-13, 15-17, 29-30, 32, 39, 60-61, 65, 116, 123-124, 175, 181-182) incelenebilmiştir. Raporda yer alan 183 sayfalık taranmış/görüntü formatındaki ekler (Ek-6 DSİ yazısı, Ek-7 belediye protokolleri, Ek-19 Hidrojeolojik Değerlendirme Raporu, Ek-23/c biyogaz tesisi lisansı, Ek-38 Flora-Fauna Raporu, kurum görüşleri) ile mevcut kirlilik yükü (Bölüm II.12, rapor s. 190), atık/koku/emisyon hesaplamaları (Bölüm III.B.6-III.B.10, rapor s. 250-280), kümülatif etki değerlendirmesi (Bölüm IV, rapor s. 301) ve halkın katılımı (Bölüm VI, rapor s. 319) bölümleri alıntı dışı kaldığından değerlendirilememiştir.</p>
+
+
+  <h2>Konum Haritası ve 3 km Çevre Taraması</h2>
+  <div class="map-box">
+    <div id="digest-map"></div>
+    <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (81 nokta, datum: UTM-Z36/ED50, sayfa: s.49, s.50).</span></div>
+  </div>
+  <h3>Bağımsız Mekânsal Doğrulama (3 km · OpenStreetMap)</h3><div class="callout rev" style="margin-top:10px;"><div class="hit"><span class="badge info">BİLGİ</span> <strong>1 km içinde yerleşim yeri (~611 m (Navsaklar))</strong> — Yakın mahalle/köy sakinleri İYUK m.2 uyarınca doğrudan ve en güçlü dava ehliyetine sahiptir.</div></div><table class="kv"><tr><th>Zeytinlik / Meyve Bahçesi (3573 m.20)</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th>Akarsu / Sulak Alan / Su Kaynağı</th><td><strong>1 kayıt</strong> · en yakın <code>~1999 m</code> — Dere / Akarsu (~1999 m)</td></tr><tr><th>Korunan Alan / Orman</th><td><strong>1 kayıt</strong> · en yakın <code>~2998 m</code> — Orman / ağaçlık alan (~2998 m)</td></tr><tr><th>En Yakın Yerleşimler (Yöre Sakinleri)</th><td><strong>7 kayıt</strong> · en yakın <code>~611 m</code> — Navsaklar (~611 m), Kuzyakaköseler (~1461 m), Çay (~1770 m)</td></tr><tr><th>Okul / Sağlık Tesisleri</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr></table><p class="sub"><em>Not:</em> OpenStreetMap gönüllü harita verisidir; haritada eksik veya eski kayıtlar olabilir. Kesin mesafe ve zeytinlik/korunan alan tespiti için uydu görüntüsü, İlçe Tarım kayıtları ve mahallinde keşif esas alınmalıdır.</p>
+
+  <h2>Ham Kayıt ve Derin Teknik Ekler</h2>
+  <details class="accordion">
+    <summary>Resmi Duyuru Metni (Bakanlık İlanı)</summary>
+    <div class="accordion-body"><blockquote>KARABÜK ili SAFRANBOLU,  ilcesinde KARABÜK İli SAFRANBOLU,  ilcesinde Kalemler Gıda San. ve Tic. Ltd. Şti.tarafından yapılması planlanan Yumurta Tavukçuluğu ve Yumurta Üretim Tesisi Kapasite Artışı  projesi ile ilgili olarak hazırlanan ÇED Raporu , İnceleme ve Değerlendirme Komisyonu (İDK) tarafından incelenerek son şekli verilmiş olup, söz konusu rapor halkın görüş ve önerilerini almak üzere ÇED Yönetmeliği&#x27;nin 14.Maddesi (1) no&#x27;lu bendi kapsamında Bakanlıkta ve Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü&#x27;nde on (10) takvim günü görüşe açılmıştır. Bakanlığa/Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü&#x27;ne iletilen görüşler projeyle ilgili karar alma sürecinde dikkate alınacaktır. Görüş ve öneriler için bu süreç içerisinde Çevre, Şehircilik ve İklim Değişikliği Bakanlığı&#x27;na veya KARABÜK Çevre ve Şehircilik İl Müdürlüklerine müracaat edilebilir. İlgililere ve kamuoyuna duyurulur.</blockquote></div>
+  </details>
+  <details class="accordion">
+    <summary>Otomatik Metin Taraması (9 Deterministik Kontrol)</summary>
+    <div class="accordion-body">
+      <table class="kv" style="margin-top:0;"><tr><th>Saha veya arazi çalışması ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Literatür taraması ifadesi</th><td><span class="badge warn">Literatür ifadesi mevcut</span></td></tr>
+<tr><th>Mevsimsel örnekleme ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Kümülatif etki değerlendirmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>3573 sayılı Zeytincilik Kanunu veya zeytinlik ifadesi</th><td><span class="badge urgent">Tespit edilemedi — PDF kontrolü gerekir</span></td></tr>
+<tr><th>Yeraltı suyu, akifer veya hidrojeoloji ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Endemik tür, IUCN veya Bern Sözleşmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Kapasite artışı, ilave ünite veya eşik değer ifadesi</th><td><span class="badge warn">Metinde geçmektedir — parçalama / 2009/7 kontrolü</span></td></tr>
+<tr><th>2009/7 Genelgesi veya yargı kararı sonrası revizyon ifadesi</th><td><span class="badge warn">Metinde geçmektedir — parçalama / 2009/7 kontrolü</span></td></tr>
+<tr><th>Kurum görüşleri (DSİ, İl Tarım, OGM, MAPEG)</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th>Deprem, fay hattı veya jeoteknik stabilite ifadesi</th><td><span class="badge warn">Literatür ifadesi mevcut</span></td></tr></table>
+      <p class="sub">Metin katmanı (OCR) bulunmayan taranmış harita ve kurum görüşü ekleri otomatik taramaya dahil edilmemiştir.</p>
+    </div>
+  </details>
+  <details class="accordion">
+    <summary>Sayfa Kaynaklı Ham Alıntılar (7 Teknik Başlık)</summary>
+    <div class="accordion-body"><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Koordinatlar, Parsel ve Alan Büyüklüğü <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(131 sayfa: s.3, s.15, s.16, s.17, s.18, s.20, s.22, s.24, s.25, s.26, s.27, s.29, s.31, s.32 (+117 sayfa))</span></h3><div class="hit"><span class="pno">[s. 3]</span> <code>koordinat</code> — ….................................................................................... 45 I.7. Arazinin mülkiyet durumu, koordinatları, yer bulduru haritası, faaliyet alanı ve çevresinin fotoğrafları. ................................................…</div>
+<div class="hit"><span class="pno">[s. 15]</span> <code>ada 21 nolu parsel</code> — …San. ve Tic. Ltd. Şti. tarafından; Karabük İli, Safranbolu İlçesi, Kuzyaka Köseler Köyü, Çay Boyu Mevkii ve tapuda 102 ada 21 nolu parselde ve 108 ada 25 nolu parselde toplam 22.379,64 m2’ lik alanda (kadastral alan 22.371,124 m2)Yumurta Tavukçuluğu yapıl…</div>
+<div class="hit"><span class="pno">[s. 15]</span> <code>379,64 m2</code> — …lçesi, Kuzyaka Köseler Köyü, Çay Boyu Mevkii ve tapuda 102 ada 21 nolu parselde ve 108 ada 25 nolu parselde toplam 22.379,64 m2’ lik alanda (kadastral alan 22.371,124 m2)Yumurta Tavukçuluğu yapılmak suretiyle, yumurta üretimi yapılmaktadır. Proje…</div>
+<div class="hit"><span class="pno">[s. 15]</span> <code>371,124 m2</code> — …vkii ve tapuda 102 ada 21 nolu parselde ve 108 ada 25 nolu parselde toplam 22.379,64 m2’ lik alanda (kadastral alan 22.371,124 m2)Yumurta Tavukçuluğu yapılmak suretiyle, yumurta üretimi yapılmaktadır. Proje alanı incelendiğinde görüleceği üzere 10…</div>
+<div class="hit"><span class="pno">[s. 15]</span> <code>ada 25 nolu parsel</code> — …umurta Tavukçuluğu yapılmak suretiyle, yumurta üretimi yapılmaktadır. Proje alanı incelendiğinde görüleceği üzere 108 ada 25 nolu parselde, 1-2-3-4 nolu kümesler, idari bina, bakıcı evi ve alt yapı tesisleri ve 102 ada 21 nolu parselde 5 nolu kümes, 1989…</div>
+<div class="hit"><span class="pno">[s. 15]</span> <code>292,82 m2</code> — …nel Müdürlüğünden alınan “ÇED Olumlu Kararı” dosyasında 102 ve 108 ada, 21- 6-12-21-22-23-24 parsellerin oluşturduğu 23.292,82 m2’lik alanda faaliyet gösterildiği belirtilmiştir. Söz konusu faaliyet alanında herhangi bir değişiklik söz konusu değil…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Su Kullanımı, Hidrojeoloji ve Deşarj <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(101 sayfa: s.6, s.12, s.32, s.39, s.120, s.122, s.123, s.124, s.126, s.127, s.129, s.131, s.133, s.134 (+87 sayfa))</span></h3><div class="hit"><span class="pno">[s. 6]</span> <code>Deşarj</code> — ….......................................... 248 III.B.6. Oluşacak Atıksuların Cins Ve Miktarları Bertaraf Yöntemleri Ve Deşarj Edileceği Ortamlar Ve Uzaklığı, Atıksuların Deşarj Değerleri, Arıtma Tesisi Akım Şeması, İş Termin Planı, Kapasitesi,…</div>
+<div class="hit"><span class="pno">[s. 6]</span> <code>Atıksu</code> — …Edileceği Ortamlar Ve Uzaklığı, Atıksuların Deşarj Değerleri, Arıtma Tesisi Akım Şeması, İş Termin Planı, Kapasitesi, Atıksu Arıtma Tesisin Devreye Alınması Ile Birlikte Oluşacak Arıtma Tesisi Arıtma Çamurlarının Miktarı Ve Bertarafı Ile Ilgi…</div>
+<div class="hit"><span class="pno">[s. 12]</span> <code>Akifer</code> — …...................................................... 119 Şekil 34. Proje Etki Alanı ve Civarında Yer alan Birimlerin Akifer Niteliklerine göre Sınıflaması .......................................................................................…</div>
+<div class="hit"><span class="pno">[s. 32]</span> <code>Yeraltı Suyu</code> — …i Bakanlığı Devlet Su İşleri Genel Müdürlüğü 23. Bölge Müdürlüğü’ n den alınan 10 m derinliğinden az olan kuyular için Yeraltı Suyu Kullanma Belgesi alma mecburiyetinin olmadığına dair yazı Ek-6’ da sunulmuştur. Personelin içme suyu ise, damacanalar…</div>
+<div class="hit"><span class="pno">[s. 39]</span> <code>Atıksu</code> — …3.2024 tarihinde Karabük Belediyesi ile Kalemler Gıda San. Ve Tic. A.Ş. arasında evsel atık suların Karabük belediyesi Atıksu Arıtma Tesisine atılmasına dair 3 yıllık protokol imzalanmış olup Ek-7-a’ da sunulmuştur. Ayrıca vidanjör makbuzlarıda…</div>
+<div class="hit"><span class="pno">[s. 120]</span> <code>Yeraltısuyu</code> — …Yemişliçay formasyonunu kuzey güney yönlü yararak dar boğazlardan geçip Karadeniz kıyısına ulaşır. Formasyonların Yeraltısuyu Taşıma Özellikleri ve Akiferler Birimlerin akifer özelliklerini tespit etmek amacıyla öncelikle sahada M.T. A ve D.…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Korunan Alanlar, Orman ve Zeytinlikler <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(15 sayfa: s.4, s.175, s.181, s.182, s.185, s.186, s.187, s.188, s.189, s.190, s.191, s.436, s.660, s.680 (+1 sayfa))</span></h3><div class="hit"><span class="pno">[s. 4]</span> <code>Özel Çevre Koruma</code> — …nları, Kültür Varlıkları, Tabiat Varlıkları, Sit Ve Koruma Alanları, Biyogenetik Rezerv Alanları, Biyosfer Rezervleri, Özel Çevre Koruma Bölgeleri, Özel Koruma Alanları, İçme Ve Kullanma Su Kaynakları İle İlgili Koruma Alanları, Turizm Alan Ve Merkezleri…</div>
+<div class="hit"><span class="pno">[s. 175]</span> <code>Mera Alanı</code> — …lı Çiftçi Sayısı (Kişi) : 2.824 Yüzölçümü (da) : 4.142.000 Toplam Tarım Alanı (da) : 460.134 Mera Alanı (da) : 194.780 Nadas Alanı (da) : 186.490 Orman Alanı (da) : 2.788.300 (Kaynak: T…</div>
+<div class="hit"><span class="pno">[s. 175]</span> <code>Orman Alanı</code> — …lam Tarım Alanı (da) : 460.134 Mera Alanı (da) : 194.780 Nadas Alanı (da) : 186.490 Orman Alanı (da) : 2.788.300 (Kaynak: TÜİK 2024,* Tarım ve Orman Bakanlığı ÇKS Verileri 2025 üretim yılı)</div>
+<div class="hit"><span class="pno">[s. 181]</span> <code>Özel Çevre Koruma</code> — …ları, Kültür Varlıkları, Tabiat Varlıkları, Sit Ve Koruma Alanları, Biyogenetik Rezerv Alanları, Biyosfer Rezervleri, Özel Çevre Koruma Bölgeleri, Özel Koruma Alanları, İçme Ve Kullanma Su Kaynakları İle İlgili Koruma Alanları, Turizm Alan Ve Merkezleri…</div>
+<div class="hit"><span class="pno">[s. 181]</span> <code>Milli Park</code> — …tına Alınmış Diğer Alanlar), Bunların Faaliyet Alanına Mesafeleri Ve Olası Etkileri Milli Parklar Karabük İlinde Milli Park nitelik ve tanımına giren nitelikte alanlar olmasına karşın henüz Milli Park ilan edilmiş alan yoktur. Faaliyet alan…</div>
+<div class="hit"><span class="pno">[s. 182]</span> <code>Tabiat Parkı</code> — …Ve Yumurta Üretim Tesisi Kapasite Artışı Projesi 180 Tabiat Parkları Karabük İlinde Tabiat Parkı niteliğinde sadece Baklabostan Tabiat Parkı yer almaktadır. Faaliyet alanına uzaklığı 17.610 metredir. Sulak Ala…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Flora, Fauna ve Saha Metodolojisi <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(104 sayfa: s.5, s.7, s.60, s.65, s.68, s.69, s.70, s.71, s.72, s.81, s.82, s.83, s.84, s.85 (+90 sayfa))</span></h3><div class="hit"><span class="pno">[s. 5]</span> <code>Endemik</code> — …u), ........... 220 III. A.9. Proje Alanının Hazırlanması ve İnşaat Aşamasında Zarar Görebilecek Flora-Fauna Türleri (Endemik, Nesli Tehlikede Türler vb.) Proje İçin Seçilen Yer ve Etki Alanında Bulunan Tür Popülasyonlarının Etkilenmesi, ......…</div>
+<div class="hit"><span class="pno">[s. 7]</span> <code>Endemik</code> — …................... 287 III.B.17. İşletme Aşamasında Yapılacak İşlerden Dolayı Zarar Görebilecek Flora- Fauna Türleri (Endemik Türler, Nesli Tehlikede Vb.), Proje İçin Seçilen Yer Ve Faaliyetin Etki Alanında Bulunan Tür Popülasyonlarının Etkilen…</div>
+<div class="hit"><span class="pno">[s. 60]</span> <code>endemik</code> — …nıflandırılması, yaşama ortamları (Beslenme veya üreme alanları), popülasyon yoğunlukları, uluslar arası sözleşmelerle endemik, nadir, nesli tehlikede, tehlike dışı vb. kategorilerinin tablo halinde belirtilmesi (koruma altında olan türler vars…</div>
+<div class="hit"><span class="pno">[s. 60]</span> <code>flora ve fauna</code> — …gilerinin TÜBİVES e göre verilmesi (çalışmaların hangi tarihte kim tarafından yapıldığının belirtilmesi), -Mevcut flora ve fauna yapısını içeren bilgilerin faaliyet alanı ve yakın çevresinde, dar veya geniş yayılışlı endemik, nesli tehlike kategor…</div>
+<div class="hit"><span class="pno">[s. 60]</span> <code>IUCN</code> — …içeren bilgilerin faaliyet alanı ve yakın çevresinde, dar veya geniş yayılışlı endemik, nesli tehlike kategorilerinde (IUCN’e göre ve Türkiye Kırmızı Kitabına göre) olan türlerin olup olmadığı, uluslararası sözleşmeler (Bern sözleşmesi) ve f…</div>
+<div class="hit"><span class="pno">[s. 60]</span> <code>Bern sözleşmesi</code> — …kategorilerinde (IUCN’e göre ve Türkiye Kırmızı Kitabına göre) olan türlerin olup olmadığı, uluslararası sözleşmeler (Bern sözleşmesi) ve fauna incelemelerinde Merkez Av Komisyonu kararları ve eklerine göre koruma altında olan tür olup olmadığının beli…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Emisyonlar, Jeokimya ve Atıklar <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(92 sayfa: s.3, s.4, s.10, s.13, s.37, s.47, s.103, s.105, s.116, s.117, s.118, s.129, s.195, s.196 (+78 sayfa))</span></h3><div class="hit"><span class="pno">[s. 3]</span> <code>deprem</code> — …lik halihazır harita üzerinde faaliyet alanı merkezli 1 km lik yarıçap üzerinde yer altı sularını, yerüstü sularını ve deprem kuşaklarını gösterir analiz, jeolojik yapı, köy yerleşik ve sanayi alanları, ulaşım ağı, enerji nakil hatları, arazi…</div>
+<div class="hit"><span class="pno">[s. 4]</span> <code>Deprem</code> — ….3. Depremsellik (İnceleme Alanı Ve Çevresinin Diri Fay Haritasında Yeri Belirlenerek İnceleme Alanının Kaçıncı Derece Deprem Bölgesinde Yer Aldığı Ve Yapılacak Yapıların İlgili Deprem Yönetmeliğine Göre İncelenmesi), ...................... 115…</div>
+<div class="hit"><span class="pno">[s. 10]</span> <code>Gürültü</code> — …dilen Ses Güç Seviyeleri ve Gürültü İşaretlemesi ve Standartlar ........ 212 Tablo 77. İşletme Aşamasında Kullanılacak Gürültü Kaynakları, Makine Sayıları ve Ses Gücü Düzeyleri ....................................................................…</div>
+<div class="hit"><span class="pno">[s. 13]</span> <code>PM10</code> — …Hava Kirliliği Ölçüm Cihazlarının Yerleri ............................ 192 Şekil 78. 2024 Yılında Safranbolu İstasyonu PM10 Parametresi Günlük Ortalama Değer Grafiği (Kaynak: havaizleme.gov.tr, 2025) ..........................................…</div>
+<div class="hit"><span class="pno">[s. 37]</span> <code>CO2</code> — …umurta Üretim Tesisi Kapasite Artışı Projesi 35 Havalandırma Fanı: Kümes içerisindeki CO2, nemin ve tozun ortam dışına çıkarılması sağlayan sistemlerdir. Kümes içerisindeki hava giriş ve çıkışını sağlamakta v…</div>
+<div class="hit"><span class="pno">[s. 47]</span> <code>deprem</code> — …lik halihazır harita üzerinde faaliyet alanı merkezli 1 km lik yarıçap üzerinde yer altı sularını, yerüstü sularını ve deprem kuşaklarını gösterir analiz, jeolojik yapı, köy yerleşik ve sanayi alanları, ulaşım ağı, enerji nakil hatları, arazi…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Proje Bedeli, Güç ve Kapasite <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(489 sayfa: s.2, s.3, s.4, s.5, s.6, s.7, s.8, s.9, s.10, s.11, s.12, s.13, s.14, s.15 (+475 sayfa))</span></h3><div class="hit"><span class="pno">[s. 2]</span> <code>Kapasite</code> — …09 Faks : +90 370 424 41 09 e-mail: cevdetkalem@hotmail.com PROJENİN ADI Yumurta Tavukçuluğu Ve Yumurta Üretim Tesisi Kapasite Artışı PROJENİN BEDELİ 44.950.000 TL PROJE İÇİN SEÇİLEN YERİN AÇIK ADRESİ ( İli, İlçesi, Mevkii) Karabük İli, Safr…</div>
+<div class="hit"><span class="pno">[s. 2]</span> <code>44.950.000 TL</code> — …il: cevdetkalem@hotmail.com PROJENİN ADI Yumurta Tavukçuluğu Ve Yumurta Üretim Tesisi Kapasite Artışı PROJENİN BEDELİ 44.950.000 TL PROJE İÇİN SEÇİLEN YERİN AÇIK ADRESİ ( İli, İlçesi, Mevkii) Karabük İli, Safranbolu İlçesi, Kuzyaka Köseler Köyü, Ç…</div>
+<div class="hit"><span class="pno">[s. 3]</span> <code>Kapasite</code> — Kalemler Gıda San. Ve Tic. Ltd.Şti. Yumurta Tavukçuluğu Ve Yumurta Üretim Tesisi Kapasite Artışı Projesi 1 İÇİNDEKİLER TABLOLAR DİZİNİ ........................................…</div>
+<div class="hit"><span class="pno">[s. 4]</span> <code>Kapasite</code> — Kalemler Gıda San. Ve Tic. Ltd.Şti. Yumurta Tavukçuluğu Ve Yumurta Üretim Tesisi Kapasite Artışı Projesi 2 II.3. Depremsellik (İnceleme Alanı Ve Çevresinin Diri Fay Haritasında…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>Kapasite</code> — Kalemler Gıda San. Ve Tic. Ltd.Şti. Yumurta Tavukçuluğu Ve Yumurta Üretim Tesisi Kapasite Artışı Projesi 3 II.12 Proje Yeri Ve Etki Alanının Mevcut Kirlilik Yükünün Belirlenmes…</div>
+<div class="hit"><span class="pno">[s. 6]</span> <code>Kapasite</code> — Kalemler Gıda San. Ve Tic. Ltd.Şti. Yumurta Tavukçuluğu Ve Yumurta Üretim Tesisi Kapasite Artışı Projesi 4 III.B.1.Proje Kapsamında Yetiştirilecek Hayvanların 22.11.2014 Tarihl…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Proje Parçalama, Kapasite Artışı ve Eşik Değerler <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(484 sayfa: s.2, s.3, s.4, s.5, s.6, s.7, s.8, s.9, s.10, s.11, s.12, s.13, s.14, s.15 (+470 sayfa))</span></h3><div class="hit"><span class="pno">[s. 2]</span> <code>Kapasite Artışı</code> — …09 Faks : +90 370 424 41 09 e-mail: cevdetkalem@hotmail.com PROJENİN ADI Yumurta Tavukçuluğu Ve Yumurta Üretim Tesisi Kapasite Artışı PROJENİN BEDELİ 44.950.000 TL PROJE İÇİN SEÇİLEN YERİN AÇIK ADRESİ ( İli, İlçesi, Mevkii) Karabük İli, Safranbolu…</div>
+<div class="hit"><span class="pno">[s. 3]</span> <code>Kapasite Artışı</code> — Kalemler Gıda San. Ve Tic. Ltd.Şti. Yumurta Tavukçuluğu Ve Yumurta Üretim Tesisi Kapasite Artışı Projesi 1 İÇİNDEKİLER TABLOLAR DİZİNİ ...............................................…</div>
+<div class="hit"><span class="pno">[s. 4]</span> <code>Kapasite Artışı</code> — Kalemler Gıda San. Ve Tic. Ltd.Şti. Yumurta Tavukçuluğu Ve Yumurta Üretim Tesisi Kapasite Artışı Projesi 2 II.3. Depremsellik (İnceleme Alanı Ve Çevresinin Diri Fay Haritasında Yeri…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>Kapasite Artışı</code> — Kalemler Gıda San. Ve Tic. Ltd.Şti. Yumurta Tavukçuluğu Ve Yumurta Üretim Tesisi Kapasite Artışı Projesi 3 II.12 Proje Yeri Ve Etki Alanının Mevcut Kirlilik Yükünün Belirlenmesi (Topr…</div>
+<div class="hit"><span class="pno">[s. 6]</span> <code>Kapasite Artışı</code> — Kalemler Gıda San. Ve Tic. Ltd.Şti. Yumurta Tavukçuluğu Ve Yumurta Üretim Tesisi Kapasite Artışı Projesi 4 III.B.1.Proje Kapsamında Yetiştirilecek Hayvanların 22.11.2014 Tarihli Yumur…</div>
+<div class="hit"><span class="pno">[s. 7]</span> <code>Kapasite Artışı</code> — Kalemler Gıda San. Ve Tic. Ltd.Şti. Yumurta Tavukçuluğu Ve Yumurta Üretim Tesisi Kapasite Artışı Projesi 5 III.B.12. Faaliyetler İçin Önerilen Koruma Bandı Mesafesi Ve Bu Bandın Oluş…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Kurum Görüşleri (DSİ, İl Tarım, OGM, MAPEG, SİT) <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(47 sayfa: s.32, s.116, s.123, s.124, s.126, s.127, s.129, s.133, s.135, s.136, s.138, s.139, s.191, s.202 (+33 sayfa))</span></h3><div class="hit"><span class="pno">[s. 32]</span> <code>Devlet Su İşleri</code> — …acaktır. Konu ile ilgili olarak 25.04.2016 tarih ve 22192462- 152.02.02-276200 sayılı T.C. Orman ve Su İşleri Bakanlığı Devlet Su İşleri Genel Müdürlüğü 23. Bölge Müdürlüğü’ n den alınan 10 m derinliğinden az olan kuyular için Yeraltı Suyu Kullanma Belge…</div>
+<div class="hit"><span class="pno">[s. 32]</span> <code>DSİ</code> — …e/veya Zilyetlik Belge bildirimleriyle ilgili konular, keson ve/veya sondaj kuyu ağzı emniyet tedbirleri, kuyu yerinin DSİ tarafından işletmeye açılan Sulama Birlik sahaları içerisinde kalmaması, taşkın ve sel yatağında bulunmaması, kuyu ye…</div>
+<div class="hit"><span class="pno">[s. 116]</span> <code>büyük ova</code> — …e heyelanlar büyük zararlara yol açmıştır. Karabük’te genelde dağlık olan dalgalı bir arazi yapısının ortaya çıktığı, büyük ova ve düzlüklerin olmadığı söylenebilir. Proje alanını gösterir Jeoloji Haritası EK-13’ de sunulmuştur.</div>
+<div class="hit"><span class="pno">[s. 123]</span> <code>DSİ</code> — …lite ve miktar açısından oluşacak tüm zararları temin edeceğini, yeraltı suları ile ilgili mer’i mevzuata uyacağını ve DSİ kurumu direktifleri doğrultusunda hareket edileceği firma sahibi tarafından beyan ve taahhüt edilmiştir. Yüzeysel…</div>
+<div class="hit"><span class="pno">[s. 124]</span> <code>DSİ</code> — …n beyan ve tahhüt edilmiştir. Gerek duyulması halinde, yeraltı suyunun kirlenmesi ile ilgili izleme yapılabilmesi için DSİ 23. Bölge Müdürlüğü’nden uygun görüldüğü lokasyonlarda tesisin hidrolik eğimi yönünde 1 adet mebasına, en az 2 adet ma…</div>
+<div class="hit"><span class="pno">[s. 126]</span> <code>DSİ</code> — …kil edilmesi veya uygun olan yerlerde kemer köprü vb. gabarisi yüksek tasarımlara ağırlık verilmesine önem verileceği, DSİ 23. Bölge Müdürlüğü’nden hidrolik olarak uygunluk görüşü alındıktan sonra fen ve sanat kurallarına uygun olarak geçiş…</div></div></div>
+  </details>
+  <details class="accordion">
+    <summary>Belge Bölüm Haritası (25 başlık)</summary>
+    <div class="accordion-body"><ul style="margin:0;padding-left:20px;"><li><span class="pno">[s. 3]</span> ANA DOSYA 22.09.2026</li>
+<li><span class="pno">[s. 9]</span> TABLOLAR DİZİNİ</li>
+<li><span class="pno">[s. 12]</span> ŞEKİLLER DİZİNİ</li>
+<li><span class="pno">[s. 15]</span> PROJENİN TEKNİK OLMAYAN ÖZETİ</li>
+<li><span class="pno">[s. 29]</span> BÖLÜM I: PROJENİN TANIMI VE AMACI, PROJE İÇİN SEÇİLEN YERİN KONUMU</li>
+<li><span class="pno">[s. 29]</span> I.1. Projenin konusu, yatırımın tanımı, işletme süresi, hizmet amaçları, projenin sosyal ve ekonomik yönden gerekliliği (fayda maliyet analizi), zamanlama tablosu, proje bedelinin detaylandırılarak açıklanması,</li>
+<li><span class="pno">[s. 44]</span> I.2. Projenin inşaat ve işletme aşamasında kullanılacak arazi miktarı ve arazinin tanımlanması,</li>
+<li><span class="pno">[s. 45]</span> I.3. Proje için seçilen yer ve kullanılan teknoloji alternatiflerinin değerlendirilmesi,</li>
+<li><span class="pno">[s. 46]</span> I.4. Bölgeye ilişkin varsa 1/100.000, 1/25.000, 1/5.000 ve 1/1.000 ölçekli onaylı imar planları ve plan hükümleri, faaliyet alanının plan üzerinde işaretlenmesi (onaylı plan olmaması durumunda faaliyet için kullanılacak yer ölçekli harita üzerinde açı...</li>
+<li><span class="pno">[s. 47]</span> I.5. 1/25.000 ve 1/5000 lik halihazır harita üzerinde faaliyet alanı merkezli 1 km lik yarıçap üzerinde yer altı sularını, yerüstü sularını ve deprem kuşaklarını gösterir analiz, jeolojik yapı, köy yerleşik ve sanayi alanları, ulaşım ağı, enerji nakil...</li>
+<li><span class="pno">[s. 47]</span> I.6 Proje Kapsamındaki Ünitelerin Konumu (Bütün idari ve sosyal ünitelerin, teknik altyapı ünitelerinin varsa diğer ünitelerin proje alanı içindeki konumlarının vaziyet planı üzerinde gösterimi, bunlar için belirlenen kapalı ve açık alan büyüklükleri,...</li>
+<li><span class="pno">[s. 48]</span> I.7. Arazinin mülkiyet durumu, koordinatları, yer bulduru haritası, faaliyet alanı ve çevresinin fotoğrafları.</li>
+<li><span class="pno">[s. 60]</span> BÖLÜM II: PROJE YERİ VE ETKİ ALANININ MEVCUT ÇEVRESEL ÖZELLİKLERİ (Fiziksel ve Biyolojik çevrenin özellikleri ve doğal kaynakların kullanımı)</li>
+<li><span class="pno">[s. 60]</span> II.1. Türler Ve Ekosistemler: Proje için seçilen yer ve etki alanı içindeki ekosistemler ve ekosistemlerdeki türler,</li>
+<li><span class="pno">[s. 106]</span> II.2. Jeolojik Özellikler (Bölge Ve Çalışma Alanı Stratigrafik Jeoloji, Jeomorfoloji, Yapısal Jeoloji, Benzersiz Oluşumlar, Mineral Kaynaklar, Heyelan, Çığ, Sel, Kaya Düşmesi, Jeoteknik Değerlendirme (Mühendislik Jeolojisi, Stabilite, Zemin Emniyeti),...</li>
+<li><span class="pno">[s. 117]</span> II.3. Depremsellik (İnceleme Alanı Ve Çevresinin Diri Fay Haritasında Yeri Belirlenerek İnceleme Alanının Kaçıncı Derece Deprem Bölgesinde Yer Aldığı Ve Yapılacak Yapıların İlgili Deprem Yönetmeliğine Göre İncelenmesi),</li>
+<li><span class="pno">[s. 119]</span> II.4. Hidrojeolojik Özellikler: Yer Altı Su Kaynaklarının Mevcut ve Planlanan Kullanımı, Faaliyet Alanına Mesafeleri ve Debileri. Bu Kaynakların Özellikleri, Hangi Kaynağı Besledikleri vb. Hakkında Detaylı Bilgi Verilmesi ve Bu Kaynakların 1/25.000 Öl...</li>
+<li><span class="pno">[s. 130]</span> II.5. Hidrolojik Özellikler Yüzeysel Su Kaynaklarının Mevcut ve Planlanan Kullanımı, Dere, Akarsu, Göl, Baraj Vb., Özellikle İçme ve Kullanma Suyu Temin Edilen Yüzeysel Su Kaynaklarına Olan Mesafelerinin Ayrı Ayrı Belirtilmesi ve Debileri, Bu Kaynakla...</li>
+<li><span class="pno">[s. 141]</span> II.6. Meteorolojik Ve İklimsel Özellikler.(Bölgenin Genel İklim Koşulları, Sıcaklık, Yağış, Nem Dağılımı, Buharlaşma Durumu, Sayılı Günler Dağılımı, Rüzgâr Dağılımı, Standart Zamanlarda Gözlenen En Büyük Yağış Değerleri, Meteorolojik Verilerin Güncell...</li>
+<li><span class="pno">[s. 172]</span> II.7. Toprak Özellikleri (Toprak Yapısı Ve Arazi Kullanım Kabiliyet Sınıfı, Yamaç Stabilitesi, Sahanın Erozyon Açısından Durumu, Toprak Koruma Projesinin Yapılması, Doğal Bitki Örtüsü Olarak Kullanılan Mera, Çayır vb.)</li></ul></div>
+  </details>
+
+  <div class="notice">
+    Bu sayfa, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın kamuya açık <code>eced-duyuru.csb.gov.tr</code> duyuru portalındaki kayıtlar esas alınarak bilgilendirme amacıyla hazırlanmıştır. Alıntıların tamamı 1 tabanlı PDF sayfa numarasıyla (<code>[s. N]</code>) gösterilmektedir. Yasal sürelerin ve hukuki başvuru yollarının yetkili hukukçular tarafından teyit edilmesi gerekir.
+  </div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+
+(() => {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('eced_theme');
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  function isDarkNow() {
+    const cur = root.getAttribute('data-theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return cur ? cur === 'dark' : prefersDark;
+  }
+  window.__ecedIsDark = isDarkNow;
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function syncLabel() {
+    btn.textContent = isDarkNow() ? 'Açık Tema' : 'Koyu Tema';
+  }
+  syncLabel();
+  btn.addEventListener('click', () => {
+    const next = isDarkNow() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('eced_theme', next);
+    syncLabel();
+    window.dispatchEvent(new CustomEvent('eced-theme-change', { detail: { dark: next === 'dark' } }));
+  });
+})();
+
+
+(() => {
+  const host = window.location.hostname || '';
+  const enabled = window.location.protocol !== 'file:'
+    && host !== ''
+    && host !== 'localhost'
+    && host !== '127.0.0.1'
+    && !host.endsWith('.github.io');
+
+  function refHost() {
+    try {
+      if (!document.referrer) return 'direct';
+      const u = new URL(document.referrer);
+      return u.hostname && u.hostname !== host ? u.hostname : 'direct';
+    } catch {
+      return 'direct';
+    }
+  }
+
+  const initialRef = refHost();
+
+  window.__ecedTrack = function(event, props) {
+    if (!enabled || !event) return;
+    try {
+      const p = props || {};
+      const body = JSON.stringify({
+        event: String(event),
+        page: p.page || '',
+        filing_id: p.filing_id || '',
+        province: p.province || '',
+        stage: p.stage || '',
+        detail: p.detail || '',
+        ref_host: p.ref_host || initialRef,
+        value: typeof p.value === 'number' ? p.value : 0
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/event', new Blob([body], { type: 'text/plain' }));
+      } else {
+        fetch('/api/event', { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+      }
+    } catch {}
+  };
+
+  document.addEventListener('click', (ev) => {
+    const el = ev.target && ev.target.closest ? ev.target.closest('[data-track-event]') : null;
+    if (!el) return;
+    window.__ecedTrack(el.dataset.trackEvent, {
+      page: el.dataset.trackPage || document.body.dataset.page || '',
+      filing_id: el.dataset.trackFid || '',
+      province: el.dataset.trackProv || '',
+      stage: el.dataset.trackStage || '',
+      detail: el.dataset.trackDetail || ''
+    });
+  });
+})();
+
+
+function createOsmTileLayer() {
+  return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap katkıda bulunanları'
+  });
+}
+
+(() => {
+  const trackBase = {"page": "digest", "filing_id": "56254", "province": "KARABÜK", "stage": "aski_10d"};
+  window.__ecedTrack('page_view', trackBase);
+  let printTracked = false;
+  window.addEventListener('beforeprint', () => {
+    if (printTracked) return;
+    printTracked = true;
+    window.__ecedTrack('digest_printed', trackBase);
+  });
+  const copyBtn = document.getElementById('copy-qs-btn');
+  const qsTxt = document.getElementById('qs-plain');
+  if (copyBtn && qsTxt) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(qsTxt.value);
+        copyBtn.textContent = 'Kopyalandı ✓';
+        window.__ecedTrack('copy_action', Object.assign({}, trackBase, { detail: 'hkt_questions' }));
+        setTimeout(() => (copyBtn.textContent = 'Soruları Kopyala'), 2200);
+      } catch (e) {
+        copyBtn.textContent = 'Kopyalanamadı';
+      }
+    });
+  }
+  if (typeof L === 'undefined') return;
+  const g = {"lat": 41.21529, "lon": 32.74815, "zoom": 12, "precision": "exact_pdf", "points": [[41.21468, 32.74839], [41.21462, 32.74874], [41.21457, 32.74902], [41.2145, 32.74926], [41.2136, 32.74891], [41.21329, 32.74868], [41.21339, 32.74857], [41.21345, 32.74842], [41.21348, 32.74833], [41.21385, 32.74844], [41.21388, 32.74822], [41.21471, 32.74846], [41.21466, 32.74879], [41.21642, 32.74799], [41.21627, 32.74837], [41.21606, 32.74827], [41.21607, 32.74819], [41.21527, 32.74814], [41.21527, 32.74824], [41.21514, 32.74948], [41.21525, 32.74843], [41.21472, 32.74826], [41.21521, 32.74897], [41.21576, 32.74967], [41.21616, 32.74793], [41.21546, 32.74845], [41.21582, 32.7485], [41.21598, 32.74851], [41.21618, 32.74857], [41.21534, 32.74775], [41.21527, 32.74809], [41.21522, 32.74837], [41.21515, 32.74862], [41.21425, 32.74827], [41.21394, 32.74804], [41.21404, 32.74792], [41.2141, 32.74778], [41.21413, 32.74769], [41.21451, 32.74779], [41.21454, 32.74758]], "gis_markers": [{"lat": 41.22572, "lon": 32.76762, "color": "#0284c7", "label": "Dere / Akarsu: Adsız (~1999 m)"}, {"lat": 41.22036, "lon": 32.78335, "color": "#047857", "label": "Orman / ağaçlık alan: Adsız (~2998 m)"}, {"lat": 41.21578, "lon": 32.74087, "color": "#7c3aed", "label": "Köy: Navsaklar (~611 m)"}, {"lat": 41.21274, "lon": 32.76528, "color": "#7c3aed", "label": "Köy: Kuzyakaköseler (~1461 m)"}], "label": "KARABÜK / SAFRANBOLU — Yumurta Tavukçuluğu ve Yumurta Üretim Tesisi Kapasite Artışı"};
+  const map = L.map('digest-map').setView([g.lat, g.lon], g.zoom);
+  createOsmTileLayer().addTo(map);
+  if (g.precision === 'exact_pdf') {
+    L.circle([g.lat, g.lon], {
+      radius: 3000,
+      color: '#d97706',
+      weight: 1.5,
+      dashArray: '6 5',
+      fillColor: '#d97706',
+      fillOpacity: 0.04
+    }).bindTooltip('3 km yasal referans çemberi (3573 m.20)').addTo(map);
+    for (const gm of (g.gis_markers || [])) {
+      L.circleMarker([gm.lat, gm.lon], {
+        radius: 5,
+        color: '#ffffff',
+        fillColor: gm.color,
+        fillOpacity: 0.9,
+        weight: 1.5
+      }).bindPopup(gm.label).on('popupopen', () => {
+        window.__ecedTrack('map_interacted', Object.assign({}, trackBase, { detail: 'digest_gis_popup' }));
+      }).addTo(map);
+    }
+  }
+  if (g.precision === 'exact_pdf' && g.points.length > 1) {
+    const latlngs = g.points.map(p => [p[0], p[1]]);
+    const poly = L.polyline(latlngs, { color: '#175cd3', weight: 3, opacity: 0.85 }).addTo(map);
+    for (const ll of latlngs.slice(0, 30)) {
+      L.circleMarker(ll, { radius: 4, color: '#ffffff', fillColor: '#d92d20', fillOpacity: 0.9, weight: 1 }).addTo(map);
+    }
+    map.fitBounds(poly.getBounds().pad(0.25));
+  } else {
+    L.circleMarker([g.lat, g.lon], {
+      radius: g.precision === 'exact_pdf' ? 8 : 11,
+      color: '#ffffff',
+      fillColor: g.precision === 'exact_pdf' ? '#d92d20' : '#175cd3',
+      fillOpacity: g.precision === 'exact_pdf' ? 0.9 : 0.45,
+      weight: 2
+    }).bindPopup(g.label).addTo(map).openPopup();
+  }
+})();
+</script>
+</body>
+</html>

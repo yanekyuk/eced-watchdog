@@ -743,7 +743,7 @@ pre.template-box {
     <div id="digest-map"></div>
     <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (4 nokta, datum: WGS84, sayfa: s.62).</span></div>
   </div>
-  
+  <h3>Bağımsız Mekânsal Doğrulama (3 km · OpenStreetMap)</h3><div class="callout rev" style="margin-top:10px;"><div class="hit"><span class="badge warn">ORTA</span> <strong>1,5 km içinde okul (~910 m (Fatih İlkokulu))</strong> — Toz, gürültü ve trafik güvenliği açısından hassas alıcı mesafesi doğrudan keşif konusu yapılabilir.</div></div><table class="kv"><tr><th>Zeytinlik / Meyve Bahçesi (3573 m.20)</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th>Akarsu / Sulak Alan / Su Kaynağı</th><td><strong>13 kayıt</strong> · en yakın <code>~923 m</code> — Dere / Akarsu (~923 m), Dere / Akarsu (~1017 m), Su kütlesi / gölet (~1122 m)</td></tr><tr><th>Korunan Alan / Orman</th><td><strong>4 kayıt</strong> · en yakın <code>~2357 m</code> — Orman / ağaçlık alan (~2357 m), Orman / ağaçlık alan (~2599 m), Orman / ağaçlık alan (~2740 m)</td></tr><tr><th>En Yakın Yerleşimler (Yöre Sakinleri)</th><td><strong>5 kayıt</strong> · en yakın <code>~1031 m</code> — Fatih Mah. (~1031 m), Hürriyet Mah. (~1392 m), Menderes Mah. (~1510 m)</td></tr><tr><th>Okul / Sağlık Tesisleri</th><td><strong>14 kayıt</strong> · en yakın <code>~910 m</code> — Fatih İlkokulu (~910 m), Remzi Doğan İlkokulu (~967 m), Remzi Doğan Ortaokulu (~973 m)</td></tr></table><p class="sub"><em>Not:</em> OpenStreetMap gönüllü harita verisidir; haritada eksik veya eski kayıtlar olabilir. Kesin mesafe ve zeytinlik/korunan alan tespiti için uydu görüntüsü, İlçe Tarım kayıtları ve mahallinde keşif esas alınmalıdır.</p>
 
   <h2>Ham Kayıt ve Derin Teknik Ekler</h2>
   <details class="accordion">
@@ -947,7 +947,7 @@ function createOsmTileLayer() {
     });
   }
   if (typeof L === 'undefined') return;
-  const g = {"lat": 38.3104, "lon": 27.17308, "zoom": 12, "precision": "exact_pdf", "points": [[38.3106, 27.1734], [38.3105, 27.1726], [38.3102, 27.1726], [38.3103, 27.1737]], "gis_markers": [], "label": "İZMİR / GAZİEMİR — Muhtelif Temizlik Ürünleri, El ve Cilt Arındırıcıları Üretimi Kapasite Artışı Projesi [18."};
+  const g = {"lat": 38.3104, "lon": 27.17308, "zoom": 12, "precision": "exact_pdf", "points": [[38.3106, 27.1734], [38.3105, 27.1726], [38.3102, 27.1726], [38.3103, 27.1737]], "gis_markers": [{"lat": 38.31425, "lon": 27.1637, "color": "#0284c7", "label": "Dere / Akarsu: Adsız (~923 m)"}, {"lat": 38.31937, "lon": 27.17085, "color": "#0284c7", "label": "Dere / Akarsu: Adsız (~1017 m)"}, {"lat": 38.28949, "lon": 27.17756, "color": "#047857", "label": "Orman / ağaçlık alan: Adsız (~2357 m)"}, {"lat": 38.31006, "lon": 27.1433, "color": "#047857", "label": "Orman / ağaçlık alan: Adsız (~2599 m)"}, {"lat": 38.30296, "lon": 27.16603, "color": "#7c3aed", "label": "Semt: Fatih Mah. (~1031 m)"}, {"lat": 38.29867, "lon": 27.17863, "color": "#7c3aed", "label": "Semt: Hürriyet Mah. (~1392 m)"}, {"lat": 38.30458, "lon": 27.16574, "color": "#ea580c", "label": "Okul: Fatih İlkokulu (~910 m)"}, {"lat": 38.30206, "lon": 27.17626, "color": "#ea580c", "label": "Okul: Remzi Doğan İlkokulu (~967 m)"}], "label": "İZMİR / GAZİEMİR — Muhtelif Temizlik Ürünleri, El ve Cilt Arındırıcıları Üretimi Kapasite Artışı Projesi [18."};
   const map = L.map('digest-map').setView([g.lat, g.lon], g.zoom);
   createOsmTileLayer().addTo(map);
   if (g.precision === 'exact_pdf') {
