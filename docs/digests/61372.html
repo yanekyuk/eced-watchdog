@@ -3,225 +3,401 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#14293A" />
+  <script>(function(){try{var s=localStorage.getItem("eced_theme");if(s==="light"||s==="dark"){document.documentElement.setAttribute("data-theme",s);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=s;}}catch(e){}})();</script>
+  <link rel="preload" href="../assets/fonts/public-sans-400-700-normal-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/public-sans-400-700-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
   <link rel="canonical" href="https://ced.yanekyuk.com/digests/61372" />
   <script>if(location.hostname==="yanekyuk.github.io"||location.hostname==="eced-watchdog.my-account-c56.workers.dev"){var p=(location.hostname==="yanekyuk.github.io"?location.pathname.replace(/^\/eced-watchdog/,''):location.pathname)||'/';location.replace("https://ced.yanekyuk.com"+p+location.search+location.hash);}</script>
   <title>e-ÇED Ön Özet #61372 — MANİSA / SALİHLİ</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
 :root {
-  --bg: #f8f9fb;
-  --surface: #ffffff;
-  --surface-subtle: #f2f4f7;
-  --border: #e4e7ec;
-  --border-strong: #cfd5df;
-  --text: #101828;
-  --text-secondary: #344054;
-  --muted: #667085;
-  --accent: #175cd3;
-  --accent-soft: #eff8ff;
-  --red: #b42318;
-  --red-soft: #fef3f2;
-  --red-border: #fecdca;
-  --amber: #b54708;
-  --amber-soft: #fffaeb;
-  --amber-border: #fedf89;
-  --green: #067647;
-  --green-soft: #ecfdf3;
-  --green-border: #abefc6;
-  --violet: #5925dc;
-  --violet-soft: #f4f3ff;
-  --violet-border: #d9d6fe;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
-  --radius: 10px;
+  color-scheme: light dark;
+  --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --shell: #14293A;
+  --shell-hover: #1D384E;
+  --shell-ink: #F4F7F8;
+  --shell-muted: #A6BCCB;
+  --shell-accent: #4CC0D4;
+
+  --bg: #F3F5F6;
+  --surface: #FFFFFF;
+  --surface-subtle: #EAEFF1;
+  --border: #D5DDE2;
+  --border-strong: #AEB9C2;
+  --text: #131B22;
+  --text-secondary: #3B4954;
+  --muted: #596875;
+
+  --accent: #0F5C6E;
+  --accent-deep: #0B4452;
+  --accent-soft: #E8F3F5;
+  --accent-border: #B3D4DC;
+
+  --red: #B91C1C;
+  --red-soft: #FDF2F2;
+  --red-border: #F2B8B5;
+
+  --amber: #924D07;
+  --amber-soft: #FEF7EC;
+  --amber-border: #E9C78F;
+
+  --green: #146340;
+  --green-soft: #ECF7F1;
+  --green-border: #A7D9BF;
+
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  accent-color: var(--accent);
+  scrollbar-color: var(--border-strong) var(--bg);
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f131a;
-    --surface: #161b24;
-    --surface-subtle: #1d2430;
-    --border: #273040;
-    --border-strong: #39465c;
-    --text: #eaedf2;
-    --text-secondary: #c5cdd9;
-    --muted: #8a95a6;
-    --accent: #6cb0ff;
-    --accent-soft: rgba(108, 176, 255, 0.14);
-    --red: #ff857a;
-    --red-soft: rgba(248, 81, 73, 0.13);
-    --red-border: rgba(248, 81, 73, 0.36);
-    --amber: #f0b849;
-    --amber-soft: rgba(210, 153, 34, 0.13);
-    --amber-border: rgba(210, 153, 34, 0.36);
-    --green: #4cc38a;
-    --green-soft: rgba(63, 185, 80, 0.13);
-    --green-border: rgba(63, 185, 80, 0.36);
-    --violet: #bda3ff;
-    --violet-soft: rgba(158, 119, 237, 0.15);
-    --violet-border: rgba(158, 119, 237, 0.38);
-    --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    --shell: #0A131A;
+    --shell-hover: #142430;
+    --shell-ink: #E6EDF2;
+    --shell-muted: #8CA3B3;
+    --shell-accent: #4CC0D4;
+
+    --bg: #0E171F;
+    --surface: #14212B;
+    --surface-subtle: #1B2B38;
+    --border: #273A4A;
+    --border-strong: #3B5368;
+    --text: #E6EDF2;
+    --text-secondary: #B4C2CD;
+    --muted: #8496A4;
+
+    --accent: #4CC0D4;
+    --accent-deep: #72D0E0;
+    --accent-soft: rgba(76, 192, 212, 0.14);
+    --accent-border: rgba(76, 192, 212, 0.34);
+
+    --red: #F87171;
+    --red-soft: rgba(248, 113, 113, 0.13);
+    --red-border: rgba(248, 113, 113, 0.36);
+
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, 0.12);
+    --amber-border: rgba(251, 191, 36, 0.36);
+
+    --green: #4ADE80;
+    --green-soft: rgba(74, 222, 128, 0.12);
+    --green-border: rgba(74, 222, 128, 0.34);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0f131a;
-  --surface: #161b24;
-  --surface-subtle: #1d2430;
-  --border: #273040;
-  --border-strong: #39465c;
-  --text: #eaedf2;
-  --text-secondary: #c5cdd9;
-  --muted: #8a95a6;
-  --accent: #6cb0ff;
-  --accent-soft: rgba(108, 176, 255, 0.14);
-  --red: #ff857a;
-  --red-soft: rgba(248, 81, 73, 0.13);
-  --red-border: rgba(248, 81, 73, 0.36);
-  --amber: #f0b849;
-  --amber-soft: rgba(210, 153, 34, 0.13);
-  --amber-border: rgba(210, 153, 34, 0.36);
-  --green: #4cc38a;
-  --green-soft: rgba(63, 185, 80, 0.13);
-  --green-border: rgba(63, 185, 80, 0.36);
-  --violet: #bda3ff;
-  --violet-soft: rgba(158, 119, 237, 0.15);
-  --violet-border: rgba(158, 119, 237, 0.38);
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
+  --shell: #0A131A;
+  --shell-hover: #142430;
+  --shell-ink: #E6EDF2;
+  --shell-muted: #8CA3B3;
+  --shell-accent: #4CC0D4;
+
+  --bg: #0E171F;
+  --surface: #14212B;
+  --surface-subtle: #1B2B38;
+  --border: #273A4A;
+  --border-strong: #3B5368;
+  --text: #E6EDF2;
+  --text-secondary: #B4C2CD;
+  --muted: #8496A4;
+
+  --accent: #4CC0D4;
+  --accent-deep: #72D0E0;
+  --accent-soft: rgba(76, 192, 212, 0.14);
+  --accent-border: rgba(76, 192, 212, 0.34);
+
+  --red: #F87171;
+  --red-soft: rgba(248, 113, 113, 0.13);
+  --red-border: rgba(248, 113, 113, 0.36);
+
+  --amber: #FBBF24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
+  --amber-border: rgba(251, 191, 36, 0.36);
+
+  --green: #4ADE80;
+  --green-soft: rgba(74, 222, 128, 0.12);
+  --green-border: rgba(74, 222, 128, 0.34);
 }
-* { box-sizing: border-box; }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
   background: var(--bg);
   color: var(--text);
-  line-height: 1.6;
-  font-size: 15px;
+  line-height: 1.58;
+  font-size: 0.9375rem;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  touch-action: manipulation;
+}
+a:hover { text-decoration: underline; color: var(--accent-deep); }
+button, input, select { font-family: inherit; touch-action: manipulation; }
 
-/* Unified Sticky Topbar */
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Visually hidden & accessible skip link */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+.skip-link:focus-visible {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  z-index: 2000;
+  padding: 8px 14px;
+  background: var(--shell);
+  color: var(--shell-ink);
+  border: 2px solid var(--shell-accent);
+  border-radius: var(--radius-xs);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Committed Aegean-Slate Shell Topbar */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 900;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background: var(--shell);
+  color: var(--shell-ink);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 0 rgba(19, 27, 34, 0.12);
+}
+.topbar :where(a, button):focus-visible {
+  outline: 2px solid var(--shell-accent);
+  outline-offset: 2px;
 }
 .topbar-inner {
-  max-width: 1120px;
+  max-width: 1200px;
+  min-block-size: 52px;
   margin: 0 auto;
-  padding: 10px 20px;
+  padding: 6px 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px 16px;
 }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: var(--text);
+  gap: 9px;
+  color: var(--shell-ink);
   font-weight: 700;
-  font-size: 0.96rem;
-  letter-spacing: -0.01em;
+  font-size: 0.97rem;
+  letter-spacing: -0.015em;
+  text-decoration: none;
 }
-.brand:hover { text-decoration: none; color: var(--accent); }
+.brand:hover { text-decoration: none; color: #ffffff; }
 .brand-scope {
-  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 600;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 2px 7px;
-  border-radius: 999px;
+  color: var(--shell-accent);
+  border: 1px solid rgba(76, 192, 212, 0.42);
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  letter-spacing: 0.02em;
 }
 .nav-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 .nav-link {
-  padding: 5px 10px;
-  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  padding: 6px 11px;
+  border-radius: var(--radius-xs);
+  border-bottom: 2px solid transparent;
   font-size: 0.84rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--shell-muted);
+  transition: color 0.12s, background-color 0.12s;
 }
-.nav-link:hover { background: var(--surface-subtle); text-decoration: none; color: var(--text); }
-.nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.nav-link:hover {
+  background: var(--shell-hover);
+  color: var(--shell-ink);
+  text-decoration: none;
+}
+.nav-link.active {
+  color: var(--shell-ink);
+  font-weight: 600;
+  border-bottom-color: var(--shell-accent);
+}
 .theme-btn {
-  margin-left: 4px;
+  margin-left: 8px;
+  min-block-size: 32px;
   padding: 5px 10px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   background: transparent;
-  color: var(--muted);
+  color: var(--shell-muted);
   cursor: pointer;
-  font-size: 0.79rem;
+  font-size: 0.78rem;
   font-weight: 500;
+  transition: color 0.12s, border-color 0.12s, background-color 0.12s;
 }
-.theme-btn:hover { border-color: var(--border-strong); color: var(--text); }
+.theme-btn:hover {
+  border-color: var(--shell-accent);
+  color: var(--shell-ink);
+  background: var(--shell-hover);
+}
 
-/* Layout */
-.wrap { max-width: 1120px; margin: 0 auto; padding: 22px 20px 72px; }
-.wrap.narrow { max-width: 900px; }
-h1 { margin: 0 0 6px; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.02em; }
-h2 { margin: 28px 0 10px; font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.01em; }
-h3 { margin: 16px 0 8px; font-size: 0.96rem; line-height: 1.35; }
-.sub { color: var(--muted); font-size: 0.91rem; margin: 0; }
+/* Page Containers & Headings */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 20px 20px 68px; }
+.wrap.narrow { max-width: 920px; }
+h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.32rem, 1.15rem + 0.65vw, 1.56rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h2 {
+  margin: 32px 0 10px;
+  padding-top: 12px;
+  border-top: 2px solid var(--text);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  scroll-margin-top: 68px;
+}
+h3 {
+  margin: 20px 0 8px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.35;
+  scroll-margin-top: 68px;
+}
+.sub { color: var(--muted); font-size: 0.89rem; margin: 0; }
+.prose p, .guide-prose > p, .guide-prose li {
+  font-family: var(--font-serif);
+  font-size: 1.01rem;
+  line-height: 1.68;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+.guide-prose > p { margin: 0 0 12px; }
+.guide-prose ul { margin: 8px 0 16px; padding-left: 22px; }
+.guide-prose li { margin-bottom: 7px; }
 
-/* Compact Masthead */
+/* Masthead */
 .masthead {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px 20px;
-  margin-bottom: 16px;
+  gap: 10px 20px;
+  margin-bottom: 14px;
 }
-.masthead-left { max-width: 720px; }
+.masthead-left { max-width: 760px; }
 .masthead-right {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
-.kpi-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 18px;
-  padding: 10px 16px;
+
+/* Flat Ruled Telemetry Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   margin-bottom: 14px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font-size: 0.84rem;
-  color: var(--muted);
-  box-shadow: var(--shadow);
+  border-top: 2px solid var(--text);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
 }
-.kpi-item { display: inline-flex; align-items: baseline; gap: 5px; }
-.kpi-item strong {
+.kpi-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 10px;
+  border-right: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+.kpi-cell:last-child { border-right: none; }
+.kpi-cell strong {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--text);
-  font-size: 0.96rem;
   font-variant-numeric: tabular-nums;
 }
-.kpi-item.accent strong { color: var(--accent); }
-.kpi-item.rev strong { color: var(--violet); }
-.kpi-sep { color: var(--border-strong); user-select: none; }
+.kpi-cell.urgent strong { color: var(--red); }
+.kpi-cell.accent strong { color: var(--accent); }
+.kpi-cell.rev strong { color: var(--amber); }
 
-/* Map Card */
+/* Flat Map Frame */
 .map-box {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-xs);
   overflow: hidden;
   margin-bottom: 14px;
-  box-shadow: var(--shadow);
 }
 .map-bar {
   display: flex;
@@ -229,27 +405,26 @@ h3 { margin: 16px 0 8px; font-size: 0.96rem; line-height: 1.35; }
   align-items: center;
   justify-content: space-between;
   gap: 8px 14px;
-  padding: 9px 14px;
-  background: var(--surface);
+  padding: 8px 14px;
+  background: var(--surface-subtle);
   border-bottom: 1px solid var(--border);
   font-size: 0.8rem;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 .map-box.collapsed .map-bar { border-bottom: none; }
 .map-box.collapsed #map { display: none; }
-.map-legend-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-#map { width: 100%; height: 320px; background: var(--surface-subtle); }
+.map-legend-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+#map { width: 100%; height: 300px; background: var(--surface-subtle); }
 #digest-map { width: 100%; height: 300px; background: var(--surface-subtle); }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
 
-/* Streamlined Controls */
+/* Filter & Search Toolbar */
 .controls-panel {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px 14px;
-  margin-bottom: 14px;
-  box-shadow: var(--shadow);
+  border-radius: var(--radius-xs);
+  padding: 11px 14px;
+  margin-bottom: 12px;
 }
 .controls-row {
   display: flex;
@@ -265,121 +440,234 @@ h3 { margin: 16px 0 8px; font-size: 0.96rem; line-height: 1.35; }
 .advanced-row { display: none; }
 .advanced-row.open { display: flex; }
 input[type="search"], select.filter-select {
-  padding: 7px 11px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: var(--bg);
+  min-block-size: 36px;
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
   color: var(--text);
-  font-size: 0.87rem;
+  font-size: 0.875rem;
 }
-input[type="search"]:focus, select.filter-select:focus {
-  outline: 2px solid var(--accent-soft);
+input[type="search"]::placeholder { color: var(--muted); }
+input[type="search"]:focus-visible, select.filter-select:focus-visible {
   border-color: var(--accent);
 }
-input[type="search"] { flex: 1 1 240px; }
-select.filter-select { min-width: 155px; }
-button.pill {
+input[type="search"] { flex: 1 1 250px; min-width: 0; }
+select.filter-select { min-width: 160px; }
+
+/* Segmented Rectangular Filter Controls */
+.seg-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background: var(--surface-subtle);
+}
+button.seg-btn {
+  min-block-size: 32px;
   padding: 5px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
+  border: none;
+  border-right: 1px solid var(--border);
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 600;
+  transition: background-color 0.12s, color 0.12s;
 }
-button.pill:hover { background: var(--surface-subtle); color: var(--text); }
-button.pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; }
-button.pill.rev-pill.active { background: var(--violet); border-color: var(--violet); }
-.ctrl-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+button.seg-btn:last-child { border-right: none; }
+button.seg-btn:hover { background: var(--surface); color: var(--text); }
+button.seg-btn.active {
+  background: var(--shell);
+  color: var(--shell-ink);
+}
+button.seg-btn.rev-seg.active {
+  background: var(--amber);
+  color: #ffffff;
+}
+.ctrl-right { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 button.ghost-btn {
-  padding: 5px 9px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--muted);
+  min-block-size: 32px;
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
   cursor: pointer;
   font-size: 0.79rem;
-  font-weight: 500;
+  font-weight: 600;
+  transition: border-color 0.12s, color 0.12s, background-color 0.12s;
 }
-button.ghost-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-subtle); }
+button.ghost-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+}
 
-/* Calm Two-Tier Cards */
+/* High-Density Statutory Clock Ledger */
 .list-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 10px;
-  font-size: 0.83rem;
+  margin-bottom: 8px;
+  font-size: 0.8125rem;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
-.cards { display: flex; flex-direction: column; gap: 10px; }
-.card {
+.docket-ledger {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 15px 18px;
-  box-shadow: var(--shadow);
-  transition: border-color 0.12s;
+  border-radius: var(--radius-xs);
 }
-.card:hover { border-color: var(--border-strong); }
-.card.urgent-edge { border-left: 3px solid var(--red); }
-.card.ek1 { border-left: 3px solid var(--accent); }
-.card.has-rev { border-left: 3px solid var(--violet); }
-.card.urgent-edge.has-rev { border-left: 3px solid var(--red); }
+.docket-row {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.12s;
+}
+.docket-row:last-child { border-bottom: none; }
+.docket-row:hover { background: var(--bg); }
+.docket-row.row-highlight {
+  background: var(--accent-soft);
+}
 
-/* Tier 1: Quiet Metadata Context Row (zero boxes!) */
+/* Left Statutory Countdown Column */
+.clock-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px 12px;
+  border-right: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.clock-cell.urgent {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.clock-cell.warn {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+.clock-cell.active-ok {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.clock-cell.open-proc {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.clock-cell.expired {
+  background: var(--surface-subtle);
+  color: var(--muted);
+}
+.clock-num {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.clock-code {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+.clock-date {
+  font-size: 0.72rem;
+  opacity: 0.85;
+  line-height: 1.2;
+}
+.clock-bar {
+  margin-top: 4px;
+  width: 100%;
+  height: 3px;
+  background: rgba(19, 27, 34, 0.12);
+  overflow: hidden;
+}
+:root[data-theme="dark"] .clock-bar { background: rgba(230, 237, 242, 0.14); }
+.clock-bar-fill {
+  height: 100%;
+  background: currentColor;
+}
+
+/* Right Filing Body Column */
+.row-body {
+  padding: 11px 16px;
+  min-width: 0;
+}
 .card-ctx {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: 4px 12px;
-  font-size: 0.79rem;
+  font-size: 0.78rem;
   color: var(--muted);
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
-.ctx-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.ctx-loc { color: var(--text-secondary); font-weight: 600; }
-.ctx-ek1 { color: var(--accent); font-weight: 600; }
-.ctx-geo { color: var(--green); font-weight: 500; }
-.ctx-sep { color: var(--border-strong); }
-.ctx-right { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ctx-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.ctx-loc { color: var(--text); font-weight: 600; }
+.ctx-ek1 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.ctx-geo { color: var(--green); font-weight: 600; }
+.ctx-sep { color: var(--border-strong); user-select: none; }
+.ctx-right {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 
-.title { font-weight: 650; font-size: 1.01rem; line-height: 1.38; color: var(--text); margin: 0; }
+.title {
+  font-weight: 600;
+  font-size: 0.97rem;
+  line-height: 1.36;
+  letter-spacing: -0.005em;
+  color: var(--text);
+  margin: 0;
+}
 .title a { color: var(--text); }
-.title a:hover { color: var(--accent); text-decoration: none; }
-.owner-line { font-size: 0.82rem; color: var(--muted); margin: 3px 0 0; }
+.title a:hover { color: var(--accent); text-decoration: underline; }
+.owner-line { font-size: 0.8125rem; color: var(--muted); margin: 2px 0 0; }
 
-/* Tier 2: Signal Pills (Status, Clock, Findings, Revision ONLY) */
-.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+/* Sharp Structural Signal Tags */
+.badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-size: 0.74rem;
-  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  font-size: 0.73rem;
+  font-weight: 600;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   color: var(--text-secondary);
 }
-.badge.urgent { background: var(--red-soft); border-color: var(--red-border); color: var(--red); font-weight: 600; }
-.badge.warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); font-weight: 600; }
-.badge.ok { background: var(--green-soft); border-color: var(--green-border); color: var(--green); font-weight: 600; }
-.badge.info { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
-.badge.rev { background: var(--violet-soft); border-color: var(--violet-border); color: var(--violet); font-weight: 600; }
-.badge.muted { color: var(--muted); }
+.badge.urgent { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
+.badge.warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+.badge.ok { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+.badge.info { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+.badge.rev { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+.badge.muted { color: var(--muted); font-weight: 500; }
 
-/* Calm 2-line Clamped Summary */
 .summary-clamp {
-  margin: 9px 0 0;
-  font-size: 0.87rem;
+  margin: 7px 0 0;
+  font-size: 0.855rem;
   color: var(--text-secondary);
-  line-height: 1.52;
+  line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -388,55 +676,86 @@ button.ghost-btn:hover { color: var(--text); border-color: var(--border-strong);
 .summary-clamp.muted { color: var(--muted); }
 
 .rev-inline {
-  margin-top: 8px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  background: var(--violet-soft);
-  border: 1px solid var(--violet-border);
-  font-size: 0.8rem;
+  margin-top: 7px;
+  padding: 5px 9px;
+  border-radius: var(--radius-xs);
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  font-size: 0.79rem;
   color: var(--text-secondary);
 }
-.rev-inline strong { color: var(--violet); }
+.rev-inline strong { color: var(--amber); }
 
-/* Quiet Action Row */
+/* Quiet Inline Action Row */
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
-  font-size: 0.82rem;
-  margin-top: 10px;
-  padding-top: 9px;
+  gap: 8px 14px;
+  font-size: 0.8rem;
+  margin-top: 8px;
+  padding-top: 7px;
   border-top: 1px solid var(--border);
 }
 .btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 12px;
-  border-radius: 7px;
+  min-block-size: 30px;
+  padding: 4px 11px;
+  border-radius: var(--radius-xs);
   background: var(--accent);
   color: #ffffff;
   font-weight: 600;
-  font-size: 0.81rem;
+  font-size: 0.79rem;
+  border: 1px solid var(--accent);
+  transition: background-color 0.12s, border-color 0.12s;
 }
-.btn-primary:hover { text-decoration: none; filter: brightness(1.06); }
+:root[data-theme="dark"] .btn-primary { color: #0A131A; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primary { color: #0A131A; }
+}
+.btn-primary:hover {
+  text-decoration: none;
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: #ffffff;
+}
+:root[data-theme="dark"] .btn-primary:hover { color: #0A131A; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primary:hover { color: #0A131A; }
+}
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 11px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: var(--surface-subtle);
-  color: var(--text-secondary);
-  font-weight: 500;
-  font-size: 0.81rem;
+  min-block-size: 30px;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.79rem;
   cursor: pointer;
+  transition: border-color 0.12s, background-color 0.12s;
 }
-.btn-secondary:hover { text-decoration: none; border-color: var(--border-strong); color: var(--text); }
-.quiet-link { color: var(--muted); font-weight: 500; }
-.quiet-link:hover { color: var(--accent); }
+.btn-secondary:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+.quiet-link {
+  color: var(--muted);
+  font-weight: 500;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.quiet-link:hover { color: var(--accent); text-decoration: underline; }
 
 /* Pagination Bar */
 .pager {
@@ -445,15 +764,16 @@ button.ghost-btn:hover { color: var(--text); border-color: var(--border-strong);
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 .pager button {
-  padding: 8px 18px;
-  border-radius: 8px;
+  min-block-size: 36px;
+  padding: 7px 16px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--text);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -465,15 +785,40 @@ button.ghost-btn:hover { color: var(--text); border-color: var(--border-strong);
   font-weight: 500;
 }
 
-/* Digest & Guide Tables, Accordions, Callouts */
+/* Digest & Guide Flat Panels, Tables, Accordions */
+.sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 14px 16px;
+  margin: 10px 0;
+}
+.sheet.summary-sheet p:first-child {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.66;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+.integrity-strip {
+  padding: 9px 14px;
+  margin: 14px 0;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
 table.kv {
   width: 100%;
   border-collapse: collapse;
   margin: 12px 0;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   background: var(--surface);
-  border-radius: var(--radius);
-  overflow: hidden;
   border: 1px solid var(--border);
 }
 table.kv th, table.kv td {
@@ -483,7 +828,13 @@ table.kv th, table.kv td {
   vertical-align: top;
 }
 table.kv tr:last-child th, table.kv tr:last-child td { border-bottom: none; }
-table.kv th { width: 240px; background: var(--surface-subtle); color: var(--text); font-weight: 600; }
+table.kv th {
+  width: 240px;
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-weight: 600;
+  text-wrap: balance;
+}
 table.data-tbl {
   width: 100%;
   border-collapse: collapse;
@@ -491,8 +842,7 @@ table.data-tbl {
   font-size: 0.84rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
+  font-variant-numeric: tabular-nums;
 }
 table.data-tbl th, table.data-tbl td {
   border-bottom: 1px solid var(--border);
@@ -500,45 +850,64 @@ table.data-tbl th, table.data-tbl td {
   text-align: left;
   vertical-align: top;
 }
-table.data-tbl th { background: var(--surface-subtle); font-weight: 600; color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; }
+table.data-tbl th {
+  background: var(--surface-subtle);
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+}
 table.data-tbl tr:last-child td { border-bottom: none; }
 code {
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   padding: 1px 5px;
-  border-radius: 5px;
+  border-radius: var(--radius-xs);
   font-size: 0.84em;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pno {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 blockquote {
   margin: 10px 0;
   padding: 12px 16px;
-  border-left: 3px solid var(--accent);
+  border: 1px solid var(--border);
   background: var(--surface-subtle);
-  border-radius: 0 8px 8px 0;
+  border-radius: var(--radius-xs);
   font-size: 0.89rem;
   color: var(--text-secondary);
 }
 .callout {
-  padding: 14px 16px;
-  border-radius: var(--radius);
+  padding: 13px 16px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border);
   background: var(--surface);
-  margin: 14px 0;
+  margin: 12px 0;
 }
-.callout.rev { background: var(--violet-soft); border-color: var(--violet-border); }
+.callout.rev { background: var(--amber-soft); border-color: var(--amber-border); }
+.callout.urgent { background: var(--red-soft); border-color: var(--red-border); }
 details.accordion {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  margin: 10px 0;
+  border-radius: var(--radius-xs);
+  margin: 8px 0;
   overflow: hidden;
 }
 details.accordion summary {
-  padding: 12px 16px;
+  padding: 11px 15px;
   cursor: pointer;
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.91rem;
   color: var(--text);
   list-style: none;
   display: flex;
@@ -549,12 +918,16 @@ details.accordion summary {
 details.accordion summary::-webkit-details-marker { display: none; }
 details.accordion summary::after {
   content: "+";
-  font-size: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
   color: var(--muted);
-  font-weight: 400;
+  font-weight: 600;
 }
 details.accordion[open] summary::after { content: "−"; }
-details.accordion[open] summary { border-bottom: 1px solid var(--border); background: var(--surface-subtle); }
+details.accordion[open] summary {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
 .accordion-body { padding: 14px 16px; }
 .timeline {
   list-style: none;
@@ -575,52 +948,33 @@ details.accordion[open] summary { border-bottom: 1px solid var(--border); backgr
   border: 2px solid var(--surface);
 }
 .hit { margin: 8px 0; font-size: 0.87rem; line-height: 1.55; }
-.pno { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
 .notice {
   margin-top: 32px;
   padding: 13px 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
   background: var(--surface-subtle);
   font-size: 0.82rem;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
-.toc-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 20px; }
-.toc-pills a {
-  padding: 5px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
+.guide-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.guide-toc a {
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--text-secondary);
   font-size: 0.81rem;
-  font-weight: 500;
+  font-weight: 600;
 }
-.toc-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-.step-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 12px;
-  margin: 14px 0 22px;
-}
-.step-num {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 5px;
-}
-pre.template-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 18px;
-  overflow-x: auto;
-  font-size: 0.84rem;
-  line-height: 1.55;
-  white-space: pre-wrap;
-}
+.guide-toc a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .section-head-row {
   display: flex;
   flex-wrap: wrap;
@@ -628,56 +982,150 @@ pre.template-box {
   justify-content: space-between;
   gap: 10px;
 }
-.leaflet-popup-content { color: #101828; font-size: 0.84rem; line-height: 1.45; }
-/* Calm muted editorial map styling on free OSM tiles (markers on overlay-pane stay full color) */
+
+/* Leaflet Map Presentation */
+.leaflet-popup-content {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+.leaflet-popup-content a { color: var(--accent); }
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 2px;
+  box-shadow: 0 4px 12px rgba(19, 27, 34, 0.22);
+}
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+.leaflet-container a.leaflet-popup-close-button:hover { color: var(--text); }
+.leaflet-bar {
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background-color: var(--surface);
+  color: var(--text);
+  border-bottom-color: var(--border);
+}
+.leaflet-bar a:hover { background-color: var(--surface-subtle); }
+.leaflet-control-attribution {
+  background: var(--surface) !important;
+  color: var(--muted) !important;
+}
+.leaflet-control-attribution a { color: var(--accent) !important; }
 .leaflet-tile-pane {
-  filter: saturate(0.32) contrast(0.96) brightness(1.03);
+  filter: saturate(0.42) contrast(0.96) brightness(1.02);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .leaflet-tile-pane {
-    filter: invert(1) hue-rotate(180deg) saturate(0.32) brightness(0.88) contrast(0.94);
+    filter: invert(1) hue-rotate(180deg) saturate(0.36) brightness(0.86) contrast(0.95);
   }
 }
 :root[data-theme="dark"] .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(180deg) saturate(0.32) brightness(0.88) contrast(0.94);
+  filter: invert(1) hue-rotate(180deg) saturate(0.36) brightness(0.86) contrast(0.95);
 }
-@media (max-width: 700px) {
-  table.kv th { width: 140px; }
-  #map { height: 270px; }
-  .topbar-inner { padding: 9px 14px; }
-  .wrap { padding: 16px 14px 54px; }
+
+/* Responsive Field Breakpoint */
+@media (max-width: 960px) {
+  .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kpi-cell { border-bottom: 1px solid var(--border); }
+  .kpi-cell:nth-child(3n) { border-right: none; }
+  .kpi-cell:nth-last-child(-n+3) { border-bottom: none; }
 }
+@media (max-width: 720px) {
+  .topbar-inner { padding: 6px 14px; }
+  .wrap { padding: 14px 14px 54px; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-cell { justify-content: flex-start; text-align: left; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .kpi-cell:nth-child(3n) { border-right: 1px solid var(--border); }
+  .kpi-cell:nth-child(2n) { border-right: none; }
+  .kpi-cell:nth-last-child(-n+2) { border-bottom: none; }
+  .docket-row { grid-template-columns: 1fr; }
+  .clock-cell {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+  }
+  .clock-bar { display: none; }
+  .row-body { padding: 10px 12px; }
+  table.kv th { width: 132px; }
+  #map { height: 240px; }
+}
+@media (pointer: coarse) {
+  .nav-link, button.seg-btn, button.ghost-btn, .btn-primary, .btn-secondary {
+    min-block-size: 40px;
+  }
+}
+
+/* Courtroom-Ready Print Stylesheet */
 @media print {
-  .topbar, .no-print, #digest-map, .map-box { display: none !important; }
-  body { background: #ffffff; color: #000000; font-size: 11pt; }
-  .card, table.kv, table.data-tbl, details.accordion { box-shadow: none; break-inside: avoid; }
-  details.accordion { border: 1px solid #ccc; }
-  a { color: #000000; text-decoration: underline; }
+  .topbar, .no-print, #digest-map, .map-box, .skip-link { display: none !important; }
+  :root, :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-subtle: #f5f6f7;
+    --border: #9aa3ab;
+    --border-strong: #6b757d;
+    --text: #111315;
+    --text-secondary: #222629;
+    --muted: #4b5563;
+    --accent: #111315;
+    --red: #111315;
+    --amber: #111315;
+    --green: #111315;
+    --red-soft: #ffffff;
+    --amber-soft: #ffffff;
+    --green-soft: #ffffff;
+    --accent-soft: #ffffff;
+  }
+  body { background: #ffffff; color: #111315; font-size: 10.5pt; line-height: 1.5; }
+  .wrap { max-width: none; padding: 0; }
+  h2 { border-top: 1.5pt solid #111315; page-break-after: avoid; }
+  .sheet, .callout, table.kv, table.data-tbl, details.accordion, .notice, .integrity-strip {
+    box-shadow: none;
+    break-inside: avoid;
+    border: 1pt solid #8a96a0;
+  }
+  a { color: #111315; text-decoration: underline; }
 }
 </style>
 </head>
 <body data-page="digest">
-<nav class="topbar">
+<a class="skip-link visually-hidden" href="#main-content">İçeriğe geç</a>
+<header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../index.html">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/><circle cx="12" cy="12" r="2.2" fill="#4CC0D4" stroke="none"/></svg>
       <span>Türkiye e-ÇED İzleme</span>
-      <span class="brand-scope">81 İl</span>
+      <span class="brand-scope" translate="no">81 İL</span>
     </a>
-    <div class="nav-links">
-      <a class="nav-link " href="../index.html">Duyurular</a>
-      <a class="nav-link " href="../rehber.html" data-track-event="guide_opened" data-track-detail="topbar">Kullanım Rehberi</a>
+    <nav class="nav-links" aria-label="Ana">
+      <a class="nav-link "  href="../index.html">Duyurular</a>
+      <a class="nav-link "  href="../rehber.html" data-track-event="guide_opened" data-track-detail="topbar">Kullanım Rehberi</a>
       <a class="nav-link" href="../feed.xml" data-track-event="rss_clicked" data-track-detail="topbar">RSS</a>
       <a class="nav-link" href="https://eced-duyuru.csb.gov.tr/eced-prod/duyurular.xhtml" target="_blank" rel="noopener" data-track-event="portal_clicked" data-track-detail="topbar">Resmi e-ÇED ↗</a>
-      <button id="theme-toggle" class="theme-btn" type="button">Tema</button>
-    </div>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Tema değiştir">Tema</button>
+    </nav>
   </div>
-</nav>
-<div class="wrap narrow">
+</header>
+<main id="main-content" class="wrap narrow">
   <header style="margin-bottom:16px;">
     <div class="card-ctx no-print" style="margin-bottom:8px;">
       <span><a href="../index.html">← Duyurulara dön</a> · <strong>MANİSA / SALİHLİ</strong> · Ek-1 · Gıda</span>
-      <span><code>#61372</code> · 20.11.2026</span>
+      <span class="ctx-right"><code translate="no">#61372</code> · 20.11.2026</span>
     </div>
     <h1>Süt İşleme Tesisi Kapasite Artışı</h1>
     <p class="sub">Gündoğdu Daıry Industry Dış Tic. A. Ş.</p>
@@ -687,7 +1135,7 @@ pre.template-box {
       
       
     </div>
-    <div class="actions no-print" style="border-top:none;padding-top:4px;">
+    <div class="actions no-print" style="border-top:none;padding-top:6px;">
       <a class="btn-primary" href="http://eced.csb.gov.tr/jsp/dosya/dosyaGoster.htm?tempAd=sign1338292098026603613.pdf&amp;orjinalAd=e-imza.pdf&amp;yuklemeTarihi=2026-11-12" target="_blank" rel="noopener" data-track-event="official_pdf_clicked" data-track-fid="61372" data-track-prov="MANİSA" data-track-stage="process_open" data-track-detail="digest">Resmi PDF Dosyası ↗</a>
       <a class="btn-secondary" href="http://eced.csb.gov.tr/jsp/ek1/61372" target="_blank" rel="noopener" data-track-event="portal_clicked" data-track-fid="61372" data-track-prov="MANİSA" data-track-stage="process_open" data-track-detail="digest">e-ÇED Portal Kaydı ↗</a>
       <a class="btn-secondary" href="61372.md" data-track-event="markdown_downloaded" data-track-fid="61372" data-track-prov="MANİSA" data-track-stage="process_open" data-track-detail="digest">Markdown (.md)</a>
@@ -696,20 +1144,20 @@ pre.template-box {
   </header>
 
   <table class="kv">
-    <tr><th>Hazırlayan Kuruluş</th><td>EKOLART Çevre Müh. Hiz. Dan. İnş. Tur. Mak. İml. İth. İhr. San. ve Tic. Ltd. Şti.</td></tr>
-    <tr><th>Sektör / Alt Sektör</th><td>Gıda / Süt İşleme Tesisleri</td></tr>
-    <tr><th>Duyuru ve Yükleme</th><td>Duyuru: <code>20.11.2026</code> · Yükleme: <code>09/10/2026 04:23:58</code></td></tr>
-    <tr><th>PDF Kapsamı</th><td>24.40 MB · 247 sayfa (192 metin / 55 taranmış) · <a href="https://www.openstreetmap.org/?mlat=38.50775&amp;mlon=28.323#map=12/38.50775/28.323" target="_blank" rel="noopener">OpenStreetMap ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=38.50775,28.323" target="_blank" rel="noopener">Google Haritalar ↗</a></td></tr>
+    <tr><th scope="row">Hazırlayan Kuruluş</th><td>EKOLART Çevre Müh. Hiz. Dan. İnş. Tur. Mak. İml. İth. İhr. San. ve Tic. Ltd. Şti.</td></tr>
+    <tr><th scope="row">Sektör / Alt Sektör</th><td>Gıda / Süt İşleme Tesisleri</td></tr>
+    <tr><th scope="row">Duyuru ve Yükleme</th><td>Duyuru: <code translate="no">20.11.2026</code> · Yükleme: <code translate="no">09/10/2026 04:23:58</code></td></tr>
+    <tr><th scope="row">PDF Kapsamı</th><td>24.40&nbsp;MB · 247 sayfa (192 metin / 55 taranmış) · <a href="https://www.openstreetmap.org/?mlat=38.50775&amp;mlon=28.323#map=12/38.50775/28.323" target="_blank" rel="noopener">OpenStreetMap ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=38.50775,28.323" target="_blank" rel="noopener">Google Haritalar ↗</a></td></tr>
   </table>
 
-  <div class="card" style="padding:11px 15px;margin:14px 0;font-size:0.84rem;color:var(--text-secondary);"><span class="badge ok">v1 Arşivlendi</span> &nbsp;SHA-256: <code>00bbd5444ddfafd9…</code> · Yükleme: <code>2026-11-12</code> · <span style="color:var(--muted);">Rapor değiştirilirse sürümler arası fark (v1→v2) otomatik kaydedilir.</span></div>
+  <div class="integrity-strip"><span class="badge ok">v1 Arşivlendi</span><span>SHA-256: <code translate="no">00bbd5444ddfafd9…</code></span><span>Yükleme: <code translate="no">2026-11-12</code></span><span style="color:var(--muted);">Rapor değiştirilirse sürümler arası fark (v1→v2) otomatik kaydedilir.</span></div>
 
   
-  <h2>Bilimsel Ön Değerlendirme <span class="badge">gemini-4-hydrogen</span></h2>
+  <h2>Bilimsel Ön Değerlendirme <span class="badge" translate="no">gemini-4-hydrogen</span></h2>
   <p class="sub">Resmi PDF'ten seçilen 26 sayfa (s.1, s.2, s.3, s.4, s.6, s.7, s.8, s.9, s.10, s.17, s.44, s.45, s.47, s.48, s.55, s.57, s.63, s.65, s.66, s.67, s.92, s.93, s.212, s.213, s.214, s.218) üzerinden üretilmiştir; her bulguyu <code>[s. N]</code> kaynağından doğrulayınız.</p>
-  <section class="card ek1" style="margin-top:10px;">
+  <section class="sheet summary-sheet" style="margin-top:10px;">
     <p style="margin-top:0;"><strong>Özet:</strong> Gündoğdu Dairy Industry Dış Tic. A.Ş. tarafından Manisa ili, Salihli ilçesi, Salihli Organize Sanayi Bölgesi Mahallesi 104 ada 8 ve 13 numaralı bitişik parsellerde mevcut süt işleme tesisinde kapasite artışı planlanmaktadır [s. 2, 7, 10]. 8 numaralı parseldeki 600 ton/gün kapasiteli ÇED Olumlu kararına karşın fiili işlemenin 150,45 ton/gün, 13 numaralı parseldeki 90 ton/gün kapasiteli ÇED Gerekli Değildir kararına karşın fiili işlemenin 3 ton/gün olduğu tesiste, 13 numaralı parsele 600 ton/gün ilave edilerek toplam süt işleme kapasitesinin 1.290 ton/gün düzeyine çıkarılması hedeflenmektedir [s. 7, 8]. Yaklaşık 471,97 milyon TL proje bedelli yatırım, ÇED Yönetmeliği Ek-1 listesi 20. madde kapsamında ÇED sürecine tabi tutulmuştur [s. 2, 9]. İncelenen bölümlerde yeraltı suyu kullanımı ile hidrojeolojik varlıklar arasında doğrudan çelişkiler, çevre izleme planında gürültü ve emisyonlar için bilimsel olarak uygulanamaz izleme metotları ile başka bir ile ait kopyala-yapıştır veri hataları ve 3573 sayılı Kanun kapsamındaki 3 km yarıçaplı denetimin eksikliği gibi önemli bilimsel ve hukuki eksiklikler tespit edilmiştir [s. 44, 57, 63, 67, 92].</p>
-    <details style="margin-top:10px;font-size:0.85rem;color:var(--muted);"><summary style="cursor:pointer;">English summary</summary><p style="margin:6px 0 0;">Gündoğdu Dairy Industry Dış Tic. A.Ş. proposes a dairy processing capacity expansion across adjacent parcels 104/8 and 104/13 within the Salihli Organized Industrial Zone in Manisa Province [s. 2, 7, 10]. Although parcel 8 holds a 600 t/day EIA Positive decision (currently processing 150.45 t/day) and parcel 13 holds a 90 t/day EIA Not Required decision (currently processing 3 t/day), the project adds 600 t/day on parcel 13 to bring combined permitted capacity to 1,290 t/day with an investment cost of 471,967,584 TL under Annex-1 Item 20 [s. 2, 7, 8, 9]. Primary environmental and legal concerns identified in the excerpted sections include a direct internal contradiction regarding groundwater wells and aquifers, scientifically impossible &#x27;visual monitoring&#x27; (&#x27;gözle izleme&#x27;) commitments for noise and air emissions, copy-paste errors referencing Aydın Province and Aydın Municipality, literature-only biodiversity lists, and failure to evaluate olive groves within the statutory 3 km radius under Law No. 3573 [s. 44, 47, 57, 63, 67, 92].</p></details>
+    <details lang="en" style="margin-top:10px;font-size:0.86rem;color:var(--muted);"><summary style="cursor:pointer;">English summary</summary><p style="margin:6px 0 0;font-family:var(--font-serif);">Gündoğdu Dairy Industry Dış Tic. A.Ş. proposes a dairy processing capacity expansion across adjacent parcels 104/8 and 104/13 within the Salihli Organized Industrial Zone in Manisa Province [s. 2, 7, 10]. Although parcel 8 holds a 600 t/day EIA Positive decision (currently processing 150.45 t/day) and parcel 13 holds a 90 t/day EIA Not Required decision (currently processing 3 t/day), the project adds 600 t/day on parcel 13 to bring combined permitted capacity to 1,290 t/day with an investment cost of 471,967,584 TL under Annex-1 Item 20 [s. 2, 7, 8, 9]. Primary environmental and legal concerns identified in the excerpted sections include a direct internal contradiction regarding groundwater wells and aquifers, scientifically impossible &#x27;visual monitoring&#x27; (&#x27;gözle izleme&#x27;) commitments for noise and air emissions, copy-paste errors referencing Aydın Province and Aydın Municipality, literature-only biodiversity lists, and failure to evaluate olive groves within the statutory 3 km radius under Law No. 3573 [s. 44, 47, 57, 63, 67, 92].</p></details>
     <div class="badges" style="margin-top:10px;">
       <span class="badge">Saha: Yalnızca literatür taramasına dayalı</span>
       <span class="badge">Mevsimsellik: İncelenen sayfalarda tespit edilemedi</span>
@@ -717,27 +1165,27 @@ pre.template-box {
     </div>
     <p class="sub" style="margin-top:10px;color:var(--text-secondary);"><strong>Zeytinlik ve Korunan Alanlar:</strong> Dosyada proje alanı içerisinde 3573 sayılı Zeytincilik Kanunu, 6831 sayılı Orman Kanunu, 2873 sayılı Milli Parklar Kanunu, 2863 sayılı Kültür ve Tabiat Varlıklarını Koruma Kanunu kapsamındaki alanlar ile sulak alan ve Özel Çevre Koruma Bölgesi bulunmadığı beyan edilmektedir [s. 63, 65]. Ancak 3573 sayılı Kanun m. 20 kapsamındaki değerlendirme yalnızca proje alanı içi ile sınırlandırılmış olup, tesis dışındaki 3 km&#x27;lik yasal koruma kuşağı incelenmemiştir [s. 63].<br/>Flora ve fauna bölümleri TÜBİVES ve ikincil literatür verilerinden derlenen muhtemel tür listelerine dayanmakta olup, alıntılanan sayfalarda proje sahasına özgü herhangi bir arazi çalışması veya mevsimsel örnekleme belgelenmemiştir [s. 4, 47, 55]. Faunanın gürültü ve insan hareketleri nedeniyle saha dışına kaçacağının varsayılması ve koruma altındaki türlere yönelik önlemlerin yalnızca işletme aşamasında tespite bırakılması bilimsel başlangıç envanteri gerekliliğini karşılamamaktadır [s. 55]. Kümülatif Çevresel Etki Değerlendirme başlığı İçindekiler dizininde yalnızca 91. sayfada yer almakta olup incelenen sayfalarda bölgesel kümülatif değerlendirme bulunmamaktadır [s. 3].</p>
   </section>
-  <h3>Danıştay Ölçütlerine Göre Bilimsel ve Hukuki Bulgular</h3><section class="card"><div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">Ölçüm / İç Tutarlılık</span> <strong>Gürültü ve emisyon için imkansız &#x27;gözle izleme&#x27; metodu ile il/veri kopyala-yapıştır hataları</strong> <span class="pno">[s. 4, s. 44, s. 66, s. 92, s. 218]</span> — Bölüm V.1 Tablo 27 Çevre İzleme Planı&#x27;nda çevresel gürültü ve egzoz emisyonları için izleme metodu &#x27;Günlük / Gözle İzleme&#x27; olarak belirtilmiş olup, ses basıncı düzeyinin ve gaz emisyonlarının gözle izlenmesi bilimsel olarak imkansızdır [s. 92]. Aynı tabloda endüstriyel süt işleme atıksuyu izlemesine yer verilmediği gibi, Manisa ili Salihli ilçesindeki projeden çıkacak belediye atıklarının &#x27;Aydın belediyesi katı atık düzenli depolama sahasına&#x27; gönderileceği yazılmıştır [s. 92]. Benzer biçimde Tablo 8 &#x27;2025 Yılına Ait İlçelere Göre Aydın Nüfusu&#x27; başlığı altında Manisa ilçelerini sıralamakta [s. 4, 44], katı atık hesabı ise 1,09 kg/kişi/gün x 300 kişi çarpımı 327 kg/gün olmasına rağmen 354 kg/gün olarak verilmektedir [s. 66, 218].</div>
+  <h3>Danıştay Ölçütlerine Göre Bilimsel ve Hukuki Bulgular</h3><section class="sheet"><div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">Ölçüm / İç Tutarlılık</span> <strong>Gürültü ve emisyon için imkansız &#x27;gözle izleme&#x27; metodu ile il/veri kopyala-yapıştır hataları</strong> <span class="pno">[s. 4, s. 44, s. 66, s. 92, s. 218]</span> — Bölüm V.1 Tablo 27 Çevre İzleme Planı&#x27;nda çevresel gürültü ve egzoz emisyonları için izleme metodu &#x27;Günlük / Gözle İzleme&#x27; olarak belirtilmiş olup, ses basıncı düzeyinin ve gaz emisyonlarının gözle izlenmesi bilimsel olarak imkansızdır [s. 92]. Aynı tabloda endüstriyel süt işleme atıksuyu izlemesine yer verilmediği gibi, Manisa ili Salihli ilçesindeki projeden çıkacak belediye atıklarının &#x27;Aydın belediyesi katı atık düzenli depolama sahasına&#x27; gönderileceği yazılmıştır [s. 92]. Benzer biçimde Tablo 8 &#x27;2025 Yılına Ait İlçelere Göre Aydın Nüfusu&#x27; başlığı altında Manisa ilçelerini sıralamakta [s. 4, 44], katı atık hesabı ise 1,09 kg/kişi/gün x 300 kişi çarpımı 327 kg/gün olmasına rağmen 354 kg/gün olarak verilmektedir [s. 66, 218].</div>
 <div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">Su / Hidrojeoloji</span> <strong>Yeraltı suyu işletmesi bulunmadığı beyanı ile su kuyusu kullanımı arasındaki doğrudan iç çelişki</strong> <span class="pno">[s. 6, s. 7, s. 8, s. 55, s. 57, s. 65, s. 67]</span> — Bölüm II.c.2 ve II.ğ.3.ç&#x27;de proje alanı ve yakın bölgesinde herhangi bir yeraltı suyu işletmesi, kooperatif, sulama alanı veya yeraltı suyu işletme sahası bulunmadığı beyan edilmiştir [s. 57, 65]. Buna karşın Bölüm III.a.2&#x27;de personelin kullanma suyunun tesisteki su kuyularından temin edildiği ve Yeraltı Suyu Kullanma Belgelerinin bulunduğu belirtilmiştir (belge metinde yanlışlıkla Ek-3.7&#x27;ye atfedilmiş, Ekler dizininde Ek-3.10 olarak listelenmiştir) [s. 6, 67]. Gediz grabeni alüvyon ve çöküntü alanında yer alan tesiste fiili 153,45 ton/gün üretimden 1.290 ton/gün kapasiteye çıkışın yeraltı suyu çekimi, proses atıksuyu ve peynir altı suyu yükü üzerindeki hidrojeolojik etkisi incelenen bölümlerde ortaya konulmamıştır [s. 7, 8, 55, 57, 67].</div>
 <div class="hit"><span class="badge warn">ORTA</span> <span class="badge">3573 Zeytincilik (3 km)</span> <strong>3573 sayılı Zeytincilik Kanunu m. 20 kapsamındaki 3 km koruma kuşağının incelenmemesi</strong> <span class="pno">[s. 6, s. 44, s. 63]</span> — Bölüm II.ğ.1.ı&#x27;da 3573 sayılı Kanun kapsamında kalan alanların yalnızca &#x27;proje alanı içerisinde bulunmadığı&#x27; ifade edilmiştir [s. 63]. Oysa Kanun&#x27;un 20. maddesi tesis sınırından itibaren 3 km yarıçaplı koruma mesafesini esas almakta olup, incelenen sayfalarda Salihli OSB sınırları dışındaki 3 km&#x27;lik çevrede zeytinlik bulunup bulunmadığına dair koordinatlı harita veya Tarım ve Orman İl Müdürlüğü görüşü yer almamaktadır [s. 6, 44, 63].</div>
 <div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Flora / Fauna &amp; Mevsimsellik</span> <strong>Arazi gözlemi ve mevsimsel örnekleme olmaksızın literatüre dayalı tür listeleri sunulması</strong> <span class="pno">[s. 4, s. 47, s. 55]</span> — Tablo 9 ila Tablo 13 arasındaki flora ve fauna listeleri &#x27;Bulunması Muhtemel&#x27; türler başlığıyla TÜBİVES ve literatür kaynaklarından derlenmiş olup, proje etki alanına özgü tek mevsimlik dahi bir arazi envanteri sunulmamıştır [s. 4, 47, 55]. Rapor, korunan bir tür tespit edilirse işletme aşamasında önlem alınacağını ve mevcut türlerin gürültü nedeniyle saha dışına kaçacağını varsayarak önleyici değerlendirme ilkesinden uzaklaşmaktadır [s. 55].</div>
 <div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Proje Parçalama / Eşik Değer</span> <strong>Bitişik parsellerde ardışık karar geçmişi ve fiili üretime kıyasla 8,4 kat kapasite artışı</strong> <span class="pno">[s. 7, s. 8, s. 9]</span> — Aynı gruba ait bitişik 104 ada 8 parsel için 06.10.2025&#x27;te 600 ton/gün ÇED Olumlu kararı verilmesinin ardından, 13 parsel için 15.12.2025&#x27;te Ek-1 eşiği olan 100 ton/gün sınırının hemen altında 90 ton/gün kapasiteli ÇED Gerekli Değildir kararı ve 30.10.2026&#x27;da Çevre İzni Muafiyeti alınmıştır [s. 7, 8]. Mevcut başvuru 2026/4 sayılı Genelge m. 44 gereğince iki parseli 1.290 ton/gün kapasiteyle Ek-1 kapsamına almış olsa da [s. 7, 8, 9], tesisin toplam fiili üretimi henüz 153,45 ton/gün iken hedeflenen 1.290 ton/gün kapasitenin OSB su, atıksu ve atık altyapısı üzerindeki gerçek yükünün teknik incelemesi gerekmektedir [s. 7, 8].</div></section>
-  <h3>Öne Çıkan Sayısal Bulgular</h3><table class="kv"><tr><th>Proje Bedeli</th><td>471.967.584 TL <span class="pno">[s. 2]</span></td></tr>
-<tr><th>Proje Alanı (8 ve 13 Parseller)</th><td>14.927 m2 (8 parsel) + 9.594,56 m2 (13 parsel) = 24.521,56 m2 <span class="pno">[s. 7]</span></td></tr>
-<tr><th>Mevcut Fiili Süt İşleme Miktarı</th><td>150,45 ton/gün (8 parsel) + 3 ton/gün (13 parsel) = 153,45 ton/gün <span class="pno">[s. 7]</span></td></tr>
-<tr><th>Planlanan İlave Kapasite (13 Parsel)</th><td>600 ton/gün (13 parsel toplamı 690 ton/gün) <span class="pno">[s. 8]</span></td></tr>
-<tr><th>Birleşik Toplam Kapasite (8 + 13 Parsel)</th><td>1.290 ton/gün <span class="pno">[s. 8]</span></td></tr>
-<tr><th>Personel Sayısı</th><td>Mevcut 140 kişi, kapasite artışı ile 300 kişi <span class="pno">[s. 8]</span></td></tr>
-<tr><th>En Yakın Yerleşim Yeri</th><td>Yeşilova köyü 2.370 m (Şekil 12 harita üzerinde 2.730 m) <span class="pno">[s. 44]</span></td></tr>
-<tr><th>Deprem ve İklim Verisi</th><td>1. derece deprem bölgesi, yıllık ortalama sıcaklık 16,3 °C <span class="pno">[s. 57]</span></td></tr>
-<tr><th>Hesaplanan Belediye/Evsel Katı Atık</th><td>354 kg/gün (metinde 1,09 kg/kişi/gün x 300 kişi olarak belirtilmiştir) <span class="pno">[s. 66]</span></td></tr></table>
+  <h3>Öne Çıkan Sayısal Bulgular</h3><table class="kv"><tr><th scope="row">Proje Bedeli</th><td>471.967.584 TL <span class="pno">[s. 2]</span></td></tr>
+<tr><th scope="row">Proje Alanı (8 ve 13 Parseller)</th><td>14.927 m2 (8 parsel) + 9.594,56 m2 (13 parsel) = 24.521,56 m2 <span class="pno">[s. 7]</span></td></tr>
+<tr><th scope="row">Mevcut Fiili Süt İşleme Miktarı</th><td>150,45 ton/gün (8 parsel) + 3 ton/gün (13 parsel) = 153,45 ton/gün <span class="pno">[s. 7]</span></td></tr>
+<tr><th scope="row">Planlanan İlave Kapasite (13 Parsel)</th><td>600 ton/gün (13 parsel toplamı 690 ton/gün) <span class="pno">[s. 8]</span></td></tr>
+<tr><th scope="row">Birleşik Toplam Kapasite (8 + 13 Parsel)</th><td>1.290 ton/gün <span class="pno">[s. 8]</span></td></tr>
+<tr><th scope="row">Personel Sayısı</th><td>Mevcut 140 kişi, kapasite artışı ile 300 kişi <span class="pno">[s. 8]</span></td></tr>
+<tr><th scope="row">En Yakın Yerleşim Yeri</th><td>Yeşilova köyü 2.370 m (Şekil 12 harita üzerinde 2.730 m) <span class="pno">[s. 44]</span></td></tr>
+<tr><th scope="row">Deprem ve İklim Verisi</th><td>1. derece deprem bölgesi, yıllık ortalama sıcaklık 16,3 °C <span class="pno">[s. 57]</span></td></tr>
+<tr><th scope="row">Hesaplanan Belediye/Evsel Katı Atık</th><td>354 kg/gün (metinde 1,09 kg/kişi/gün x 300 kişi olarak belirtilmiştir) <span class="pno">[s. 66]</span></td></tr></table>
   
   
-  <h3>Keşif ve Bilirkişi Heyeti İçin Önerilen Uzmanlık Alanları</h3><section class="card"><div class="badges" style="margin-top:0;"><span class="badge info">Çevre Mühendisi</span> <span class="badge info">Hidrojeoloji Mühendisi</span> <span class="badge info">Gıda Mühendisi</span> <span class="badge info">Ziraat Mühendisi</span> <span class="badge info">Biyolog</span> <span class="badge info">Şehir ve Bölge Plancısı</span></div><p class="sub" style="margin-top:8px;">Bilirkişi heyetinin tek sayıda uzmandan oluşması, proje niteliğine uygun tüm disiplinleri içermesi ve plan kararlarıyla ilişkili davalarda Şehir ve Bölge Plancısına yer verilmesi gerekmektedir.</p></section>
-  <div class="section-head-row" style="margin-top:16px;"><h3 style="margin:0;">HKT Tutanakları ve Bilirkişi İçin Taslak Teknik Sorular</h3><button type="button" class="btn-secondary no-print" id="copy-qs-btn">Soruları Kopyala</button></div><section class="card" style="margin-top:8px;"><ul style="margin:0;padding-left:20px;"><li>Tablo 27 Çevre İzleme Planı&#x27;nda çevresel gürültü ve egzoz emisyonu için bilimsel olarak uygulanamaz nitelikteki &#x27;Günlük / Gözle İzleme&#x27; metodunun yazılmasının, belediye atıklarının Manisa/Salihli yerine &#x27;Aydın belediyesi katı atık düzenli depolama sahasına&#x27; gönderileceğinin belirtilmesinin ve Tablo 8&#x27;de &#x27;Aydın Nüfusu&#x27; başlığının kullanılmasının gerekçesi nedir; bu kopyala-yapıştır hataları ÇED Raporu sürecinde nasıl giderilecektir? <span class="pno">[s. 4, s. 44, s. 92]</span></li>
+  <h3>Keşif ve Bilirkişi Heyeti İçin Önerilen Uzmanlık Alanları</h3><section class="sheet"><div class="badges" style="margin-top:0;"><span class="badge info">Çevre Mühendisi</span> <span class="badge info">Hidrojeoloji Mühendisi</span> <span class="badge info">Gıda Mühendisi</span> <span class="badge info">Ziraat Mühendisi</span> <span class="badge info">Biyolog</span> <span class="badge info">Şehir ve Bölge Plancısı</span></div><p class="sub" style="margin-top:8px;">Bilirkişi heyetinin tek sayıda uzmandan oluşması, proje niteliğine uygun tüm disiplinleri içermesi ve plan kararlarıyla ilişkili davalarda Şehir ve Bölge Plancısına yer verilmesi gerekmektedir.</p></section>
+  <div class="section-head-row" style="margin-top:20px;"><h3 style="margin:0;">HKT Tutanakları ve Bilirkişi İçin Taslak Teknik Sorular</h3><div style="display:flex;align-items:center;gap:8px;"><span id="copy-qs-status" class="visually-hidden" aria-live="polite"></span><button type="button" class="btn-secondary no-print" id="copy-qs-btn">Soruları Kopyala</button></div></div><section class="sheet" style="margin-top:8px;"><ul style="margin:0;padding-left:20px;"><li>Tablo 27 Çevre İzleme Planı&#x27;nda çevresel gürültü ve egzoz emisyonu için bilimsel olarak uygulanamaz nitelikteki &#x27;Günlük / Gözle İzleme&#x27; metodunun yazılmasının, belediye atıklarının Manisa/Salihli yerine &#x27;Aydın belediyesi katı atık düzenli depolama sahasına&#x27; gönderileceğinin belirtilmesinin ve Tablo 8&#x27;de &#x27;Aydın Nüfusu&#x27; başlığının kullanılmasının gerekçesi nedir; bu kopyala-yapıştır hataları ÇED Raporu sürecinde nasıl giderilecektir? <span class="pno">[s. 4, s. 44, s. 92]</span></li>
 <li>Bölüm II.c.2 ve II.ğ.3.ç&#x27;de proje alanı ve yakın çevresinde yeraltı suyu işletmesi bulunmadığı beyan edilmesine rağmen Bölüm III.a.2&#x27;de kullanma suyunun tesisteki su kuyularından temin edildiğinin yazılması çelişkisinin nedeni nedir; 1.290 ton/gün toplam süt işleme kapasitesinde çekilecek yeraltı suyu miktarı, DSİ tahsis limitleri ve oluşacak yüksek organik yüklü proses atıksuyu ile peynir altı suyunun OSB arıtma tesisi üzerindeki etkisi nicel olarak ortaya konulacak mıdır? <span class="pno">[s. 8, s. 57, s. 65, s. 67]</span></li>
 <li>3573 sayılı Zeytincilik Kanunu&#x27;nun 20. maddesi kapsamındaki değerlendirme neden yalnızca proje alanı içi ile sınırlandırılmıştır; tesis sınırlarından itibaren 3 km yarıçaplı etki alanında zeytinlik veya tarım arazisi bulunup bulunmadığına ilişkin koordinatlı harita ve Tarım ve Orman İl Müdürlüğü görüşü ÇED Raporuna eklenecek midir? <span class="pno">[s. 6, s. 44, s. 63]</span></li>
-<li>Bitişik 104 ada 8 parselde 600 ton/gün ÇED Olumlu kararı varken 13 parselde 15.12.2025&#x27;te Ek-1 eşiğinin hemen altında (90 ton/gün) ÇED Gerekli Değildir kararı alınması ve mevcut fiili işleme miktarı toplam 153,45 ton/gün iken kapasitenin 1.290 ton/gün düzeyine çıkarılması kapsamında, Salihli OSB içindeki diğer sanayi tesisleriyle birlikte kümülatif su tüketimi, atıksu deşarjı, koku ve trafik yükü nicel olarak modellenecek midir? <span class="pno">[s. 7, s. 8, s. 9]</span></li></ul><textarea id="qs-plain" style="display:none;">1. Tablo 27 Çevre İzleme Planı&#x27;nda çevresel gürültü ve egzoz emisyonu için bilimsel olarak uygulanamaz nitelikteki &#x27;Günlük / Gözle İzleme&#x27; metodunun yazılmasının, belediye atıklarının Manisa/Salihli yerine &#x27;Aydın belediyesi katı atık düzenli depolama sahasına&#x27; gönderileceğinin belirtilmesinin ve Tablo 8&#x27;de &#x27;Aydın Nüfusu&#x27; başlığının kullanılmasının gerekçesi nedir; bu kopyala-yapıştır hataları ÇED Raporu sürecinde nasıl giderilecektir? [s. 4, s. 44, s. 92]
+<li>Bitişik 104 ada 8 parselde 600 ton/gün ÇED Olumlu kararı varken 13 parselde 15.12.2025&#x27;te Ek-1 eşiğinin hemen altında (90 ton/gün) ÇED Gerekli Değildir kararı alınması ve mevcut fiili işleme miktarı toplam 153,45 ton/gün iken kapasitenin 1.290 ton/gün düzeyine çıkarılması kapsamında, Salihli OSB içindeki diğer sanayi tesisleriyle birlikte kümülatif su tüketimi, atıksu deşarjı, koku ve trafik yükü nicel olarak modellenecek midir? <span class="pno">[s. 7, s. 8, s. 9]</span></li></ul><textarea id="qs-plain" style="display:none;" aria-hidden="true">1. Tablo 27 Çevre İzleme Planı&#x27;nda çevresel gürültü ve egzoz emisyonu için bilimsel olarak uygulanamaz nitelikteki &#x27;Günlük / Gözle İzleme&#x27; metodunun yazılmasının, belediye atıklarının Manisa/Salihli yerine &#x27;Aydın belediyesi katı atık düzenli depolama sahasına&#x27; gönderileceğinin belirtilmesinin ve Tablo 8&#x27;de &#x27;Aydın Nüfusu&#x27; başlığının kullanılmasının gerekçesi nedir; bu kopyala-yapıştır hataları ÇED Raporu sürecinde nasıl giderilecektir? [s. 4, s. 44, s. 92]
 2. Bölüm II.c.2 ve II.ğ.3.ç&#x27;de proje alanı ve yakın çevresinde yeraltı suyu işletmesi bulunmadığı beyan edilmesine rağmen Bölüm III.a.2&#x27;de kullanma suyunun tesisteki su kuyularından temin edildiğinin yazılması çelişkisinin nedeni nedir; 1.290 ton/gün toplam süt işleme kapasitesinde çekilecek yeraltı suyu miktarı, DSİ tahsis limitleri ve oluşacak yüksek organik yüklü proses atıksuyu ile peynir altı suyunun OSB arıtma tesisi üzerindeki etkisi nicel olarak ortaya konulacak mıdır? [s. 8, s. 57, s. 65, s. 67]
 3. 3573 sayılı Zeytincilik Kanunu&#x27;nun 20. maddesi kapsamındaki değerlendirme neden yalnızca proje alanı içi ile sınırlandırılmıştır; tesis sınırlarından itibaren 3 km yarıçaplı etki alanında zeytinlik veya tarım arazisi bulunup bulunmadığına ilişkin koordinatlı harita ve Tarım ve Orman İl Müdürlüğü görüşü ÇED Raporuna eklenecek midir? [s. 6, s. 44, s. 63]
 4. Bitişik 104 ada 8 parselde 600 ton/gün ÇED Olumlu kararı varken 13 parselde 15.12.2025&#x27;te Ek-1 eşiğinin hemen altında (90 ton/gün) ÇED Gerekli Değildir kararı alınması ve mevcut fiili işleme miktarı toplam 153,45 ton/gün iken kapasitenin 1.290 ton/gün düzeyine çıkarılması kapsamında, Salihli OSB içindeki diğer sanayi tesisleriyle birlikte kümülatif su tüketimi, atıksu deşarjı, koku ve trafik yükü nicel olarak modellenecek midir? [s. 7, s. 8, s. 9]</textarea></section>
@@ -746,7 +1194,7 @@ pre.template-box {
 
   <h2>Konum Haritası ve 3 km Çevre Taraması</h2>
   <div class="map-box">
-    <div id="digest-map"></div>
+    <div id="digest-map" role="region" aria-label="Proje konum haritası"></div>
     <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (20 nokta, datum: UTM-Z35/ED50, sayfa: s.42, s.43, s.96).</span></div>
   </div>
   
@@ -757,24 +1205,24 @@ pre.template-box {
     <div class="accordion-body"><blockquote>MANİSA ili SALİHLİ,  ilcesinde MANİSA il SALİHLİ,  ilce Salihli OSB Mah., 104 ada 13 parsel (306 Cad. No:11)-8 parsel (304 Cad. No:12) mevkiinde Gündoğdu Daıry Industry Dış Tic. A. Ş. tarafından yapılması planlanan Süt İşleme Tesisi Kapasite Artışı  projesi ile ilgili olarak Bakanlığımıza sunulan ÇED Başvuru Dosyası Çevresel Etki Değerlendirmesi Yönetmeliği&#x27;nin 8. maddesi doğrultusunda incelenmiş ve başvurunun ÇED Genel Formatına uygun hazırlandığı anlaşılmış olup, projeye ilişkin ÇED Süreci başlatılmıştır. Çevresel Etki Değerlendirmesi süreci tamamlanana kadar, süreç ile ilgili her türlü bilgiler ve projeye ilişkin görüş, soru ve öneriler MANİSA Valiliğine (Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü) veya Çevre, Şehircilik ve İklim Değişikliği Bakanlığına gönderilebilir.İlgililere ve kamuoyuna duyurulur.</blockquote></div>
   </details>
   <details class="accordion">
-    <summary>Otomatik Metin Taraması (9 Deterministik Kontrol)</summary>
+    <summary>Otomatik Metin Taraması (11 Deterministik Kontrol)</summary>
     <div class="accordion-body">
-      <table class="kv" style="margin-top:0;"><tr><th>Saha veya arazi çalışması ifadesi</th><td><span class="badge urgent">Tespit edilemedi — PDF kontrolü gerekir</span></td></tr>
-<tr><th>Literatür taraması ifadesi</th><td><span class="badge muted">Tespit edilmedi</span></td></tr>
-<tr><th>Mevsimsel örnekleme ifadesi</th><td><span class="badge urgent">Tespit edilemedi — PDF kontrolü gerekir</span></td></tr>
-<tr><th>Kümülatif etki değerlendirmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
-<tr><th>3573 sayılı Zeytincilik Kanunu veya zeytinlik ifadesi</th><td><span class="badge urgent">Tespit edilemedi — PDF kontrolü gerekir</span></td></tr>
-<tr><th>Yeraltı suyu, akifer veya hidrojeoloji ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
-<tr><th>Endemik tür, IUCN veya Bern Sözleşmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
-<tr><th>Kapasite artışı, ilave ünite veya eşik değer ifadesi</th><td><span class="badge warn">Metinde geçmektedir — parçalama / 2009/7 kontrolü</span></td></tr>
-<tr><th>2009/7 Genelgesi veya yargı kararı sonrası revizyon ifadesi</th><td><span class="badge muted">Tespit edilmedi</span></td></tr>
-<tr><th>Kurum görüşleri (DSİ, İl Tarım, OGM, MAPEG)</th><td><span class="badge urgent">Tespit edilemedi — PDF kontrolü gerekir</span></td></tr>
-<tr><th>Deprem, fay hattı veya jeoteknik stabilite ifadesi</th><td><span class="badge muted">Tespit edilmedi</span></td></tr></table>
+      <table class="kv" style="margin-top:0;"><tr><th scope="row">Saha veya arazi çalışması ifadesi</th><td><span class="badge urgent">Tespit edilemedi — PDF kontrolü gerekir</span></td></tr>
+<tr><th scope="row">Literatür taraması ifadesi</th><td><span class="badge muted">Tespit edilmedi</span></td></tr>
+<tr><th scope="row">Mevsimsel örnekleme ifadesi</th><td><span class="badge urgent">Tespit edilemedi — PDF kontrolü gerekir</span></td></tr>
+<tr><th scope="row">Kümülatif etki değerlendirmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">3573 sayılı Zeytincilik Kanunu veya zeytinlik ifadesi</th><td><span class="badge urgent">Tespit edilemedi — PDF kontrolü gerekir</span></td></tr>
+<tr><th scope="row">Yeraltı suyu, akifer veya hidrojeoloji ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">Endemik tür, IUCN veya Bern Sözleşmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">Kapasite artışı, ilave ünite veya eşik değer ifadesi</th><td><span class="badge warn">Metinde geçmektedir — parçalama / 2009/7 kontrolü</span></td></tr>
+<tr><th scope="row">2009/7 Genelgesi veya yargı kararı sonrası revizyon ifadesi</th><td><span class="badge muted">Tespit edilmedi</span></td></tr>
+<tr><th scope="row">Kurum görüşleri (DSİ, İl Tarım, OGM, MAPEG)</th><td><span class="badge urgent">Tespit edilemedi — PDF kontrolü gerekir</span></td></tr>
+<tr><th scope="row">Deprem, fay hattı veya jeoteknik stabilite ifadesi</th><td><span class="badge muted">Tespit edilmedi</span></td></tr></table>
       <p class="sub">Metin katmanı (OCR) bulunmayan taranmış harita ve kurum görüşü ekleri otomatik taramaya dahil edilmemiştir.</p>
     </div>
   </details>
   <details class="accordion">
-    <summary>Sayfa Kaynaklı Ham Alıntılar (7 Teknik Başlık)</summary>
+    <summary>Sayfa Kaynaklı Ham Alıntılar (8 Teknik Başlık)</summary>
     <div class="accordion-body"><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Koordinatlar, Parsel ve Alan Büyüklüğü <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(54 sayfa: s.2, s.6, s.7, s.8, s.10, s.12, s.13, s.14, s.15, s.16, s.17, s.18, s.19, s.20 (+40 sayfa))</span></h3><div class="hit"><span class="pno">[s. 2]</span> <code>ada 13 parsel</code> — …584 TL PROJE İÇİN SEÇİLEN YERİN AÇIK ADRESİ (İLİ, İLÇESİ, MEVKİİ) Manisa İli, Salihli İlçesi, Salihli OSB Mah., 104 ada 13 parsel (306 Cad. No:11)-8 parsel (304 Cad. No:12) PROJENİN ÇED YÖNETMELİĞİ KAPSAMINDAKİ YERİ (SEKTÖR, ALT SEKTÖR) 29.0…</div>
 <div class="hit"><span class="pno">[s. 6]</span> <code>Koordinat</code> — …RY INDUSTRY DIŞ TİC. A.Ş. Süt İşleme Tesisi Kapasite Artışı vi Ekler Dizini Ek No Proje İçin Seçilen Yerin Koordinatları 1 Tapu ve Arsa Tahsis Belgesi 2 Proje Kapsamında Alınan Belgeler 3 104 Ada 8 Parsel için ÇED Gerekli Değildir…</div>
 <div class="hit"><span class="pno">[s. 6]</span> <code>Ada 8 Parsel</code> — …No Proje İçin Seçilen Yerin Koordinatları 1 Tapu ve Arsa Tahsis Belgesi 2 Proje Kapsamında Alınan Belgeler 3 104 Ada 8 Parsel için ÇED Gerekli Değildir Kararı 3.1 104 Ada 8 Parsel için ÇED Kapsam Dışı yazısı 3.2 104 Ada 8 Parsel için ÇED Ge…</div>
@@ -830,35 +1278,75 @@ pre.template-box {
 <li><span class="pno">[s. 213]</span> ÇEVRESEL VE SOSYAL YÖNETİM PLANI</li></ul></div>
   </details>
 
-  <div class="notice">
-    Bu sayfa, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın kamuya açık <code>eced-duyuru.csb.gov.tr</code> duyuru portalındaki kayıtlar esas alınarak bilgilendirme amacıyla hazırlanmıştır. Alıntıların tamamı 1 tabanlı PDF sayfa numarasıyla (<code>[s. N]</code>) gösterilmektedir. Yasal sürelerin ve hukuki başvuru yollarının yetkili hukukçular tarafından teyit edilmesi gerekir.
-  </div>
-</div>
+  <footer class="notice">
+    Bu sayfa, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın kamuya açık <code translate="no">eced-duyuru.csb.gov.tr</code> duyuru portalındaki kayıtlar esas alınarak bilgilendirme amacıyla hazırlanmıştır. Alıntıların tamamı 1 tabanlı PDF sayfa numarasıyla (<code translate="no">[s. N]</code>) gösterilmektedir. Yasal sürelerin ve hukuki başvuru yollarının yetkili hukukçular tarafından teyit edilmesi gerekir.
+  </footer>
+</main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 
 (() => {
   const root = document.documentElement;
-  const saved = localStorage.getItem('eced_theme');
-  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
-  function isDarkNow() {
-    const cur = root.getAttribute('data-theme');
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    return cur ? cur === 'dark' : prefersDark;
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function systemScheme() {
+    return mql && mql.matches ? 'dark' : 'light';
   }
+  function getStored() {
+    try {
+      const v = localStorage.getItem('eced_theme');
+      return v === 'light' || v === 'dark' ? v : null;
+    } catch {
+      return null;
+    }
+  }
+  function applyScheme(stored) {
+    if (stored === 'light' || stored === 'dark') {
+      root.setAttribute('data-theme', stored);
+      if (meta) meta.setAttribute('content', stored);
+    } else {
+      root.removeAttribute('data-theme');
+      if (meta) meta.setAttribute('content', 'light dark');
+    }
+  }
+  function isDarkNow() {
+    const s = getStored();
+    return (s || systemScheme()) === 'dark';
+  }
+
+  applyScheme(getStored());
   window.__ecedIsDark = isDarkNow;
+
   const btn = document.getElementById('theme-toggle');
   if (!btn) return;
   function syncLabel() {
-    btn.textContent = isDarkNow() ? 'Açık Tema' : 'Koyu Tema';
+    const dark = isDarkNow();
+    btn.textContent = dark ? 'Açık Tema' : 'Koyu Tema';
+    btn.setAttribute('aria-label', dark ? 'Açık temaya geç' : 'Koyu temaya geç');
   }
   syncLabel();
+
   btn.addEventListener('click', () => {
-    const next = isDarkNow() ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem('eced_theme', next);
+    const target = isDarkNow() ? 'light' : 'dark';
+    const nextStored = target === systemScheme() ? null : target;
+    try {
+      if (nextStored) localStorage.setItem('eced_theme', nextStored);
+      else localStorage.removeItem('eced_theme');
+    } catch {}
+    applyScheme(nextStored);
     syncLabel();
-    window.dispatchEvent(new CustomEvent('eced-theme-change', { detail: { dark: next === 'dark' } }));
+    window.dispatchEvent(new CustomEvent('eced-theme-change', { detail: { dark: target === 'dark' } }));
+  });
+
+  if (mql && mql.addEventListener) {
+    mql.addEventListener('change', syncLabel);
+  }
+  window.addEventListener('storage', (ev) => {
+    if (ev.key === 'eced_theme') {
+      applyScheme(getStored());
+      syncLabel();
+    }
   });
 })();
 
@@ -936,16 +1424,19 @@ function createOsmTileLayer() {
     window.__ecedTrack('digest_printed', trackBase);
   });
   const copyBtn = document.getElementById('copy-qs-btn');
+  const copyStatus = document.getElementById('copy-qs-status');
   const qsTxt = document.getElementById('qs-plain');
   if (copyBtn && qsTxt) {
     copyBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(qsTxt.value);
-        copyBtn.textContent = 'Kopyalandı ✓';
+        copyBtn.textContent = 'Kopyalandı';
+        if (copyStatus) copyStatus.textContent = 'Teknik sorular panoya kopyalandı.';
         window.__ecedTrack('copy_action', Object.assign({}, trackBase, { detail: 'hkt_questions' }));
         setTimeout(() => (copyBtn.textContent = 'Soruları Kopyala'), 2200);
       } catch (e) {
         copyBtn.textContent = 'Kopyalanamadı';
+        if (copyStatus) copyStatus.textContent = 'Panoya kopyalama başarısız oldu.';
       }
     });
   }
@@ -956,10 +1447,10 @@ function createOsmTileLayer() {
   if (g.precision === 'exact_pdf') {
     L.circle([g.lat, g.lon], {
       radius: 3000,
-      color: '#d97706',
+      color: '#0F5C6E',
       weight: 1.5,
       dashArray: '6 5',
-      fillColor: '#d97706',
+      fillColor: '#0F5C6E',
       fillOpacity: 0.04
     }).bindTooltip('3 km yasal referans çemberi (3573 m.20)').addTo(map);
     for (const gm of (g.gis_markers || [])) {
@@ -976,17 +1467,17 @@ function createOsmTileLayer() {
   }
   if (g.precision === 'exact_pdf' && g.points.length > 1) {
     const latlngs = g.points.map(p => [p[0], p[1]]);
-    const poly = L.polyline(latlngs, { color: '#175cd3', weight: 3, opacity: 0.85 }).addTo(map);
+    const poly = L.polyline(latlngs, { color: '#0F5C6E', weight: 3, opacity: 0.88 }).addTo(map);
     for (const ll of latlngs.slice(0, 30)) {
-      L.circleMarker(ll, { radius: 4, color: '#ffffff', fillColor: '#d92d20', fillOpacity: 0.9, weight: 1 }).addTo(map);
+      L.circleMarker(ll, { radius: 4, color: '#ffffff', fillColor: '#B91C1C', fillOpacity: 0.92, weight: 1 }).addTo(map);
     }
     map.fitBounds(poly.getBounds().pad(0.25));
   } else {
     L.circleMarker([g.lat, g.lon], {
       radius: g.precision === 'exact_pdf' ? 8 : 11,
       color: '#ffffff',
-      fillColor: g.precision === 'exact_pdf' ? '#d92d20' : '#175cd3',
-      fillOpacity: g.precision === 'exact_pdf' ? 0.9 : 0.45,
+      fillColor: g.precision === 'exact_pdf' ? '#B91C1C' : '#0F5C6E',
+      fillOpacity: g.precision === 'exact_pdf' ? 0.92 : 0.45,
       weight: 2
     }).bindPopup(g.label).addTo(map).openPopup();
   }

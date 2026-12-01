@@ -1,4 +1,4 @@
-"""Static HTML dashboard with calm editorial UI, interactive muted Carto/Leaflet map, revision/2009-7 diff tracking, per-filing digests, Turkish guide, and RSS 2.0 feed."""
+"""Static HTML dashboard with Cadastral Hydrography institutional UI, interactive muted OSM/Leaflet map, statutory clock ledger, revision/2009-7 diff tracking, per-filing digests, Turkish guide, and RSS 2.0 feed."""
 
 from __future__ import annotations
 
@@ -25,219 +25,389 @@ LEGACY_WORKERS_HOST = "eced-watchdog.my-account-c56.workers.dev"
 
 BASE_CSS = """
 :root {
-  --bg: #f8f9fb;
-  --surface: #ffffff;
-  --surface-subtle: #f2f4f7;
-  --border: #e4e7ec;
-  --border-strong: #cfd5df;
-  --text: #101828;
-  --text-secondary: #344054;
-  --muted: #667085;
-  --accent: #175cd3;
-  --accent-soft: #eff8ff;
-  --red: #b42318;
-  --red-soft: #fef3f2;
-  --red-border: #fecdca;
-  --amber: #b54708;
-  --amber-soft: #fffaeb;
-  --amber-border: #fedf89;
-  --green: #067647;
-  --green-soft: #ecfdf3;
-  --green-border: #abefc6;
-  --violet: #5925dc;
-  --violet-soft: #f4f3ff;
-  --violet-border: #d9d6fe;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
-  --radius: 10px;
+  color-scheme: light dark;
+  --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --shell: #14293A;
+  --shell-hover: #1D384E;
+  --shell-ink: #F4F7F8;
+  --shell-muted: #A6BCCB;
+  --shell-accent: #4CC0D4;
+
+  --bg: #F3F5F6;
+  --surface: #FFFFFF;
+  --surface-subtle: #EAEFF1;
+  --border: #D5DDE2;
+  --border-strong: #AEB9C2;
+  --text: #131B22;
+  --text-secondary: #3B4954;
+  --muted: #596875;
+
+  --accent: #0F5C6E;
+  --accent-deep: #0B4452;
+  --accent-soft: #E8F3F5;
+  --accent-border: #B3D4DC;
+
+  --red: #B91C1C;
+  --red-soft: #FDF2F2;
+  --red-border: #F2B8B5;
+
+  --amber: #924D07;
+  --amber-soft: #FEF7EC;
+  --amber-border: #E9C78F;
+
+  --green: #146340;
+  --green-soft: #ECF7F1;
+  --green-border: #A7D9BF;
+
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  accent-color: var(--accent);
+  scrollbar-color: var(--border-strong) var(--bg);
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f131a;
-    --surface: #161b24;
-    --surface-subtle: #1d2430;
-    --border: #273040;
-    --border-strong: #39465c;
-    --text: #eaedf2;
-    --text-secondary: #c5cdd9;
-    --muted: #8a95a6;
-    --accent: #6cb0ff;
-    --accent-soft: rgba(108, 176, 255, 0.14);
-    --red: #ff857a;
-    --red-soft: rgba(248, 81, 73, 0.13);
-    --red-border: rgba(248, 81, 73, 0.36);
-    --amber: #f0b849;
-    --amber-soft: rgba(210, 153, 34, 0.13);
-    --amber-border: rgba(210, 153, 34, 0.36);
-    --green: #4cc38a;
-    --green-soft: rgba(63, 185, 80, 0.13);
-    --green-border: rgba(63, 185, 80, 0.36);
-    --violet: #bda3ff;
-    --violet-soft: rgba(158, 119, 237, 0.15);
-    --violet-border: rgba(158, 119, 237, 0.38);
-    --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    --shell: #0A131A;
+    --shell-hover: #142430;
+    --shell-ink: #E6EDF2;
+    --shell-muted: #8CA3B3;
+    --shell-accent: #4CC0D4;
+
+    --bg: #0E171F;
+    --surface: #14212B;
+    --surface-subtle: #1B2B38;
+    --border: #273A4A;
+    --border-strong: #3B5368;
+    --text: #E6EDF2;
+    --text-secondary: #B4C2CD;
+    --muted: #8496A4;
+
+    --accent: #4CC0D4;
+    --accent-deep: #72D0E0;
+    --accent-soft: rgba(76, 192, 212, 0.14);
+    --accent-border: rgba(76, 192, 212, 0.34);
+
+    --red: #F87171;
+    --red-soft: rgba(248, 113, 113, 0.13);
+    --red-border: rgba(248, 113, 113, 0.36);
+
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, 0.12);
+    --amber-border: rgba(251, 191, 36, 0.36);
+
+    --green: #4ADE80;
+    --green-soft: rgba(74, 222, 128, 0.12);
+    --green-border: rgba(74, 222, 128, 0.34);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0f131a;
-  --surface: #161b24;
-  --surface-subtle: #1d2430;
-  --border: #273040;
-  --border-strong: #39465c;
-  --text: #eaedf2;
-  --text-secondary: #c5cdd9;
-  --muted: #8a95a6;
-  --accent: #6cb0ff;
-  --accent-soft: rgba(108, 176, 255, 0.14);
-  --red: #ff857a;
-  --red-soft: rgba(248, 81, 73, 0.13);
-  --red-border: rgba(248, 81, 73, 0.36);
-  --amber: #f0b849;
-  --amber-soft: rgba(210, 153, 34, 0.13);
-  --amber-border: rgba(210, 153, 34, 0.36);
-  --green: #4cc38a;
-  --green-soft: rgba(63, 185, 80, 0.13);
-  --green-border: rgba(63, 185, 80, 0.36);
-  --violet: #bda3ff;
-  --violet-soft: rgba(158, 119, 237, 0.15);
-  --violet-border: rgba(158, 119, 237, 0.38);
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
+  --shell: #0A131A;
+  --shell-hover: #142430;
+  --shell-ink: #E6EDF2;
+  --shell-muted: #8CA3B3;
+  --shell-accent: #4CC0D4;
+
+  --bg: #0E171F;
+  --surface: #14212B;
+  --surface-subtle: #1B2B38;
+  --border: #273A4A;
+  --border-strong: #3B5368;
+  --text: #E6EDF2;
+  --text-secondary: #B4C2CD;
+  --muted: #8496A4;
+
+  --accent: #4CC0D4;
+  --accent-deep: #72D0E0;
+  --accent-soft: rgba(76, 192, 212, 0.14);
+  --accent-border: rgba(76, 192, 212, 0.34);
+
+  --red: #F87171;
+  --red-soft: rgba(248, 113, 113, 0.13);
+  --red-border: rgba(248, 113, 113, 0.36);
+
+  --amber: #FBBF24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
+  --amber-border: rgba(251, 191, 36, 0.36);
+
+  --green: #4ADE80;
+  --green-soft: rgba(74, 222, 128, 0.12);
+  --green-border: rgba(74, 222, 128, 0.34);
 }
-* { box-sizing: border-box; }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
   background: var(--bg);
   color: var(--text);
-  line-height: 1.6;
-  font-size: 15px;
+  line-height: 1.58;
+  font-size: 0.9375rem;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  touch-action: manipulation;
+}
+a:hover { text-decoration: underline; color: var(--accent-deep); }
+button, input, select { font-family: inherit; touch-action: manipulation; }
 
-/* Unified Sticky Topbar */
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Visually hidden & accessible skip link */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+.skip-link:focus-visible {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  z-index: 2000;
+  padding: 8px 14px;
+  background: var(--shell);
+  color: var(--shell-ink);
+  border: 2px solid var(--shell-accent);
+  border-radius: var(--radius-xs);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Committed Aegean-Slate Shell Topbar */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 900;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background: var(--shell);
+  color: var(--shell-ink);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 0 rgba(19, 27, 34, 0.12);
+}
+.topbar :where(a, button):focus-visible {
+  outline: 2px solid var(--shell-accent);
+  outline-offset: 2px;
 }
 .topbar-inner {
-  max-width: 1120px;
+  max-width: 1200px;
+  min-block-size: 52px;
   margin: 0 auto;
-  padding: 10px 20px;
+  padding: 6px 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px 16px;
 }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: var(--text);
+  gap: 9px;
+  color: var(--shell-ink);
   font-weight: 700;
-  font-size: 0.96rem;
-  letter-spacing: -0.01em;
+  font-size: 0.97rem;
+  letter-spacing: -0.015em;
+  text-decoration: none;
 }
-.brand:hover { text-decoration: none; color: var(--accent); }
+.brand:hover { text-decoration: none; color: #ffffff; }
 .brand-scope {
-  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 600;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 2px 7px;
-  border-radius: 999px;
+  color: var(--shell-accent);
+  border: 1px solid rgba(76, 192, 212, 0.42);
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  letter-spacing: 0.02em;
 }
 .nav-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 .nav-link {
-  padding: 5px 10px;
-  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  padding: 6px 11px;
+  border-radius: var(--radius-xs);
+  border-bottom: 2px solid transparent;
   font-size: 0.84rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--shell-muted);
+  transition: color 0.12s, background-color 0.12s;
 }
-.nav-link:hover { background: var(--surface-subtle); text-decoration: none; color: var(--text); }
-.nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.nav-link:hover {
+  background: var(--shell-hover);
+  color: var(--shell-ink);
+  text-decoration: none;
+}
+.nav-link.active {
+  color: var(--shell-ink);
+  font-weight: 600;
+  border-bottom-color: var(--shell-accent);
+}
 .theme-btn {
-  margin-left: 4px;
+  margin-left: 8px;
+  min-block-size: 32px;
   padding: 5px 10px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   background: transparent;
-  color: var(--muted);
+  color: var(--shell-muted);
   cursor: pointer;
-  font-size: 0.79rem;
+  font-size: 0.78rem;
   font-weight: 500;
+  transition: color 0.12s, border-color 0.12s, background-color 0.12s;
 }
-.theme-btn:hover { border-color: var(--border-strong); color: var(--text); }
+.theme-btn:hover {
+  border-color: var(--shell-accent);
+  color: var(--shell-ink);
+  background: var(--shell-hover);
+}
 
-/* Layout */
-.wrap { max-width: 1120px; margin: 0 auto; padding: 22px 20px 72px; }
-.wrap.narrow { max-width: 900px; }
-h1 { margin: 0 0 6px; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.02em; }
-h2 { margin: 28px 0 10px; font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.01em; }
-h3 { margin: 16px 0 8px; font-size: 0.96rem; line-height: 1.35; }
-.sub { color: var(--muted); font-size: 0.91rem; margin: 0; }
+/* Page Containers & Headings */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 20px 20px 68px; }
+.wrap.narrow { max-width: 920px; }
+h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.32rem, 1.15rem + 0.65vw, 1.56rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h2 {
+  margin: 32px 0 10px;
+  padding-top: 12px;
+  border-top: 2px solid var(--text);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  scroll-margin-top: 68px;
+}
+h3 {
+  margin: 20px 0 8px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.35;
+  scroll-margin-top: 68px;
+}
+.sub { color: var(--muted); font-size: 0.89rem; margin: 0; }
+.prose p, .guide-prose > p, .guide-prose li {
+  font-family: var(--font-serif);
+  font-size: 1.01rem;
+  line-height: 1.68;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+.guide-prose > p { margin: 0 0 12px; }
+.guide-prose ul { margin: 8px 0 16px; padding-left: 22px; }
+.guide-prose li { margin-bottom: 7px; }
 
-/* Compact Masthead */
+/* Masthead */
 .masthead {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px 20px;
-  margin-bottom: 16px;
+  gap: 10px 20px;
+  margin-bottom: 14px;
 }
-.masthead-left { max-width: 720px; }
+.masthead-left { max-width: 760px; }
 .masthead-right {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
-.kpi-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 18px;
-  padding: 10px 16px;
+
+/* Flat Ruled Telemetry Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   margin-bottom: 14px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font-size: 0.84rem;
-  color: var(--muted);
-  box-shadow: var(--shadow);
+  border-top: 2px solid var(--text);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
 }
-.kpi-item { display: inline-flex; align-items: baseline; gap: 5px; }
-.kpi-item strong {
+.kpi-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 10px;
+  border-right: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+.kpi-cell:last-child { border-right: none; }
+.kpi-cell strong {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--text);
-  font-size: 0.96rem;
   font-variant-numeric: tabular-nums;
 }
-.kpi-item.accent strong { color: var(--accent); }
-.kpi-item.rev strong { color: var(--violet); }
-.kpi-sep { color: var(--border-strong); user-select: none; }
+.kpi-cell.urgent strong { color: var(--red); }
+.kpi-cell.accent strong { color: var(--accent); }
+.kpi-cell.rev strong { color: var(--amber); }
 
-/* Map Card */
+/* Flat Map Frame */
 .map-box {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-xs);
   overflow: hidden;
   margin-bottom: 14px;
-  box-shadow: var(--shadow);
 }
 .map-bar {
   display: flex;
@@ -245,27 +415,26 @@ h3 { margin: 16px 0 8px; font-size: 0.96rem; line-height: 1.35; }
   align-items: center;
   justify-content: space-between;
   gap: 8px 14px;
-  padding: 9px 14px;
-  background: var(--surface);
+  padding: 8px 14px;
+  background: var(--surface-subtle);
   border-bottom: 1px solid var(--border);
   font-size: 0.8rem;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 .map-box.collapsed .map-bar { border-bottom: none; }
 .map-box.collapsed #map { display: none; }
-.map-legend-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-#map { width: 100%; height: 320px; background: var(--surface-subtle); }
+.map-legend-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+#map { width: 100%; height: 300px; background: var(--surface-subtle); }
 #digest-map { width: 100%; height: 300px; background: var(--surface-subtle); }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
 
-/* Streamlined Controls */
+/* Filter & Search Toolbar */
 .controls-panel {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px 14px;
-  margin-bottom: 14px;
-  box-shadow: var(--shadow);
+  border-radius: var(--radius-xs);
+  padding: 11px 14px;
+  margin-bottom: 12px;
 }
 .controls-row {
   display: flex;
@@ -281,121 +450,234 @@ h3 { margin: 16px 0 8px; font-size: 0.96rem; line-height: 1.35; }
 .advanced-row { display: none; }
 .advanced-row.open { display: flex; }
 input[type="search"], select.filter-select {
-  padding: 7px 11px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: var(--bg);
+  min-block-size: 36px;
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
   color: var(--text);
-  font-size: 0.87rem;
+  font-size: 0.875rem;
 }
-input[type="search"]:focus, select.filter-select:focus {
-  outline: 2px solid var(--accent-soft);
+input[type="search"]::placeholder { color: var(--muted); }
+input[type="search"]:focus-visible, select.filter-select:focus-visible {
   border-color: var(--accent);
 }
-input[type="search"] { flex: 1 1 240px; }
-select.filter-select { min-width: 155px; }
-button.pill {
+input[type="search"] { flex: 1 1 250px; min-width: 0; }
+select.filter-select { min-width: 160px; }
+
+/* Segmented Rectangular Filter Controls */
+.seg-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background: var(--surface-subtle);
+}
+button.seg-btn {
+  min-block-size: 32px;
   padding: 5px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
+  border: none;
+  border-right: 1px solid var(--border);
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 600;
+  transition: background-color 0.12s, color 0.12s;
 }
-button.pill:hover { background: var(--surface-subtle); color: var(--text); }
-button.pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; }
-button.pill.rev-pill.active { background: var(--violet); border-color: var(--violet); }
-.ctrl-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+button.seg-btn:last-child { border-right: none; }
+button.seg-btn:hover { background: var(--surface); color: var(--text); }
+button.seg-btn.active {
+  background: var(--shell);
+  color: var(--shell-ink);
+}
+button.seg-btn.rev-seg.active {
+  background: var(--amber);
+  color: #ffffff;
+}
+.ctrl-right { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 button.ghost-btn {
-  padding: 5px 9px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--muted);
+  min-block-size: 32px;
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
   cursor: pointer;
   font-size: 0.79rem;
-  font-weight: 500;
+  font-weight: 600;
+  transition: border-color 0.12s, color 0.12s, background-color 0.12s;
 }
-button.ghost-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-subtle); }
+button.ghost-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+}
 
-/* Calm Two-Tier Cards */
+/* High-Density Statutory Clock Ledger */
 .list-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 10px;
-  font-size: 0.83rem;
+  margin-bottom: 8px;
+  font-size: 0.8125rem;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
-.cards { display: flex; flex-direction: column; gap: 10px; }
-.card {
+.docket-ledger {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 15px 18px;
-  box-shadow: var(--shadow);
-  transition: border-color 0.12s;
+  border-radius: var(--radius-xs);
 }
-.card:hover { border-color: var(--border-strong); }
-.card.urgent-edge { border-left: 3px solid var(--red); }
-.card.ek1 { border-left: 3px solid var(--accent); }
-.card.has-rev { border-left: 3px solid var(--violet); }
-.card.urgent-edge.has-rev { border-left: 3px solid var(--red); }
+.docket-row {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.12s;
+}
+.docket-row:last-child { border-bottom: none; }
+.docket-row:hover { background: var(--bg); }
+.docket-row.row-highlight {
+  background: var(--accent-soft);
+}
 
-/* Tier 1: Quiet Metadata Context Row (zero boxes!) */
+/* Left Statutory Countdown Column */
+.clock-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px 12px;
+  border-right: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.clock-cell.urgent {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.clock-cell.warn {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+.clock-cell.active-ok {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.clock-cell.open-proc {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.clock-cell.expired {
+  background: var(--surface-subtle);
+  color: var(--muted);
+}
+.clock-num {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.clock-code {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+.clock-date {
+  font-size: 0.72rem;
+  opacity: 0.85;
+  line-height: 1.2;
+}
+.clock-bar {
+  margin-top: 4px;
+  width: 100%;
+  height: 3px;
+  background: rgba(19, 27, 34, 0.12);
+  overflow: hidden;
+}
+:root[data-theme="dark"] .clock-bar { background: rgba(230, 237, 242, 0.14); }
+.clock-bar-fill {
+  height: 100%;
+  background: currentColor;
+}
+
+/* Right Filing Body Column */
+.row-body {
+  padding: 11px 16px;
+  min-width: 0;
+}
 .card-ctx {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: 4px 12px;
-  font-size: 0.79rem;
+  font-size: 0.78rem;
   color: var(--muted);
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
-.ctx-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.ctx-loc { color: var(--text-secondary); font-weight: 600; }
-.ctx-ek1 { color: var(--accent); font-weight: 600; }
-.ctx-geo { color: var(--green); font-weight: 500; }
-.ctx-sep { color: var(--border-strong); }
-.ctx-right { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ctx-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.ctx-loc { color: var(--text); font-weight: 600; }
+.ctx-ek1 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.ctx-geo { color: var(--green); font-weight: 600; }
+.ctx-sep { color: var(--border-strong); user-select: none; }
+.ctx-right {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 
-.title { font-weight: 650; font-size: 1.01rem; line-height: 1.38; color: var(--text); margin: 0; }
+.title {
+  font-weight: 600;
+  font-size: 0.97rem;
+  line-height: 1.36;
+  letter-spacing: -0.005em;
+  color: var(--text);
+  margin: 0;
+}
 .title a { color: var(--text); }
-.title a:hover { color: var(--accent); text-decoration: none; }
-.owner-line { font-size: 0.82rem; color: var(--muted); margin: 3px 0 0; }
+.title a:hover { color: var(--accent); text-decoration: underline; }
+.owner-line { font-size: 0.8125rem; color: var(--muted); margin: 2px 0 0; }
 
-/* Tier 2: Signal Pills (Status, Clock, Findings, Revision ONLY) */
-.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+/* Sharp Structural Signal Tags */
+.badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-size: 0.74rem;
-  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  font-size: 0.73rem;
+  font-weight: 600;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   color: var(--text-secondary);
 }
-.badge.urgent { background: var(--red-soft); border-color: var(--red-border); color: var(--red); font-weight: 600; }
-.badge.warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); font-weight: 600; }
-.badge.ok { background: var(--green-soft); border-color: var(--green-border); color: var(--green); font-weight: 600; }
-.badge.info { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
-.badge.rev { background: var(--violet-soft); border-color: var(--violet-border); color: var(--violet); font-weight: 600; }
-.badge.muted { color: var(--muted); }
+.badge.urgent { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
+.badge.warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+.badge.ok { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+.badge.info { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+.badge.rev { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+.badge.muted { color: var(--muted); font-weight: 500; }
 
-/* Calm 2-line Clamped Summary */
 .summary-clamp {
-  margin: 9px 0 0;
-  font-size: 0.87rem;
+  margin: 7px 0 0;
+  font-size: 0.855rem;
   color: var(--text-secondary);
-  line-height: 1.52;
+  line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -404,55 +686,86 @@ button.ghost-btn:hover { color: var(--text); border-color: var(--border-strong);
 .summary-clamp.muted { color: var(--muted); }
 
 .rev-inline {
-  margin-top: 8px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  background: var(--violet-soft);
-  border: 1px solid var(--violet-border);
-  font-size: 0.8rem;
+  margin-top: 7px;
+  padding: 5px 9px;
+  border-radius: var(--radius-xs);
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  font-size: 0.79rem;
   color: var(--text-secondary);
 }
-.rev-inline strong { color: var(--violet); }
+.rev-inline strong { color: var(--amber); }
 
-/* Quiet Action Row */
+/* Quiet Inline Action Row */
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
-  font-size: 0.82rem;
-  margin-top: 10px;
-  padding-top: 9px;
+  gap: 8px 14px;
+  font-size: 0.8rem;
+  margin-top: 8px;
+  padding-top: 7px;
   border-top: 1px solid var(--border);
 }
 .btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 12px;
-  border-radius: 7px;
+  min-block-size: 30px;
+  padding: 4px 11px;
+  border-radius: var(--radius-xs);
   background: var(--accent);
   color: #ffffff;
   font-weight: 600;
-  font-size: 0.81rem;
+  font-size: 0.79rem;
+  border: 1px solid var(--accent);
+  transition: background-color 0.12s, border-color 0.12s;
 }
-.btn-primary:hover { text-decoration: none; filter: brightness(1.06); }
+:root[data-theme="dark"] .btn-primary { color: #0A131A; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primary { color: #0A131A; }
+}
+.btn-primary:hover {
+  text-decoration: none;
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: #ffffff;
+}
+:root[data-theme="dark"] .btn-primary:hover { color: #0A131A; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primary:hover { color: #0A131A; }
+}
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 11px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: var(--surface-subtle);
-  color: var(--text-secondary);
-  font-weight: 500;
-  font-size: 0.81rem;
+  min-block-size: 30px;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.79rem;
   cursor: pointer;
+  transition: border-color 0.12s, background-color 0.12s;
 }
-.btn-secondary:hover { text-decoration: none; border-color: var(--border-strong); color: var(--text); }
-.quiet-link { color: var(--muted); font-weight: 500; }
-.quiet-link:hover { color: var(--accent); }
+.btn-secondary:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+.quiet-link {
+  color: var(--muted);
+  font-weight: 500;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.quiet-link:hover { color: var(--accent); text-decoration: underline; }
 
 /* Pagination Bar */
 .pager {
@@ -461,15 +774,16 @@ button.ghost-btn:hover { color: var(--text); border-color: var(--border-strong);
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 .pager button {
-  padding: 8px 18px;
-  border-radius: 8px;
+  min-block-size: 36px;
+  padding: 7px 16px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--text);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -481,15 +795,40 @@ button.ghost-btn:hover { color: var(--text); border-color: var(--border-strong);
   font-weight: 500;
 }
 
-/* Digest & Guide Tables, Accordions, Callouts */
+/* Digest & Guide Flat Panels, Tables, Accordions */
+.sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 14px 16px;
+  margin: 10px 0;
+}
+.sheet.summary-sheet p:first-child {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.66;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+.integrity-strip {
+  padding: 9px 14px;
+  margin: 14px 0;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
 table.kv {
   width: 100%;
   border-collapse: collapse;
   margin: 12px 0;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   background: var(--surface);
-  border-radius: var(--radius);
-  overflow: hidden;
   border: 1px solid var(--border);
 }
 table.kv th, table.kv td {
@@ -499,7 +838,13 @@ table.kv th, table.kv td {
   vertical-align: top;
 }
 table.kv tr:last-child th, table.kv tr:last-child td { border-bottom: none; }
-table.kv th { width: 240px; background: var(--surface-subtle); color: var(--text); font-weight: 600; }
+table.kv th {
+  width: 240px;
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-weight: 600;
+  text-wrap: balance;
+}
 table.data-tbl {
   width: 100%;
   border-collapse: collapse;
@@ -507,8 +852,7 @@ table.data-tbl {
   font-size: 0.84rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
+  font-variant-numeric: tabular-nums;
 }
 table.data-tbl th, table.data-tbl td {
   border-bottom: 1px solid var(--border);
@@ -516,45 +860,64 @@ table.data-tbl th, table.data-tbl td {
   text-align: left;
   vertical-align: top;
 }
-table.data-tbl th { background: var(--surface-subtle); font-weight: 600; color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; }
+table.data-tbl th {
+  background: var(--surface-subtle);
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+}
 table.data-tbl tr:last-child td { border-bottom: none; }
 code {
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   padding: 1px 5px;
-  border-radius: 5px;
+  border-radius: var(--radius-xs);
   font-size: 0.84em;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pno {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 blockquote {
   margin: 10px 0;
   padding: 12px 16px;
-  border-left: 3px solid var(--accent);
+  border: 1px solid var(--border);
   background: var(--surface-subtle);
-  border-radius: 0 8px 8px 0;
+  border-radius: var(--radius-xs);
   font-size: 0.89rem;
   color: var(--text-secondary);
 }
 .callout {
-  padding: 14px 16px;
-  border-radius: var(--radius);
+  padding: 13px 16px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border);
   background: var(--surface);
-  margin: 14px 0;
+  margin: 12px 0;
 }
-.callout.rev { background: var(--violet-soft); border-color: var(--violet-border); }
+.callout.rev { background: var(--amber-soft); border-color: var(--amber-border); }
+.callout.urgent { background: var(--red-soft); border-color: var(--red-border); }
 details.accordion {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  margin: 10px 0;
+  border-radius: var(--radius-xs);
+  margin: 8px 0;
   overflow: hidden;
 }
 details.accordion summary {
-  padding: 12px 16px;
+  padding: 11px 15px;
   cursor: pointer;
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.91rem;
   color: var(--text);
   list-style: none;
   display: flex;
@@ -565,12 +928,16 @@ details.accordion summary {
 details.accordion summary::-webkit-details-marker { display: none; }
 details.accordion summary::after {
   content: "+";
-  font-size: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
   color: var(--muted);
-  font-weight: 400;
+  font-weight: 600;
 }
 details.accordion[open] summary::after { content: "−"; }
-details.accordion[open] summary { border-bottom: 1px solid var(--border); background: var(--surface-subtle); }
+details.accordion[open] summary {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
 .accordion-body { padding: 14px 16px; }
 .timeline {
   list-style: none;
@@ -591,52 +958,33 @@ details.accordion[open] summary { border-bottom: 1px solid var(--border); backgr
   border: 2px solid var(--surface);
 }
 .hit { margin: 8px 0; font-size: 0.87rem; line-height: 1.55; }
-.pno { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
 .notice {
   margin-top: 32px;
   padding: 13px 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
   background: var(--surface-subtle);
   font-size: 0.82rem;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
-.toc-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 20px; }
-.toc-pills a {
-  padding: 5px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
+.guide-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.guide-toc a {
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--text-secondary);
   font-size: 0.81rem;
-  font-weight: 500;
+  font-weight: 600;
 }
-.toc-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-.step-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 12px;
-  margin: 14px 0 22px;
-}
-.step-num {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 5px;
-}
-pre.template-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 18px;
-  overflow-x: auto;
-  font-size: 0.84rem;
-  line-height: 1.55;
-  white-space: pre-wrap;
-}
+.guide-toc a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .section-head-row {
   display: flex;
   flex-wrap: wrap;
@@ -644,57 +992,190 @@ pre.template-box {
   justify-content: space-between;
   gap: 10px;
 }
-.leaflet-popup-content { color: #101828; font-size: 0.84rem; line-height: 1.45; }
-/* Calm muted editorial map styling on free OSM tiles (markers on overlay-pane stay full color) */
+
+/* Leaflet Map Presentation */
+.leaflet-popup-content {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+.leaflet-popup-content a { color: var(--accent); }
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 2px;
+  box-shadow: 0 4px 12px rgba(19, 27, 34, 0.22);
+}
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+.leaflet-container a.leaflet-popup-close-button:hover { color: var(--text); }
+.leaflet-bar {
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background-color: var(--surface);
+  color: var(--text);
+  border-bottom-color: var(--border);
+}
+.leaflet-bar a:hover { background-color: var(--surface-subtle); }
+.leaflet-control-attribution {
+  background: var(--surface) !important;
+  color: var(--muted) !important;
+}
+.leaflet-control-attribution a { color: var(--accent) !important; }
 .leaflet-tile-pane {
-  filter: saturate(0.32) contrast(0.96) brightness(1.03);
+  filter: saturate(0.42) contrast(0.96) brightness(1.02);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .leaflet-tile-pane {
-    filter: invert(1) hue-rotate(180deg) saturate(0.32) brightness(0.88) contrast(0.94);
+    filter: invert(1) hue-rotate(180deg) saturate(0.36) brightness(0.86) contrast(0.95);
   }
 }
 :root[data-theme="dark"] .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(180deg) saturate(0.32) brightness(0.88) contrast(0.94);
+  filter: invert(1) hue-rotate(180deg) saturate(0.36) brightness(0.86) contrast(0.95);
 }
-@media (max-width: 700px) {
-  table.kv th { width: 140px; }
-  #map { height: 270px; }
-  .topbar-inner { padding: 9px 14px; }
-  .wrap { padding: 16px 14px 54px; }
+
+/* Responsive Field Breakpoint */
+@media (max-width: 960px) {
+  .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kpi-cell { border-bottom: 1px solid var(--border); }
+  .kpi-cell:nth-child(3n) { border-right: none; }
+  .kpi-cell:nth-last-child(-n+3) { border-bottom: none; }
 }
+@media (max-width: 720px) {
+  .topbar-inner { padding: 6px 14px; }
+  .wrap { padding: 14px 14px 54px; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-cell { justify-content: flex-start; text-align: left; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .kpi-cell:nth-child(3n) { border-right: 1px solid var(--border); }
+  .kpi-cell:nth-child(2n) { border-right: none; }
+  .kpi-cell:nth-last-child(-n+2) { border-bottom: none; }
+  .docket-row { grid-template-columns: 1fr; }
+  .clock-cell {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+  }
+  .clock-bar { display: none; }
+  .row-body { padding: 10px 12px; }
+  table.kv th { width: 132px; }
+  #map { height: 240px; }
+}
+@media (pointer: coarse) {
+  .nav-link, button.seg-btn, button.ghost-btn, .btn-primary, .btn-secondary {
+    min-block-size: 40px;
+  }
+}
+
+/* Courtroom-Ready Print Stylesheet */
 @media print {
-  .topbar, .no-print, #digest-map, .map-box { display: none !important; }
-  body { background: #ffffff; color: #000000; font-size: 11pt; }
-  .card, table.kv, table.data-tbl, details.accordion { box-shadow: none; break-inside: avoid; }
-  details.accordion { border: 1px solid #ccc; }
-  a { color: #000000; text-decoration: underline; }
+  .topbar, .no-print, #digest-map, .map-box, .skip-link { display: none !important; }
+  :root, :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-subtle: #f5f6f7;
+    --border: #9aa3ab;
+    --border-strong: #6b757d;
+    --text: #111315;
+    --text-secondary: #222629;
+    --muted: #4b5563;
+    --accent: #111315;
+    --red: #111315;
+    --amber: #111315;
+    --green: #111315;
+    --red-soft: #ffffff;
+    --amber-soft: #ffffff;
+    --green-soft: #ffffff;
+    --accent-soft: #ffffff;
+  }
+  body { background: #ffffff; color: #111315; font-size: 10.5pt; line-height: 1.5; }
+  .wrap { max-width: none; padding: 0; }
+  h2 { border-top: 1.5pt solid #111315; page-break-after: avoid; }
+  .sheet, .callout, table.kv, table.data-tbl, details.accordion, .notice, .integrity-strip {
+    box-shadow: none;
+    break-inside: avoid;
+    border: 1pt solid #8a96a0;
+  }
+  a { color: #111315; text-decoration: underline; }
 }
 """
 
 THEME_JS = """
 (() => {
   const root = document.documentElement;
-  const saved = localStorage.getItem('eced_theme');
-  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
-  function isDarkNow() {
-    const cur = root.getAttribute('data-theme');
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    return cur ? cur === 'dark' : prefersDark;
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function systemScheme() {
+    return mql && mql.matches ? 'dark' : 'light';
   }
+  function getStored() {
+    try {
+      const v = localStorage.getItem('eced_theme');
+      return v === 'light' || v === 'dark' ? v : null;
+    } catch {
+      return null;
+    }
+  }
+  function applyScheme(stored) {
+    if (stored === 'light' || stored === 'dark') {
+      root.setAttribute('data-theme', stored);
+      if (meta) meta.setAttribute('content', stored);
+    } else {
+      root.removeAttribute('data-theme');
+      if (meta) meta.setAttribute('content', 'light dark');
+    }
+  }
+  function isDarkNow() {
+    const s = getStored();
+    return (s || systemScheme()) === 'dark';
+  }
+
+  applyScheme(getStored());
   window.__ecedIsDark = isDarkNow;
+
   const btn = document.getElementById('theme-toggle');
   if (!btn) return;
   function syncLabel() {
-    btn.textContent = isDarkNow() ? 'Açık Tema' : 'Koyu Tema';
+    const dark = isDarkNow();
+    btn.textContent = dark ? 'Açık Tema' : 'Koyu Tema';
+    btn.setAttribute('aria-label', dark ? 'Açık temaya geç' : 'Koyu temaya geç');
   }
   syncLabel();
+
   btn.addEventListener('click', () => {
-    const next = isDarkNow() ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem('eced_theme', next);
+    const target = isDarkNow() ? 'light' : 'dark';
+    const nextStored = target === systemScheme() ? null : target;
+    try {
+      if (nextStored) localStorage.setItem('eced_theme', nextStored);
+      else localStorage.removeItem('eced_theme');
+    } catch {}
+    applyScheme(nextStored);
     syncLabel();
-    window.dispatchEvent(new CustomEvent('eced-theme-change', { detail: { dark: next === 'dark' } }));
+    window.dispatchEvent(new CustomEvent('eced-theme-change', { detail: { dark: target === 'dark' } }));
+  });
+
+  if (mql && mql.addEventListener) {
+    mql.addEventListener('change', syncLabel);
+  }
+  window.addEventListener('storage', (ev) => {
+    if (ev.key === 'eced_theme') {
+      applyScheme(getStored());
+      syncLabel();
+    }
   });
 })();
 """
@@ -834,23 +1315,37 @@ def _canonical_head_html(site_url: str, rel_path: str = "") -> str:
     return "\n".join(parts)
 
 
+def _head_assets_html(prefix: str = "") -> str:
+    return (
+        '  <meta name="color-scheme" content="light dark" />\n'
+        '  <meta name="theme-color" content="#14293A" />\n'
+        '  <script>(function(){try{var s=localStorage.getItem("eced_theme");'
+        'if(s==="light"||s==="dark"){document.documentElement.setAttribute("data-theme",s);'
+        'var m=document.querySelector(\'meta[name="color-scheme"]\');if(m)m.content=s;}}catch(e){}})();</script>\n'
+        f'  <link rel="preload" href="{prefix}assets/fonts/public-sans-400-700-normal-latin-ext.woff2" as="font" type="font/woff2" crossorigin />\n'
+        f'  <link rel="preload" href="{prefix}assets/fonts/public-sans-400-700-normal-latin.woff2" as="font" type="font/woff2" crossorigin />\n'
+        f'  <link rel="stylesheet" href="{prefix}assets/fonts/fonts.css" />'
+    )
+
+
 def _topbar_html(active: str, prefix: str = "") -> str:
-    return f"""<nav class="topbar">
+    return f"""<a class="skip-link visually-hidden" href="#main-content">İçeriğe geç</a>
+<header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="{prefix}index.html">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/><circle cx="12" cy="12" r="2.2" fill="#4CC0D4" stroke="none"/></svg>
       <span>Türkiye e-ÇED İzleme</span>
-      <span class="brand-scope">81 İl</span>
+      <span class="brand-scope" translate="no">81 İL</span>
     </a>
-    <div class="nav-links">
-      <a class="nav-link {'active' if active == 'index' else ''}" href="{prefix}index.html">Duyurular</a>
-      <a class="nav-link {'active' if active == 'guide' else ''}" href="{prefix}rehber.html" data-track-event="guide_opened" data-track-detail="topbar">Kullanım Rehberi</a>
+    <nav class="nav-links" aria-label="Ana">
+      <a class="nav-link {'active' if active == 'index' else ''}" {'aria-current="page"' if active == 'index' else ''} href="{prefix}index.html">Duyurular</a>
+      <a class="nav-link {'active' if active == 'guide' else ''}" {'aria-current="page"' if active == 'guide' else ''} href="{prefix}rehber.html" data-track-event="guide_opened" data-track-detail="topbar">Kullanım Rehberi</a>
       <a class="nav-link" href="{prefix}feed.xml" data-track-event="rss_clicked" data-track-detail="topbar">RSS</a>
       <a class="nav-link" href="https://eced-duyuru.csb.gov.tr/eced-prod/duyurular.xhtml" target="_blank" rel="noopener" data-track-event="portal_clicked" data-track-detail="topbar">Resmi e-ÇED ↗</a>
-      <button id="theme-toggle" class="theme-btn" type="button">Tema</button>
-    </div>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Tema değiştir">Tema</button>
+    </nav>
   </div>
-</nav>"""
+</header>"""
 
 
 def _best_active_clock(filing: dict[str, Any]) -> dict[str, Any] | None:
@@ -877,6 +1372,74 @@ def _stage_filter_bucket(filing: dict[str, Any]) -> str:
     if "process_open" in codes:
         return "process_open"
     return "other"
+
+
+def _clock_cell_html(filing: dict[str, Any], clock: dict[str, Any] | None) -> str:
+    """Render the fixed-width left statutory countdown cell for the Statutory Clock Ledger."""
+    dt = (filing.get("decision_type") or "").lower()
+    if "iptal" in dt or "iade" in dt:
+        return (
+            '<div class="clock-cell expired">'
+            '<span class="clock-num">—</span>'
+            '<span class="clock-code">İptal / İade</span>'
+            '</div>'
+        )
+    if not clock:
+        return (
+            '<div class="clock-cell expired">'
+            '<span class="clock-num">—</span>'
+            '<span class="clock-code">Süre Kaydı Yok</span>'
+            '</div>'
+        )
+    code = clock.get("code", "")
+    dr = clock.get("days_remaining")
+    deadline = clock.get("deadline") or ""
+    if code == "process_open":
+        return (
+            '<div class="clock-cell open-proc">'
+            '<span class="clock-num">AÇIK</span>'
+            '<span class="clock-code">m. 8 / 16</span>'
+            '<span class="clock-date">Karar öncesi</span>'
+            '</div>'
+        )
+    label = {
+        "iyuk_20a": "İYUK 20/A",
+        "aski_10d": "Madde 14 Askı",
+        "hkt": "HKT Toplantısı",
+        "idk": "İDK Toplantısı",
+    }.get(code, "Yasal Süre")
+    total_window = 30 if code == "iyuk_20a" else (10 if code == "aski_10d" else 0)
+
+    if dr is None:
+        return (
+            f'<div class="clock-cell warn">'
+            f'<span class="clock-num">TARİH</span>'
+            f'<span class="clock-code">{_esc(label)}</span>'
+            f'<span class="clock-date">İlan metninde</span>'
+            f'</div>'
+        )
+    if dr < 0:
+        return (
+            f'<div class="clock-cell expired">'
+            f'<span class="clock-num">DOLDU</span>'
+            f'<span class="clock-code">{_esc(label)}</span>'
+            f'<span class="clock-date">{_esc(deadline)}</span>'
+            f'</div>'
+        )
+    cls = "urgent" if dr <= 7 else ("warn" if dr <= 15 else "active-ok")
+    day_txt = "SON GÜN" if dr == 0 else f"{dr:02d} GÜN"
+    bar_html = ""
+    if total_window > 0:
+        pct = max(4, min(100, round((dr / total_window) * 100)))
+        bar_html = f'<div class="clock-bar" aria-hidden="true"><div class="clock-bar-fill" style="width:{pct}%"></div></div>'
+    return (
+        f'<div class="clock-cell {cls}">'
+        f'<span class="clock-num">{_esc(day_txt)}</span>'
+        f'<span class="clock-code">{_esc(label)}</span>'
+        f'<span class="clock-date">{_esc(deadline)}</span>'
+        f'{bar_html}'
+        f'</div>'
+    )
 
 
 def _clock_badge_html(clock: dict[str, Any] | None) -> str:
@@ -933,19 +1496,19 @@ def _marker_color(filing: dict[str, Any], has_digest: bool) -> str:
         code = clock.get("code", "")
         dr = clock.get("days_remaining")
         if code == "process_open":
-            return "#175cd3"
+            return "#0F5C6E"
         if dr is not None:
             if 0 <= dr <= 7:
-                return "#d92d20"
+                return "#B91C1C"
             if 8 <= dr <= 15:
-                return "#d97706"
+                return "#924D07"
             if dr > 15:
-                return "#16a34a"
-            return "#667085"
-        return "#d97706"
+                return "#146340"
+            return "#596875"
+        return "#924D07"
     if filing.get("project_type") == "Ek-1" or has_digest:
-        return "#175cd3"
-    return "#667085"
+        return "#0F5C6E"
+    return "#596875"
 
 
 def _render_revision_section_html(
@@ -971,10 +1534,10 @@ def _render_revision_section_html(
     # Compact single-line integrity strip when cleanly v1 with no multi-stage/related alerts
     if not has_notable:
         return (
-            f'<div class="card" style="padding:11px 15px;margin:14px 0;font-size:0.84rem;color:var(--text-secondary);">'
-            f'<span class="badge ok">v1 Arşivlendi</span> &nbsp;'
-            f'SHA-256: <code>{_esc((pdf_info.get("sha256") or "")[:16])}…</code> · '
-            f'Yükleme: <code>{_esc(url_meta.get("upload_date") or doc_meta.get("submitted_at") or "—")}</code> · '
+            f'<div class="integrity-strip">'
+            f'<span class="badge ok">v1 Arşivlendi</span>'
+            f'<span>SHA-256: <code translate="no">{_esc((pdf_info.get("sha256") or "")[:16])}…</code></span>'
+            f'<span>Yükleme: <code translate="no">{_esc(url_meta.get("upload_date") or doc_meta.get("submitted_at") or "—")}</code></span>'
             f'<span style="color:var(--muted);">Rapor değiştirilirse sürümler arası fark (v1→v2) otomatik kaydedilir.</span>'
             f'</div>'
         )
@@ -990,7 +1553,7 @@ def _render_revision_section_html(
             badge_cls = "urgent" if ch["direction"] == "removed" else "ok"
             arrow = f"{'VAR' if ch['from'] else 'YOK'} → {'VAR' if ch['to'] else 'YOK'}"
             check_rows += (
-                f'<tr><th>{_esc(ch["label"])}</th>'
+                f'<tr><th scope="row">{_esc(ch["label"])}</th>'
                 f'<td><span class="badge {badge_cls}">{_esc(arrow)}</span></td></tr>'
             )
         sig_deltas = latest_diff.get("signal_page_deltas") or {}
@@ -999,10 +1562,10 @@ def _render_revision_section_html(
                 f"{TR_SIGNAL_LABELS.get(k, k)}: {'+' if v > 0 else ''}{v} s."
                 for k, v in sig_deltas.items()
             )
-            check_rows += f"<tr><th>Bölüm Sayfa Değişimleri</th><td>{_esc(delta_str)}</td></tr>"
+            check_rows += f'<tr><th scope="row">Bölüm Sayfa Değişimleri</th><td>{_esc(delta_str)}</td></tr>'
         if latest_diff.get("coordinate_shift_m") is not None:
             check_rows += (
-                f'<tr><th>Koordinat Kayması</th>'
+                f'<tr><th scope="row">Koordinat Kayması</th>'
                 f'<td><span class="badge urgent">{latest_diff["coordinate_shift_m"]:.0f} metre</span></td></tr>'
             )
         parts.append(
@@ -1018,17 +1581,17 @@ def _render_revision_section_html(
         for snap in rev_hist:
             hist_rows.append(
                 f"<tr>"
-                f"<td><code>v{snap.get('version', 1)}</code></td>"
-                f"<td><code>{_esc(snap.get('observed_at') or '—')}</code></td>"
+                f"<td><code translate=\"no\">v{snap.get('version', 1)}</code></td>"
+                f"<td><code translate=\"no\">{_esc(snap.get('observed_at') or '—')}</code></td>"
                 f"<td>{_esc(snap.get('decision_type') or '—')}</td>"
-                f"<td><code>{_esc(snap.get('pdf_upload_date') or snap.get('submitted_at') or '—')}</code></td>"
+                f"<td><code translate=\"no\">{_esc(snap.get('pdf_upload_date') or snap.get('submitted_at') or '—')}</code></td>"
                 f"<td>{_esc(snap.get('page_count') or '—')}</td>"
-                f"<td><code>{_esc((snap.get('sha256') or '')[:16])}…</code></td>"
+                f"<td><code translate=\"no\">{_esc((snap.get('sha256') or '')[:16])}…</code></td>"
                 f"</tr>"
             )
         parts.append(
             '<table class="data-tbl">'
-            '<thead><tr><th>Sürüm</th><th>Arşiv Tarihi</th><th>Aşama</th><th>Yükleme Tarihi</th><th>Sayfa</th><th>SHA-256</th></tr></thead>'
+            '<thead><tr><th scope="col">Sürüm</th><th scope="col">Arşiv Tarihi</th><th scope="col">Aşama</th><th scope="col">Yükleme Tarihi</th><th scope="col">Sayfa</th><th scope="col">SHA-256</th></tr></thead>'
             f'<tbody>{"".join(hist_rows)}</tbody></table>'
         )
 
@@ -1036,21 +1599,21 @@ def _render_revision_section_html(
         tl_items = "".join(
             f'<li><strong>{_esc(t["announcement_date_tr"])}</strong> — '
             f'<span class="badge">{_esc(t["decision_type"])}</span> '
-            f'<span class="sub">(yükleme: <code>{_esc(t.get("pdf_upload_date") or t.get("submitted_at") or "—")}</code>)</span></li>'
+            f'<span class="sub">(yükleme: <code translate="no">{_esc(t.get("pdf_upload_date") or t.get("submitted_at") or "—")}</code>)</span></li>'
             for t in timeline
         )
         parts.append(f'<h3>Dosya #{_esc(filing_id)} Süreç Zaman Çizelgesi</h3><ul class="timeline">{tl_items}</ul>')
 
     if portal_changes:
         pc_rows = "".join(
-            f'<tr><td><code>{_esc(c.get("detected_at"))}</code></td>'
-            f'<td><code>{_esc(", ".join(c.get("changed_fields") or []))}</code></td>'
+            f'<tr><td><code translate="no">{_esc(c.get("detected_at"))}</code></td>'
+            f'<td><code translate="no">{_esc(", ".join(c.get("changed_fields") or []))}</code></td>'
             f'<td>{_esc(c.get("prev_submitted_at") or "—")} → {_esc(c.get("new_submitted_at") or "—")}</td></tr>'
             for c in portal_changes
         )
         parts.append(
             '<h3>Portal Değişiklik Kaydı</h3>'
-            '<table class="data-tbl"><thead><tr><th>Tespit</th><th>Değişen Alanlar</th><th>Yükleme Zamanı</th></tr></thead>'
+            '<table class="data-tbl"><thead><tr><th scope="col">Tespit</th><th scope="col">Değişen Alanlar</th><th scope="col">Yükleme Zamanı</th></tr></thead>'
             f'<tbody>{pc_rows}</tbody></table>'
         )
 
@@ -1061,7 +1624,7 @@ def _render_revision_section_html(
             link_cell = (
                 f'<a href="{_esc(rid)}.html"><strong>#{_esc(rid)} (Ön Özet)</strong></a>'
                 if r.get("has_digest")
-                else f'<code>#{_esc(rid)}</code>'
+                else f'<code translate="no">#{_esc(rid)}</code>'
             )
             rel_rows.append(
                 f"<tr><td>{link_cell}</td>"
@@ -1071,7 +1634,7 @@ def _render_revision_section_html(
             )
         parts.append(
             '<h3>Aynı İlçede İlişkili / Tekrar veya Parçalı Başvurular</h3>'
-            '<table class="data-tbl"><thead><tr><th>Dosya</th><th>Tarih</th><th>Aşama</th><th>Proje ve Eşleşme Nedeni</th></tr></thead>'
+            '<table class="data-tbl"><thead><tr><th scope="col">Dosya</th><th scope="col">Tarih</th><th scope="col">Aşama</th><th scope="col">Proje ve Eşleşme Nedeni</th></tr></thead>'
             f'<tbody>{"".join(rel_rows)}</tbody></table>'
         )
 
@@ -1088,13 +1651,14 @@ def _render_gis_section_html(
     sev_cls = {"high": "urgent", "medium": "warn", "info": "info"}
     alerts_html = ""
     if gis_alerts:
+        has_high = any(a.get("severity") == "high" for a in gis_alerts)
         alert_items = "".join(
             f'<div class="hit"><span class="badge {sev_cls.get(a["severity"], "muted")}">'
             f'{_esc(TR_SEVERITY.get(a["severity"], "BİLGİ"))}</span> '
             f'<strong>{_esc(a["title"])}</strong> — {_esc(a["detail"])}</div>'
             for a in gis_alerts
         )
-        alerts_html = f'<div class="callout rev" style="margin-top:10px;">{alert_items}</div>'
+        alerts_html = f'<div class="callout {"urgent" if has_high else "rev"}" style="margin-top:10px;">{alert_items}</div>'
 
     def fmt_cat(key: str) -> str:
         c = cats.get(key) or {}
@@ -1114,11 +1678,11 @@ def _render_gis_section_html(
         '<h3>Bağımsız Mekânsal Doğrulama (3 km · OpenStreetMap)</h3>'
         f'{alerts_html}'
         '<table class="kv">'
-        f'<tr><th>Zeytinlik / Meyve Bahçesi (3573 m.20)</th><td>{fmt_cat("olive_or_orchard")}</td></tr>'
-        f'<tr><th>Akarsu / Sulak Alan / Su Kaynağı</th><td>{fmt_cat("water_bodies")}</td></tr>'
-        f'<tr><th>Korunan Alan / Orman</th><td>{fmt_cat("protected_or_forest")}</td></tr>'
-        f'<tr><th>En Yakın Yerleşimler (Yöre Sakinleri)</th><td>{fmt_cat("settlements")}</td></tr>'
-        f'<tr><th>Okul / Sağlık Tesisleri</th><td>{fmt_cat("sensitive_facilities")}</td></tr>'
+        f'<tr><th scope="row">Zeytinlik / Meyve Bahçesi (3573 m.20)</th><td>{fmt_cat("olive_or_orchard")}</td></tr>'
+        f'<tr><th scope="row">Akarsu / Sulak Alan / Su Kaynağı</th><td>{fmt_cat("water_bodies")}</td></tr>'
+        f'<tr><th scope="row">Korunan Alan / Orman</th><td>{fmt_cat("protected_or_forest")}</td></tr>'
+        f'<tr><th scope="row">En Yakın Yerleşimler (Yöre Sakinleri)</th><td>{fmt_cat("settlements")}</td></tr>'
+        f'<tr><th scope="row">Okul / Sağlık Tesisleri</th><td>{fmt_cat("sensitive_facilities")}</td></tr>'
         '</table>'
         '<p class="sub"><em>Not:</em> OpenStreetMap gönüllü harita verisidir; haritada eksik veya eski kayıtlar olabilir. Kesin mesafe ve zeytinlik/korunan alan tespiti için uydu görüntüsü, İlçe Tarım kayıtları ve mahallinde keşif esas alınmalıdır.</p>'
     )
@@ -1203,7 +1767,7 @@ def render_digest_html(
                 if ok
                 else '<span class="badge urgent">Tespit edilemedi — PDF kontrolü gerekir</span>'
             )
-        checks_html_parts.append(f"<tr><th>{_esc(lbl)}</th><td>{badge}</td></tr>")
+        checks_html_parts.append(f'<tr><th scope="row">{_esc(lbl)}</th><td>{badge}</td></tr>')
     checks_html = "\n".join(checks_html_parts)
 
     sig_blocks: list[str] = []
@@ -1245,7 +1809,7 @@ def render_digest_html(
         ba = res["baseline_assessment"]
         pages_used = ", ".join(f"s.{p}" for p in llm.get("pages_sent") or [])
         facts_html = "\n".join(
-            f'<tr><th>{_esc(kf["label"])}</th><td>{_esc(kf["value"])} <span class="pno">[s. {kf["page"]}]</span></td></tr>'
+            f'<tr><th scope="row">{_esc(kf["label"])}</th><td>{_esc(kf["value"])} <span class="pno">[s. {kf["page"]}]</span></td></tr>'
             for kf in res.get("key_facts") or []
         )
         sev_cls = {"high": "urgent", "medium": "warn", "low": "muted"}
@@ -1266,13 +1830,13 @@ def render_digest_html(
             pills_b = " ".join(f'<span class="badge info">{_esc(d)}</span>' for d in bilirkisi)
             bilirkisi_html = (
                 f'<h3>Keşif ve Bilirkişi Heyeti İçin Önerilen Uzmanlık Alanları</h3>'
-                f'<section class="card"><div class="badges" style="margin-top:0;">{pills_b}</div>'
+                f'<section class="sheet"><div class="badges" style="margin-top:0;">{pills_b}</div>'
                 f'<p class="sub" style="margin-top:8px;">Bilirkişi heyetinin tek sayıda uzmandan oluşması, proje niteliğine uygun tüm disiplinleri içermesi ve plan kararlarıyla ilişkili davalarda Şehir ve Bölge Plancısına yer verilmesi gerekmektedir.</p></section>'
             )
         agency_sum = (res.get("agency_opinions_summary") or "").strip()
         agency_html = (
             f'<h3>Kurum Görüşleri (DSİ / İl Tarım / OGM / MAPEG)</h3>'
-            f'<section class="card"><p style="margin:0;font-size:0.89rem;">{_esc(agency_sum)}</p></section>'
+            f'<section class="sheet"><p style="margin:0;font-size:0.9rem;">{_esc(agency_sum)}</p></section>'
             if agency_sum
             else ""
         )
@@ -1282,7 +1846,7 @@ def render_digest_html(
             pills_p = " ".join(f'<span class="badge rev">{_esc(p)}</span>' for p in comp_permits)
             comp_html = (
                 f'<h3>Bağlantılı Diğer İdari İzin ve Plan Süreçleri</h3>'
-                f'<section class="card"><div class="badges" style="margin-top:0;">{pills_p}</div>'
+                f'<section class="sheet"><div class="badges" style="margin-top:0;">{pills_p}</div>'
                 f'<p class="sub" style="margin-top:8px;">Projenin sektörü ve kapsamı gereği ÇED sürecine paralel yürüyebilecek diğer ruhsat, lisans veya imar/plan işlemleri.</p></section>'
             )
         q_list = res.get("hkt_and_petition_questions") or []
@@ -1297,14 +1861,14 @@ def render_digest_html(
         en_details = ""
         if res.get("executive_summary_en"):
             en_details = (
-                f'<details style="margin-top:10px;font-size:0.85rem;color:var(--muted);">'
+                f'<details lang="en" style="margin-top:10px;font-size:0.86rem;color:var(--muted);">'
                 f'<summary style="cursor:pointer;">English summary</summary>'
-                f'<p style="margin:6px 0 0;">{_esc(res["executive_summary_en"])}</p></details>'
+                f'<p style="margin:6px 0 0;font-family:var(--font-serif);">{_esc(res["executive_summary_en"])}</p></details>'
             )
         llm_block = f"""
-  <h2>Bilimsel Ön Değerlendirme <span class="badge">{_esc(llm.get('model'))}</span></h2>
+  <h2>Bilimsel Ön Değerlendirme <span class="badge" translate="no">{_esc(llm.get('model'))}</span></h2>
   <p class="sub">Resmi PDF'ten seçilen {len(llm.get('pages_sent') or [])} sayfa ({_esc(pages_used)}) üzerinden üretilmiştir; her bulguyu <code>[s. N]</code> kaynağından doğrulayınız.</p>
-  <section class="card ek1" style="margin-top:10px;">
+  <section class="sheet summary-sheet" style="margin-top:10px;">
     <p style="margin-top:0;"><strong>Özet:</strong> {_esc(res['executive_summary_tr'])}</p>
     {en_details}
     <div class="badges" style="margin-top:10px;">
@@ -1314,12 +1878,12 @@ def render_digest_html(
     </div>
     <p class="sub" style="margin-top:10px;color:var(--text-secondary);"><strong>Zeytinlik ve Korunan Alanlar:</strong> {_esc(ba['olive_and_protected_status'])}<br/>{_esc(ba['explanation'])}</p>
   </section>
-  {f'<h3>Danıştay Ölçütlerine Göre Bilimsel ve Hukuki Bulgular</h3><section class="card">{flags_html}</section>' if flags_html else ''}
+  {f'<h3>Danıştay Ölçütlerine Göre Bilimsel ve Hukuki Bulgular</h3><section class="sheet">{flags_html}</section>' if flags_html else ''}
   {f'<h3>Öne Çıkan Sayısal Bulgular</h3><table class="kv">{facts_html}</table>' if facts_html else ''}
   {agency_html}
   {comp_html}
   {bilirkisi_html}
-  {f'<div class="section-head-row" style="margin-top:16px;"><h3 style="margin:0;">HKT Tutanakları ve Bilirkişi İçin Taslak Teknik Sorular</h3><button type="button" class="btn-secondary no-print" id="copy-qs-btn">Soruları Kopyala</button></div><section class="card" style="margin-top:8px;"><ul style="margin:0;padding-left:20px;">{qs_html}</ul><textarea id="qs-plain" style="display:none;">{_esc(qs_plain)}</textarea></section>' if qs_html else ''}
+  {f'<div class="section-head-row" style="margin-top:20px;"><h3 style="margin:0;">HKT Tutanakları ve Bilirkişi İçin Taslak Teknik Sorular</h3><div style="display:flex;align-items:center;gap:8px;"><span id="copy-qs-status" class="visually-hidden" aria-live="polite"></span><button type="button" class="btn-secondary no-print" id="copy-qs-btn">Soruları Kopyala</button></div></div><section class="sheet" style="margin-top:8px;"><ul style="margin:0;padding-left:20px;">{qs_html}</ul><textarea id="qs-plain" style="display:none;" aria-hidden="true">{_esc(qs_plain)}</textarea></section>' if qs_html else ''}
   <p class="sub" style="margin-top:10px;"><em>İnceleme sınırları:</em> {_esc(res.get('data_limitations', ''))}</p>
 """
 
@@ -1327,11 +1891,11 @@ def render_digest_html(
     if gis_entry:
         cats = gis_entry.get("categories") or {}
         cat_colors = {
-            "olive_or_orchard": "#65a30d",
-            "water_bodies": "#0284c7",
-            "protected_or_forest": "#047857",
-            "settlements": "#7c3aed",
-            "sensitive_facilities": "#ea580c",
+            "olive_or_orchard": "#B91C1C",
+            "water_bodies": "#0F5C6E",
+            "protected_or_forest": "#146340",
+            "settlements": "#3B4954",
+            "sensitive_facilities": "#924D07",
         }
         for ck, col in cat_colors.items():
             for item in ((cats.get(ck) or {}).get("nearest") or [])[:2]:
@@ -1362,6 +1926,7 @@ def render_digest_html(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+{_head_assets_html("../")}
 {_canonical_head_html(site_url, f"digests/{filing_id}")}
   <title>e-ÇED Ön Özet #{_esc(filing_id)} — {_esc(filing['province'])} / {_esc(filing['district'])}</title>
   <link rel="stylesheet" href="{LEAFLET_CSS}" />
@@ -1369,11 +1934,11 @@ def render_digest_html(
 </head>
 <body data-page="digest">
 {_topbar_html('digest', prefix='../')}
-<div class="wrap narrow">
+<main id="main-content" class="wrap narrow">
   <header style="margin-bottom:16px;">
     <div class="card-ctx no-print" style="margin-bottom:8px;">
       <span><a href="../index.html">← Duyurulara dön</a> · <strong>{_esc(filing['province'])} / {_esc(filing['district'])}</strong> · {_esc(filing['project_type'])} · {_esc(filing['sector'])}</span>
-      <span><code>#{_esc(filing_id)}</code> · {_esc(filing['announcement_date_tr'])}</span>
+      <span class="ctx-right"><code translate="no">#{_esc(filing_id)}</code> · {_esc(filing['announcement_date_tr'])}</span>
     </div>
     <h1>{_esc(filing['project_name'])}</h1>
     <p class="sub">{_esc(filing['project_owner'])}</p>
@@ -1383,7 +1948,7 @@ def render_digest_html(
       {rev_badges_html}
       {gis_high_badge}
     </div>
-    <div class="actions no-print" style="border-top:none;padding-top:4px;">
+    <div class="actions no-print" style="border-top:none;padding-top:6px;">
       <a class="btn-primary" href="{_esc(pdf_url)}" target="_blank" rel="noopener" data-track-event="official_pdf_clicked" data-track-fid="{_esc(filing_id)}" data-track-prov="{_esc(filing['province'])}" data-track-stage="{_esc(stage_bucket)}" data-track-detail="digest">Resmi PDF Dosyası ↗</a>
       <a class="btn-secondary" href="{_esc(doc_meta.get('portal_doc_url', ''))}" target="_blank" rel="noopener" data-track-event="portal_clicked" data-track-fid="{_esc(filing_id)}" data-track-prov="{_esc(filing['province'])}" data-track-stage="{_esc(stage_bucket)}" data-track-detail="digest">e-ÇED Portal Kaydı ↗</a>
       <a class="btn-secondary" href="{_esc(raw_md_filename)}" data-track-event="markdown_downloaded" data-track-fid="{_esc(filing_id)}" data-track-prov="{_esc(filing['province'])}" data-track-stage="{_esc(stage_bucket)}" data-track-detail="digest">Markdown (.md)</a>
@@ -1392,10 +1957,10 @@ def render_digest_html(
   </header>
 
   <table class="kv">
-    <tr><th>Hazırlayan Kuruluş</th><td>{_esc(doc_meta.get('consulting_firm') or '—')}</td></tr>
-    <tr><th>Sektör / Alt Sektör</th><td>{_esc(filing['sector'])} / {_esc(filing['sub_sector'])}</td></tr>
-    <tr><th>Duyuru ve Yükleme</th><td>Duyuru: <code>{_esc(filing['announcement_date_tr'])}</code> · Yükleme: <code>{_esc(doc_meta.get('submitted_at') or '—')}</code></td></tr>
-    <tr><th>PDF Kapsamı</th><td>{pdf_info['bytes'] / 1024 / 1024:.2f} MB · {analysis['page_count']} sayfa ({analysis['text_pages']} metin / {analysis['scanned_or_blank_pages']} taranmış) · <a href="{_esc(osm_url)}" target="_blank" rel="noopener">OpenStreetMap ↗</a> · <a href="{_esc(gmaps_url)}" target="_blank" rel="noopener">Google Haritalar ↗</a></td></tr>
+    <tr><th scope="row">Hazırlayan Kuruluş</th><td>{_esc(doc_meta.get('consulting_firm') or '—')}</td></tr>
+    <tr><th scope="row">Sektör / Alt Sektör</th><td>{_esc(filing['sector'])} / {_esc(filing['sub_sector'])}</td></tr>
+    <tr><th scope="row">Duyuru ve Yükleme</th><td>Duyuru: <code translate="no">{_esc(filing['announcement_date_tr'])}</code> · Yükleme: <code translate="no">{_esc(doc_meta.get('submitted_at') or '—')}</code></td></tr>
+    <tr><th scope="row">PDF Kapsamı</th><td>{pdf_info['bytes'] / 1024 / 1024:.2f}&nbsp;MB · {analysis['page_count']} sayfa ({analysis['text_pages']} metin / {analysis['scanned_or_blank_pages']} taranmış) · <a href="{_esc(osm_url)}" target="_blank" rel="noopener">OpenStreetMap ↗</a> · <a href="{_esc(gmaps_url)}" target="_blank" rel="noopener">Google Haritalar ↗</a></td></tr>
   </table>
 
   {rev_section_html}
@@ -1404,7 +1969,7 @@ def render_digest_html(
 
   <h2>Konum Haritası ve 3 km Çevre Taraması</h2>
   <div class="map-box">
-    <div id="digest-map"></div>
+    <div id="digest-map" role="region" aria-label="Proje konum haritası"></div>
     <div class="map-bar"><span>{_esc(geo_caption)}</span></div>
   </div>
   {gis_section_html}
@@ -1415,14 +1980,14 @@ def render_digest_html(
     <div class="accordion-body"><blockquote>{_esc(filing.get('detail_text', ''))}</blockquote></div>
   </details>
   <details class="accordion">
-    <summary>Otomatik Metin Taraması (9 Deterministik Kontrol)</summary>
+    <summary>Otomatik Metin Taraması (11 Deterministik Kontrol)</summary>
     <div class="accordion-body">
       <table class="kv" style="margin-top:0;">{checks_html}</table>
       <p class="sub">Metin katmanı (OCR) bulunmayan taranmış harita ve kurum görüşü ekleri otomatik taramaya dahil edilmemiştir.</p>
     </div>
   </details>
   <details class="accordion">
-    <summary>Sayfa Kaynaklı Ham Alıntılar (7 Teknik Başlık)</summary>
+    <summary>Sayfa Kaynaklı Ham Alıntılar (8 Teknik Başlık)</summary>
     <div class="accordion-body">{''.join(sig_blocks)}</div>
   </details>
   <details class="accordion">
@@ -1430,10 +1995,10 @@ def render_digest_html(
     <div class="accordion-body"><ul style="margin:0;padding-left:20px;">{headings_html or '<li style="color:var(--muted)">Yapılandırılmış bölüm başlığı tespit edilememiştir.</li>'}</ul></div>
   </details>
 
-  <div class="notice">
-    Bu sayfa, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın kamuya açık <code>eced-duyuru.csb.gov.tr</code> duyuru portalındaki kayıtlar esas alınarak bilgilendirme amacıyla hazırlanmıştır. Alıntıların tamamı 1 tabanlı PDF sayfa numarasıyla (<code>[s. N]</code>) gösterilmektedir. Yasal sürelerin ve hukuki başvuru yollarının yetkili hukukçular tarafından teyit edilmesi gerekir.
-  </div>
-</div>
+  <footer class="notice">
+    Bu sayfa, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın kamuya açık <code translate="no">eced-duyuru.csb.gov.tr</code> duyuru portalındaki kayıtlar esas alınarak bilgilendirme amacıyla hazırlanmıştır. Alıntıların tamamı 1 tabanlı PDF sayfa numarasıyla (<code translate="no">[s. N]</code>) gösterilmektedir. Yasal sürelerin ve hukuki başvuru yollarının yetkili hukukçular tarafından teyit edilmesi gerekir.
+  </footer>
+</main>
 <script src="{LEAFLET_JS}"></script>
 <script>
 {THEME_JS}
@@ -1449,16 +2014,19 @@ def render_digest_html(
     window.__ecedTrack('digest_printed', trackBase);
   }});
   const copyBtn = document.getElementById('copy-qs-btn');
+  const copyStatus = document.getElementById('copy-qs-status');
   const qsTxt = document.getElementById('qs-plain');
   if (copyBtn && qsTxt) {{
     copyBtn.addEventListener('click', async () => {{
       try {{
         await navigator.clipboard.writeText(qsTxt.value);
-        copyBtn.textContent = 'Kopyalandı ✓';
+        copyBtn.textContent = 'Kopyalandı';
+        if (copyStatus) copyStatus.textContent = 'Teknik sorular panoya kopyalandı.';
         window.__ecedTrack('copy_action', Object.assign({{}}, trackBase, {{ detail: 'hkt_questions' }}));
         setTimeout(() => (copyBtn.textContent = 'Soruları Kopyala'), 2200);
       }} catch (e) {{
         copyBtn.textContent = 'Kopyalanamadı';
+        if (copyStatus) copyStatus.textContent = 'Panoya kopyalama başarısız oldu.';
       }}
     }});
   }}
@@ -1469,10 +2037,10 @@ def render_digest_html(
   if (g.precision === 'exact_pdf') {{
     L.circle([g.lat, g.lon], {{
       radius: 3000,
-      color: '#d97706',
+      color: '#0F5C6E',
       weight: 1.5,
       dashArray: '6 5',
-      fillColor: '#d97706',
+      fillColor: '#0F5C6E',
       fillOpacity: 0.04
     }}).bindTooltip('3 km yasal referans çemberi (3573 m.20)').addTo(map);
     for (const gm of (g.gis_markers || [])) {{
@@ -1489,17 +2057,17 @@ def render_digest_html(
   }}
   if (g.precision === 'exact_pdf' && g.points.length > 1) {{
     const latlngs = g.points.map(p => [p[0], p[1]]);
-    const poly = L.polyline(latlngs, {{ color: '#175cd3', weight: 3, opacity: 0.85 }}).addTo(map);
+    const poly = L.polyline(latlngs, {{ color: '#0F5C6E', weight: 3, opacity: 0.88 }}).addTo(map);
     for (const ll of latlngs.slice(0, 30)) {{
-      L.circleMarker(ll, {{ radius: 4, color: '#ffffff', fillColor: '#d92d20', fillOpacity: 0.9, weight: 1 }}).addTo(map);
+      L.circleMarker(ll, {{ radius: 4, color: '#ffffff', fillColor: '#B91C1C', fillOpacity: 0.92, weight: 1 }}).addTo(map);
     }}
     map.fitBounds(poly.getBounds().pad(0.25));
   }} else {{
     L.circleMarker([g.lat, g.lon], {{
       radius: g.precision === 'exact_pdf' ? 8 : 11,
       color: '#ffffff',
-      fillColor: g.precision === 'exact_pdf' ? '#d92d20' : '#175cd3',
-      fillOpacity: g.precision === 'exact_pdf' ? 0.9 : 0.45,
+      fillColor: g.precision === 'exact_pdf' ? '#B91C1C' : '#0F5C6E',
+      fillOpacity: g.precision === 'exact_pdf' ? 0.92 : 0.45,
       weight: 2
     }}).bindPopup(g.label).addTo(map).openPopup();
   }}
@@ -1577,53 +2145,61 @@ def render_guide_html(site_url: str = DEFAULT_SITE_URL) -> str:
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+{_head_assets_html("")}
 {_canonical_head_html(site_url, "rehber")}
   <title>Kullanım Rehberi — Türkiye e-ÇED İzleme Platformu</title>
   <style>{BASE_CSS}</style>
 </head>
 <body data-page="guide">
 {_topbar_html('guide')}
-<div class="wrap narrow">
-  <header style="margin-bottom:20px;">
+<main id="main-content" class="wrap narrow guide-prose">
+  <header style="margin-bottom:16px;">
     <h1>Kullanım Rehberi</h1>
     <p class="sub">Platformun kapsamı, amacı, temel kullanım özellikleri ve veri sınırları hakkında kısa kılavuz.</p>
   </header>
 
+  <nav class="guide-toc" aria-label="Sayfa içi bağlantılar">
+    <a href="#amac">1. Kapsam ve Amaç</a>
+    <a href="#kullanim">2. Kullanım</a>
+    <a href="#sureler">3. Yasal Süreler</a>
+    <a href="#sinirlar">4. Veri Sınırları</a>
+  </nav>
+
   <h2 id="amac">1. Bu platform nedir ve neden vardır?</h2>
-  <p><strong>Türkiye e-ÇED İzleme Platformu</strong>, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın kamuya açık ÇED duyuru portalında (<code>eced-duyuru.csb.gov.tr</code>) 81 il için yayımlanan başvuru, toplantı ve karar ilanlarını düzenli olarak derleyen bağımsız ve açık kaynaklı bir izleme aracıdır.</p>
+  <p><strong>Türkiye e-ÇED İzleme Platformu</strong>, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın kamuya açık ÇED duyuru portalında (<code translate="no">eced-duyuru.csb.gov.tr</code>) 81 il için yayımlanan başvuru, toplantı ve karar ilanlarını düzenli olarak derleyen bağımsız ve açık kaynaklı bir izleme aracıdır.</p>
   <p>Resmi e-ÇED portalında yayımlanan Proje Tanıtım Dosyaları (PTD) ve ÇED Raporları çoğu zaman yüzlerce sayfa uzunluğundadır; buna karşılık halkın görüş bildirme veya idari yargıya başvurma süreleri oldukça kısadır (10 veya 30 takvim günü). Platformun amacı, bu kamuya açık kayıtları tek bir arayüzde aranabilir hale getirmek, yasal süreleri otomatik hesaplamak, belge değişikliklerini kayıt altına almak ve birincil PDF dosyalarına hızlı erişim sağlamaktır.</p>
 
   <h2 id="kullanim">2. Nasıl kullanılır?</h2>
   <table class="kv">
-    <tr><th>Arama ve Filtreleme</th><td>Ana sayfada il, hukuki aşama, dosya numarası, proje adı, şirket veya sektör üzerinden arama yapabilirsiniz. Liste varsayılan olarak <strong>yasal süresi en erken dolacak</strong> dosyalardan başlayarak sıralanır. <strong>Bağlantıyı Kopyala</strong> düğmesiyle seçili filtreleri doğrudan bağlantı (URL) olarak paylaşabilirsiniz.</td></tr>
-    <tr><th>Harita Görünümü</th><td>Haritadaki noktalar aktif filtrelere göre anlık güncellenir. Beyaz çerçeveli noktalar doğrudan PDF metninden çıkarılmış kesin koordinatları, yarı saydam noktalar ise koordinat tablosu okunamayan dosyaların yaklaşık il merkezini gösterir. Harita istenildiğinde üst çubuktan gizlenebilir.</td></tr>
-    <tr><th>Ön Özet Sayfaları</th><td>Her dosyanın özet sayfası; proje üstverilerini, yasal süre bilgisini, haritayı, sayfa numaralı (<code>[s. N]</code>) otomatik ön incelemeyi ve doğrudan resmi PDF bağlantısını bir arada sunar. Sayfalar <strong>Yazdır / PDF</strong> düğmesiyle sade biçimde yazdırılabilir veya ham Markdown (<code>.md</code>) olarak indirilebilir.</td></tr>
-    <tr><th>Sürüm ve Süreç Takibi</th><td>İncelenen her PDF dosyasının SHA-256 özeti, sayfa sayısı ve yükleme tarihi arşivlenir. Aynı dosya numarasında yeni aşama ilan edildiğinde süreç zaman çizelgesi oluşturulur; PDF değiştirildiğinde veya aynı bölgede/ruhsatta bağlantılı kayıt tespit edildiğinde ilgili dosyalar birbirine bağlanır.</td></tr>
-    <tr><th>3 km Çevre Taraması</th><td>Kesin koordinat çıkarılabilen dosyalarda, OpenStreetMap verisi üzerinden proje çevresindeki 3 km yarıçap içinde yer alan yerleşim, su kaynağı, orman, korunan alan ve tarım/zeytinlik kayıtları referans amaçlı listelenir.</td></tr>
-    <tr><th>RSS 2.0 Akışı</th><td>Güncel duyuruları siteyi düzenli ziyaret etmeden takip etmek için <code>feed.xml</code> akışını herhangi bir RSS okuyucusuna ekleyebilirsiniz.</td></tr>
+    <tr><th scope="row">Arama ve Filtreleme</th><td>Ana sayfada il, hukuki aşama, dosya numarası, proje adı, şirket veya sektör üzerinden arama yapabilirsiniz. Liste varsayılan olarak <strong>yasal süresi en erken dolacak</strong> dosyalardan başlayarak sıralanır. <strong>Bağlantıyı Kopyala</strong> düğmesiyle seçili filtreleri doğrudan bağlantı (URL) olarak paylaşabilirsiniz.</td></tr>
+    <tr><th scope="row">Harita Görünümü</th><td>Haritadaki noktalar aktif filtrelere göre anlık güncellenir. Beyaz çerçeveli noktalar doğrudan PDF metninden çıkarılmış kesin koordinatları, yarı saydam noktalar ise koordinat tablosu okunamayan dosyaların yaklaşık il merkezini gösterir. Satır içindeki <strong>Haritada göster</strong> düğmesi ilgili dosyanın konumuna odaklanır.</td></tr>
+    <tr><th scope="row">Ön Özet Sayfaları</th><td>Her dosyanın özet sayfası; proje üstverilerini, yasal süre bilgisini, haritayı, sayfa numaralı (<code translate="no">[s. N]</code>) otomatik ön incelemeyi ve doğrudan resmi PDF bağlantısını bir arada sunar. Sayfalar <strong>Yazdır / PDF</strong> düğmesiyle mahkeme dosyasına uygun biçimde yazdırılabilir veya ham Markdown (<code translate="no">.md</code>) olarak indirilebilir.</td></tr>
+    <tr><th scope="row">Sürüm ve Süreç Takibi</th><td>İncelenen her PDF dosyasının SHA-256 özeti, sayfa sayısı ve yükleme tarihi arşivlenir. Aynı dosya numarasında yeni aşama ilan edildiğinde süreç zaman çizelgesi oluşturulur; PDF değiştirildiğinde veya aynı bölgede/ruhsatta bağlantılı kayıt tespit edildiğinde ilgili dosyalar birbirine bağlanır.</td></tr>
+    <tr><th scope="row">3 km Çevre Taraması</th><td>Kesin koordinat çıkarılabilen dosyalarda, OpenStreetMap verisi üzerinden proje çevresindeki 3 km yarıçap içinde yer alan yerleşim, su kaynağı, orman, korunan alan ve tarım/zeytinlik kayıtları referans amaçlı listelenir.</td></tr>
+    <tr><th scope="row">RSS 2.0 Akışı</th><td>Güncel duyuruları siteyi düzenli ziyaret etmeden takip etmek için <code translate="no">feed.xml</code> akışını herhangi bir RSS okuyucusuna ekleyebilirsiniz.</td></tr>
   </table>
 
   <h2 id="sureler">3. Duyuru Aşamaları ve Yasal Süreler</h2>
   <p class="sub">Platformdaki süre sayaçları ÇED Yönetmeliği (31907 RG ve güncel değişiklikler) ile 2577 sayılı İYUK hükümlerine göre bilgilendirme amaçlı hesaplanır:</p>
   <table class="kv">
-    <tr><th>ÇED Süreci Başlayan (m. 8 / m. 16)</th><td>Proje başvurusunun alındığını ve inceleme sürecinin başladığını gösteren erken aşama ilanıdır. Kesin bir 10 günlük düşme süresi doğurmaz; karar verilinceye kadar yazılı görüş iletilebilir.</td></tr>
-    <tr><th>HKT (m. 9) ve İDK (m. 11–12)</th><td>Halkın Katılımı Toplantısı (HKT) ile İnceleme Değerlendirme Komisyonu (İDK) toplantı duyurularıdır. İlan metninde toplantı tarihi yer alıyorsa sayaç bu tarihe göre hesaplanır.</td></tr>
-    <tr><th>Nihai ÇED Askı Süresi (m. 14)</th><td>İDK tarafından son şekli verilen Ek-1 Nihai ÇED Raporu, kamuoyunun görüş ve önerileri için <strong>10 takvim günü</strong> süreyle askıda ilan edilir.</td></tr>
-    <tr><th>Nihai Kararlar (İYUK m. 20/A)</th><td><em>ÇED Olumlu</em>, <em>ÇED Olumlu (Kapsam Ek-2)</em> veya <em>ÇED Gerekli Değildir</em> kararlarına karşı idari yargıda dava açma süresi ilan tarihinden itibaren <strong>30 takvim günüdür</strong>. 2577 sayılı İYUK Madde 11 kapsamında idareye yapılan başvurular bu süreyi durdurmaz.</td></tr>
+    <tr><th scope="row">ÇED Süreci Başlayan (m. 8 / m. 16)</th><td>Proje başvurusunun alındığını ve inceleme sürecinin başladığını gösteren erken aşama ilanıdır. Kesin bir 10 günlük düşme süresi doğurmaz; karar verilinceye kadar yazılı görüş iletilebilir.</td></tr>
+    <tr><th scope="row">HKT (m. 9) ve İDK (m. 11–12)</th><td>Halkın Katılımı Toplantısı (HKT) ile İnceleme Değerlendirme Komisyonu (İDK) toplantı duyurularıdır. İlan metninde toplantı tarihi yer alıyorsa sayaç bu tarihe göre hesaplanır.</td></tr>
+    <tr><th scope="row">Nihai ÇED Askı Süresi (m. 14)</th><td>İDK tarafından son şekli verilen Ek-1 Nihai ÇED Raporu, kamuoyunun görüş ve önerileri için <strong>10 takvim günü</strong> süreyle askıda ilan edilir.</td></tr>
+    <tr><th scope="row">Nihai Kararlar (İYUK m. 20/A)</th><td><em>ÇED Olumlu</em>, <em>ÇED Olumlu (Kapsam Ek-2)</em> veya <em>ÇED Gerekli Değildir</em> kararlarına karşı idari yargıda dava açma süresi ilan tarihinden itibaren <strong>30 takvim günüdür</strong>. 2577 sayılı İYUK Madde 11 kapsamında idareye yapılan başvurular bu süreyi durdurmaz.</td></tr>
   </table>
 
   <h2 id="sinirlar">4. Veri Kaynakları ve Sınırlar</h2>
   <ul>
-    <li><strong>Birincil kaynak:</strong> Tüm kayıtlar ve PDF bağlantıları Bakanlığın kamuya açık <code>eced-duyuru.csb.gov.tr</code> portalından alınır; platform resmi bir kurum değildir.</li>
+    <li><strong>Birincil kaynak:</strong> Tüm kayıtlar ve PDF bağlantıları Bakanlığın kamuya açık <code translate="no">eced-duyuru.csb.gov.tr</code> portalından alınır; platform resmi bir kurum değildir.</li>
     <li><strong>Metin ve OCR sınırı:</strong> Otomatik tarama yalnızca metin katmanı içeren PDF sayfalarını okur. Taranmış görüntü veya harita eklerinin sayısı raporda ayrıca belirtilir.</li>
-    <li><strong>Otomatik ön özetler:</strong> Yapay zeka destekli özetler, resmi PDF'ten seçilen sayfalara dayanır ve tüm ifadeler <code>[s. N]</code> sayfa numarasıyla verilir. Hata veya eksiklik barındırabileceğinden her bulgunun doğrudan resmi PDF üzerinden doğrulanması gerekir.</li>
+    <li><strong>Otomatik ön özetler:</strong> Yapay zeka destekli özetler, resmi PDF'ten seçilen sayfalara dayanır ve tüm ifadeler <code translate="no">[s. N]</code> sayfa numarasıyla verilir. Hata veya eksiklik barındırabileceğinden her bulgunun doğrudan resmi PDF üzerinden doğrulanması gerekir.</li>
     <li><strong>OpenStreetMap verisi:</strong> 3 km çevre taraması gönüllü harita verisine dayanır; kadastro, tapu veya resmi koruma sınırı yerine geçmez.</li>
   </ul>
 
-  <div class="notice">
+  <footer class="notice">
     <strong>Yasal Bilgilendirme:</strong> Bu platform yalnızca kamuya açık verilerin erişilebilirliğini artırmak amacıyla hazırlanmıştır ve hukuki danışmanlık niteliği taşımaz. Kesin yasal sürelerin, mevzuat hükümlerinin ve başvuru koşullarının ilgili resmi kaynaklar ve hukukçular tarafından teyit edilmesi gerekir.
-  </div>
-</div>
+  </footer>
+</main>
 <script>
 {THEME_JS}
 {ANALYTICS_JS}
@@ -1844,6 +2420,7 @@ def build_site(
                 actions.append(f'<a class="btn-secondary" href="{_esc(pdf_url)}" target="_blank" rel="noopener" data-card-action="pdf">Resmi PDF ↗</a>')
             if portal_url:
                 actions.append(f'<a class="quiet-link" href="{_esc(portal_url)}" target="_blank" rel="noopener" data-card-action="portal">e-ÇED Kaydı #{_esc(fid)} ↗</a>')
+        actions.append(f'<button type="button" class="quiet-link" data-focus-map="{idx}">Haritada göster</button>')
 
         llm_info = llm_summaries.get(fid)
         llm_badge = ""
@@ -1870,15 +2447,14 @@ def build_site(
         else:
             title_html = title_text
 
-        # Tier 1 quiet metadata line (all location/scope/coord info preserved, zero boxes)
         ctx_parts = [
             f'<span class="ctx-loc">{_esc(f.get("province", ""))} / {_esc(f.get("district", ""))}</span>',
             f'<span class="{"ctx-ek1" if is_ek1 else ""}">{_esc(f.get("project_type", ""))}</span>',
             f'<span>{_esc(f.get("sector", ""))}</span>',
         ]
         if precision == "exact_pdf":
-            ctx_parts.append('<span class="ctx-geo">● PDF Koordinatı</span>')
-        ctx_left_html = '<span class="ctx-sep">·</span>'.join(ctx_parts)
+            ctx_parts.append('<span class="ctx-geo">PDF Koordinatı</span>')
+        ctx_left_html = '<span class="ctx-sep" aria-hidden="true">·</span>'.join(ctx_parts)
 
         map_items.append(
             {
@@ -1890,7 +2466,11 @@ def build_site(
                 "color": _marker_color(f, has_digest),
                 "province": f.get("province", ""),
                 "district": f.get("district", ""),
-                "title": (f.get("project_name") or "")[:120],
+                "title": (
+                    (f.get("project_name") or "")[:117].rstrip() + "…"
+                    if len(f.get("project_name") or "") > 120
+                    else (f.get("project_name") or "")
+                ),
                 "stage": f.get("decision_type", ""),
                 "stage_bucket": stage_bucket,
                 "annex": f.get("project_type", ""),
@@ -1900,16 +2480,8 @@ def build_site(
             }
         )
 
-        card_classes = ["card"]
-        if is_urgent:
-            card_classes.append("urgent-edge")
-        elif is_ek1:
-            card_classes.append("ek1")
-        if has_rev_alert:
-            card_classes.append("has-rev")
-
         cards_html.append(
-            f"""<article class="{' '.join(card_classes)}"
+            f"""<article class="docket-row"
   data-idx="{idx}"
   data-fid="{_esc(fid)}"
   data-urgency="{urgency_rank}"
@@ -1922,22 +2494,24 @@ def build_site(
   data-exactgeo="{'1' if precision == 'exact_pdf' else '0'}"
   data-annex="{_esc(f.get('project_type', ''))}"
   data-search="{_esc(search_blob)}">
-  <div class="card-ctx">
-    <div class="ctx-left">{ctx_left_html}</div>
-    <div class="ctx-right">{f'#{_esc(fid)} · ' if fid else ''}{_esc(f.get('announcement_date_tr', ''))}</div>
+  {_clock_cell_html(f, clock)}
+  <div class="row-body">
+    <div class="card-ctx">
+      <div class="ctx-left">{ctx_left_html}</div>
+      <div class="ctx-right" translate="no">{f'#{_esc(fid)} · ' if fid else ''}{_esc(f.get('announcement_date_tr', ''))}</div>
+    </div>
+    <h2 class="title" style="border-top:none;padding-top:0;margin:0;font-size:0.97rem;">{title_html}</h2>
+    <div class="owner-line">{_esc(f.get('project_owner', ''))}</div>
+    <div class="badges">
+      <span class="badge">{_esc(f.get('decision_type', ''))}</span>
+      {llm_badge}
+      {_revision_badges_html(rev_entry)}
+      {gis_high_badge}
+    </div>
+    {body_html}
+    {_format_rev_inline(rev_entry)}
+    <div class="actions">{''.join(actions)}</div>
   </div>
-  <div class="title">{title_html}</div>
-  <div class="owner-line">{_esc(f.get('project_owner', ''))}</div>
-  <div class="badges">
-    <span class="badge">{_esc(f.get('decision_type', ''))}</span>
-    {_clock_badge_html(clock)}
-    {llm_badge}
-    {_revision_badges_html(rev_entry)}
-    {gis_high_badge}
-  </div>
-  {body_html}
-  {_format_rev_inline(rev_entry)}
-  <div class="actions">{''.join(actions)}</div>
 </article>"""
         )
 
@@ -1946,6 +2520,7 @@ def build_site(
         for p in provinces_present
     )
 
+    urgent_7d_count = sum(1 for f in shown_filings if _urgency_rank_value(f) <= 7)
     built_at = datetime.now().strftime("%Y-%m-%d %H:%M")
     map_json = json.dumps(map_items, ensure_ascii=False)
 
@@ -1954,6 +2529,7 @@ def build_site(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+{_head_assets_html("")}
 {_canonical_head_html(site_url, "")}
   <title>Türkiye e-ÇED İzleme Platformu — 81 İl Yasal Süre ve Revizyon Takibi</title>
   <link rel="alternate" type="application/rss+xml" title="Türkiye e-ÇED İzleme RSS" href="feed.xml" />
@@ -1962,63 +2538,61 @@ def build_site(
 </head>
 <body data-page="index">
 {_topbar_html('index')}
-<div class="wrap">
+<main id="main-content" class="wrap">
   <header class="masthead">
     <div class="masthead-left">
       <h1>Türkiye e-ÇED İzleme Platformu</h1>
       <p class="sub">81 ildeki kamuya açık ÇED duyuruları, 10/30 günlük yasal süreler, SHA-256 PDF revizyon takibi ve sayfa kaynaklı teknik ön özetler.</p>
     </div>
     <div class="masthead-right">
-      <span>Güncelleme: <code>{_esc(built_at)}</code></span>
-      <a class="btn-secondary" href="rehber.html" data-track-event="guide_opened" data-track-detail="hero">Nasıl Kullanılır? →</a>
+      <span>Güncelleme: <code translate="no">{_esc(built_at)}</code></span>
+      <a class="btn-secondary" href="rehber.html" data-track-event="guide_opened" data-track-detail="hero">Kullanım Rehberi →</a>
     </div>
   </header>
 
-  <section class="kpi-line" aria-label="Özet göstergeler">
-    <span class="kpi-item"><strong>{total}</strong> duyuru ({len(provinces_present)} ilde aktif)</span>
-    <span class="kpi-sep">·</span>
-    <span class="kpi-item accent"><strong>{active_count}</strong> aktif yasal süre</span>
-    <span class="kpi-sep">·</span>
-    <span class="kpi-item"><strong>{ek1_count}</strong> Ek-1</span>
-    <span class="kpi-sep">·</span>
-    <span class="kpi-item"><strong>{digested_count}</strong> ön özet hazır</span>
-    <span class="kpi-sep">·</span>
-    <span class="kpi-item rev"><strong>{rev_alert_cards}</strong> revizyon / süreç</span>
+  <section class="kpi-strip" aria-label="Özet göstergeler">
+    <span class="kpi-cell"><strong>{total}</strong> duyuru ({len(provinces_present)} il)</span>
+    <span class="kpi-cell urgent"><strong>{urgent_7d_count}</strong> ≤7g acil süre</span>
+    <span class="kpi-cell accent"><strong>{active_count}</strong> aktif yasal süre</span>
+    <span class="kpi-cell"><strong>{ek1_count}</strong> Ek-1</span>
+    <span class="kpi-cell"><strong>{digested_count}</strong> ön özet hazır</span>
+    <span class="kpi-cell rev"><strong>{rev_alert_cards}</strong> revizyon / süreç</span>
   </section>
 
   <section class="map-box" id="map-box">
     <div class="map-bar">
       <div class="map-legend-inline">
         <strong>Harita</strong>
-        <span><span class="dot" style="background:#d92d20"></span>≤7g acil</span>
-        <span><span class="dot" style="background:#d97706"></span>8–15g / HKT-İDK</span>
-        <span><span class="dot" style="background:#16a34a"></span>&gt;15g aktif</span>
-        <span><span class="dot" style="background:#175cd3"></span>m. 8/16</span>
-        <span><span class="dot" style="background:#667085"></span>Süresi doldu</span>
+        <span><span class="dot" style="background:#B91C1C" aria-hidden="true"></span>≤7g acil</span>
+        <span><span class="dot" style="background:#924D07" aria-hidden="true"></span>8–15g / HKT-İDK</span>
+        <span><span class="dot" style="background:#146340" aria-hidden="true"></span>&gt;15g aktif</span>
+        <span><span class="dot" style="background:#0F5C6E" aria-hidden="true"></span>m. 8/16</span>
+        <span><span class="dot" style="background:#596875" aria-hidden="true"></span>Süresi doldu</span>
       </div>
-      <button type="button" class="ghost-btn" id="map-toggle">Haritayı Gizle</button>
+      <button type="button" class="ghost-btn" id="map-toggle" aria-expanded="true" aria-controls="map">Haritayı Gizle</button>
     </div>
-    <div id="map"></div>
+    <div id="map" role="region" aria-label="Türkiye 81 il e-ÇED duyuru haritası"></div>
   </section>
 
-  <section class="controls-panel">
+  <section class="controls-panel" aria-label="Arama ve filtreler">
     <div class="controls-row">
-      <input id="q" type="search" placeholder="İl, ilçe, proje adı, şirket, sektör veya #ID ara…" />
-      <select id="prov" class="filter-select" aria-label="İl filtresi">
+      <label for="q" class="visually-hidden">Duyurularda ara</label>
+      <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="İl, ilçe, proje adı, şirket, sektör veya #ID ara…" />
+      <select id="prov" name="il" class="filter-select" aria-label="İl filtresi">
         <option value="">Tüm İller ({len(provinces_present)})</option>
         {prov_options}
       </select>
-      <select id="sort" class="filter-select" aria-label="Sıralama ölçütü">
+      <select id="sort" name="sira" class="filter-select" aria-label="Sıralama ölçütü">
         <option value="urgent" selected>Sırala: En acil süre</option>
         <option value="newest">Sırala: En yeni</option>
         <option value="rev">Sırala: Revizyon / süreç</option>
         <option value="digest">Sırala: Ön özetliler</option>
         <option value="ek1">Sırala: Ek-1 öncelikli</option>
       </select>
-      <button type="button" class="ghost-btn" id="adv-toggle">Gelişmiş ▾</button>
+      <button type="button" class="ghost-btn" id="adv-toggle" aria-expanded="false" aria-controls="adv-row">Gelişmiş ▾</button>
     </div>
     <div class="controls-row advanced-row" id="adv-row">
-      <select id="stage" class="filter-select" aria-label="Aşama filtresi">
+      <select id="stage" name="asama" class="filter-select" aria-label="Aşama filtresi">
         <option value="">Tüm Hukuki Aşamalar</option>
         <option value="iyuk_20a">İYUK 20/A (30 gün)</option>
         <option value="aski_10d">Madde 14 Askı (10 gün)</option>
@@ -2029,12 +2603,15 @@ def build_site(
       <span class="sub" style="font-size:0.8rem;">Beyaz çerçeveli harita noktaları PDF metninden çıkarılmış kesin koordinatları gösterir.</span>
     </div>
     <div class="controls-row">
-      <button class="pill active" data-filter="all" type="button">Tümü</button>
-      <button class="pill" data-filter="active" type="button">Aktif Süreler</button>
-      <button class="pill" data-filter="digest" type="button">Ön Özeti Hazır</button>
-      <button class="pill" data-filter="ek1" type="button">Ek-1</button>
-      <button class="pill rev-pill" data-filter="rev" type="button">Revizyon / Süreç ({rev_alert_cards})</button>
+      <div class="seg-group" role="group" aria-label="Hızlı filtreler">
+        <button class="seg-btn active" data-filter="all" type="button" aria-pressed="true">Tümü</button>
+        <button class="seg-btn" data-filter="active" type="button" aria-pressed="false">Aktif Süreler</button>
+        <button class="seg-btn" data-filter="digest" type="button" aria-pressed="false">Ön Özeti Hazır</button>
+        <button class="seg-btn" data-filter="ek1" type="button" aria-pressed="false">Ek-1</button>
+        <button class="seg-btn rev-seg" data-filter="rev" type="button" aria-pressed="false">Revizyon / Süreç ({rev_alert_cards})</button>
+      </div>
       <div class="ctrl-right">
+        <span id="share-status" class="visually-hidden" aria-live="polite"></span>
         <button class="ghost-btn" id="share-btn" type="button">Bağlantıyı Kopyala</button>
         <button class="ghost-btn" id="reset-btn" type="button" style="display:none;">Sıfırla</button>
       </div>
@@ -2042,21 +2619,21 @@ def build_site(
   </section>
 
   <div class="list-meta">
-    <span id="count">Toplam {total} duyuru</span>
+    <span id="count" aria-live="polite">Toplam {total} duyuru</span>
     <span id="page-info"></span>
   </div>
-  <main class="cards" id="cards">
+  <div class="docket-ledger" id="cards">
     {''.join(cards_html)}
-  </main>
+  </div>
   <div class="pager" id="pager" style="display:none;">
     <button type="button" id="load-more-btn">Daha fazla göster</button>
     <button type="button" class="pager-all" id="show-all-btn">Tümünü göster</button>
   </div>
 
-  <div class="notice">
+  <footer class="notice">
     <strong>Yasal Bilgilendirme:</strong> Tüm kayıtlar T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın kamuya açık e-ÇED duyuru portalından alınmaktadır. İYUK Madde 20/A uyarınca ÇED kararlarına karşı iptal davası süresi <strong>30 gündür</strong> ve <em>İYUK Madde 11 başvuruları bu süreyi durdurmaz</em>. Kesin tarih ve süreçler için hukukçulara danışınız.
-  </div>
-</div>
+  </footer>
+</main>
 <script src="{LEAFLET_JS}"></script>
 <script>
 {THEME_JS}
@@ -2066,7 +2643,7 @@ def build_site(
   const PAGE_SIZE = 20;
   const cardsContainer = document.getElementById('cards');
   const cards = [...document.querySelectorAll('#cards article')];
-  const pills = [...document.querySelectorAll('button.pill')];
+  const pills = [...document.querySelectorAll('button.seg-btn')];
   const q = document.getElementById('q');
   const prov = document.getElementById('prov');
   const stageSel = document.getElementById('stage');
@@ -2075,6 +2652,7 @@ def build_site(
   const advRow = document.getElementById('adv-row');
   const resetBtn = document.getElementById('reset-btn');
   const shareBtn = document.getElementById('share-btn');
+  const shareStatus = document.getElementById('share-status');
   const countEl = document.getElementById('count');
   const pageInfoEl = document.getElementById('page-info');
   const pagerEl = document.getElementById('pager');
@@ -2083,8 +2661,19 @@ def build_site(
   const mapBox = document.getElementById('map-box');
   const mapToggle = document.getElementById('map-toggle');
   const mapItems = {map_json};
+  const mapItemByIdx = new Map(mapItems.map(it => [it.idx, it]));
+  const markerByIdx = new Map();
   let mode = 'all';
   let pageLimit = PAGE_SIZE;
+
+  function setModeUi(nextMode) {{
+    mode = nextMode;
+    pills.forEach(x => {{
+      const isAct = x.dataset.filter === nextMode;
+      x.classList.toggle('active', isAct);
+      x.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+    }});
+  }}
 
   // Restore filters from shareable URL query params (?il=...&filtre=...&q=...&asama=...&sira=...)
   const params = new URLSearchParams(window.location.search);
@@ -2093,13 +2682,14 @@ def build_site(
   if (params.get('asama')) {{
     stageSel.value = params.get('asama');
     advRow.classList.add('open');
+    advToggle.setAttribute('aria-expanded', 'true');
+    advToggle.textContent = 'Gelişmiş ▴';
   }}
   if (params.get('sira')) sortSel.value = params.get('sira');
   if (params.get('filtre')) {{
     const fm = params.get('filtre');
     if (['all', 'active', 'digest', 'ek1', 'rev'].includes(fm)) {{
-      mode = fm;
-      pills.forEach(x => x.classList.toggle('active', x.dataset.filter === fm));
+      setModeUi(fm);
     }}
   }}
 
@@ -2124,14 +2714,18 @@ def build_site(
   }}
 
   // Collapsible map state persisted in localStorage
-  if (localStorage.getItem('eced_map_hidden') === '1') {{
-    mapBox.classList.add('collapsed');
-    mapToggle.textContent = 'Haritayı Göster';
-  }}
+  try {{
+    if (localStorage.getItem('eced_map_hidden') === '1') {{
+      mapBox.classList.add('collapsed');
+      mapToggle.textContent = 'Haritayı Göster';
+      mapToggle.setAttribute('aria-expanded', 'false');
+    }}
+  }} catch {{}}
   mapToggle.addEventListener('click', () => {{
     const collapsed = mapBox.classList.toggle('collapsed');
     mapToggle.textContent = collapsed ? 'Haritayı Göster' : 'Haritayı Gizle';
-    localStorage.setItem('eced_map_hidden', collapsed ? '1' : '0');
+    mapToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    try {{ localStorage.setItem('eced_map_hidden', collapsed ? '1' : '0'); }} catch {{}}
     window.__ecedTrack('map_interacted', {{ page: 'index', detail: collapsed ? 'toggle_hide' : 'toggle_show' }});
     if (!collapsed && map) {{
       setTimeout(() => map.invalidateSize(), 60);
@@ -2141,6 +2735,7 @@ def build_site(
   advToggle.addEventListener('click', () => {{
     const open = advRow.classList.toggle('open');
     advToggle.textContent = open ? 'Gelişmiş ▴' : 'Gelişmiş ▾';
+    advToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   }});
 
   function sortCards() {{
@@ -2185,6 +2780,7 @@ def build_site(
   function renderMap(matchedIdxSet) {{
     if (!layerGroup) return;
     layerGroup.clearLayers();
+    markerByIdx.clear();
     const bounds = [];
     for (const item of mapItems) {{
       if (!matchedIdxSet.has(item.idx)) continue;
@@ -2194,7 +2790,7 @@ def build_site(
         color: isExact ? '#ffffff' : item.color,
         weight: isExact ? 2 : 1,
         fillColor: item.color,
-        fillOpacity: isExact ? 0.92 : 0.52
+        fillOpacity: isExact ? 0.92 : 0.54
       }});
       const links = [];
       if (item.digest_url) links.push(`<a href="${{item.digest_url}}" data-track-event="digest_opened" data-track-page="index" data-track-fid="${{escHtml(item.fid)}}" data-track-prov="${{escHtml(item.province)}}" data-track-stage="${{escHtml(item.stage_bucket)}}" data-track-detail="map"><strong>Ön Özeti Aç →</strong></a>`);
@@ -2203,7 +2799,7 @@ def build_site(
       marker.bindPopup(
         `<strong>${{escHtml(item.province)}} / ${{escHtml(item.district)}}</strong><br/>` +
         `${{escHtml(item.title)}}<br/>` +
-        `<span style="color:#667085">${{escHtml(item.stage)}} · ${{escHtml(item.annex)}} · ${{escHtml(item.date)}} · ${{locNote}}</span><br/>` +
+        `<span style="color:var(--muted)">${{escHtml(item.stage)}} · ${{escHtml(item.annex)}} · ${{escHtml(item.date)}} · ${{locNote}}</span><br/>` +
         links.join(' · ')
       );
       marker.on('popupopen', () => {{
@@ -2216,6 +2812,7 @@ def build_site(
         }});
       }});
       marker.addTo(layerGroup);
+      markerByIdx.set(item.idx, marker);
       bounds.push([item.lat, item.lon]);
     }}
     if (prov.value && bounds.length > 0) {{
@@ -2289,6 +2886,32 @@ def build_site(
   }}
 
   cardsContainer.addEventListener('click', (ev) => {{
+    const mapBtn = ev.target && ev.target.closest ? ev.target.closest('[data-focus-map]') : null;
+    if (mapBtn && map) {{
+      const idx = Number(mapBtn.dataset.focusMap);
+      const item = mapItemByIdx.get(idx);
+      const marker = markerByIdx.get(idx);
+      if (item) {{
+        if (mapBox.classList.contains('collapsed')) {{
+          mapBox.classList.remove('collapsed');
+          mapToggle.textContent = 'Haritayı Gizle';
+          mapToggle.setAttribute('aria-expanded', 'true');
+          try {{ localStorage.setItem('eced_map_hidden', '0'); }} catch {{}}
+          map.invalidateSize();
+        }}
+        mapBox.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
+        map.setView([item.lat, item.lon], item.precision === 'exact_pdf' ? 12 : 8);
+        if (marker) marker.openPopup();
+        window.__ecedTrack('map_interacted', {{
+          page: 'index',
+          filing_id: item.fid || '',
+          province: item.province || '',
+          stage: item.stage_bucket || '',
+          detail: 'row_focus'
+        }});
+      }}
+      return;
+    }}
     const link = ev.target && ev.target.closest ? ev.target.closest('[data-card-action]') : null;
     if (!link) return;
     const card = link.closest('article');
@@ -2322,7 +2945,8 @@ def build_site(
   shareBtn.addEventListener('click', async () => {{
     try {{
       await navigator.clipboard.writeText(window.location.href);
-      shareBtn.textContent = 'Kopyalandı ✓';
+      shareBtn.textContent = 'Kopyalandı';
+      if (shareStatus) shareStatus.textContent = 'Filtre bağlantısı panoya kopyalandı.';
       window.__ecedTrack('copy_action', {{
         page: 'index',
         province: prov.value || '',
@@ -2332,12 +2956,11 @@ def build_site(
       setTimeout(() => (shareBtn.textContent = 'Bağlantıyı Kopyala'), 2000);
     }} catch (e) {{
       shareBtn.textContent = 'Kopyalanamadı';
+      if (shareStatus) shareStatus.textContent = 'Bağlantı kopyalanamadı.';
     }}
   }});
   pills.forEach(p => p.addEventListener('click', () => {{
-    pills.forEach(x => x.classList.remove('active'));
-    p.classList.add('active');
-    mode = p.dataset.filter;
+    setModeUi(p.dataset.filter);
     const n = apply(true);
     trackFilter(`pill:${{mode}}`, n);
   }}));
@@ -2345,8 +2968,7 @@ def build_site(
     q.value = '';
     prov.value = '';
     stageSel.value = '';
-    mode = 'all';
-    pills.forEach(x => x.classList.toggle('active', x.dataset.filter === 'all'));
+    setModeUi('all');
     apply(true);
   }});
   q.addEventListener('input', () => {{

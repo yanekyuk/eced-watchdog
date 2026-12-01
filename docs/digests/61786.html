@@ -3,225 +3,401 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#14293A" />
+  <script>(function(){try{var s=localStorage.getItem("eced_theme");if(s==="light"||s==="dark"){document.documentElement.setAttribute("data-theme",s);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=s;}}catch(e){}})();</script>
+  <link rel="preload" href="../assets/fonts/public-sans-400-700-normal-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/public-sans-400-700-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
   <link rel="canonical" href="https://ced.yanekyuk.com/digests/61786" />
   <script>if(location.hostname==="yanekyuk.github.io"||location.hostname==="eced-watchdog.my-account-c56.workers.dev"){var p=(location.hostname==="yanekyuk.github.io"?location.pathname.replace(/^\/eced-watchdog/,''):location.pathname)||'/';location.replace("https://ced.yanekyuk.com"+p+location.search+location.hash);}</script>
   <title>e-ÇED Ön Özet #61786 — KARAMAN / MERKEZ</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
 :root {
-  --bg: #f8f9fb;
-  --surface: #ffffff;
-  --surface-subtle: #f2f4f7;
-  --border: #e4e7ec;
-  --border-strong: #cfd5df;
-  --text: #101828;
-  --text-secondary: #344054;
-  --muted: #667085;
-  --accent: #175cd3;
-  --accent-soft: #eff8ff;
-  --red: #b42318;
-  --red-soft: #fef3f2;
-  --red-border: #fecdca;
-  --amber: #b54708;
-  --amber-soft: #fffaeb;
-  --amber-border: #fedf89;
-  --green: #067647;
-  --green-soft: #ecfdf3;
-  --green-border: #abefc6;
-  --violet: #5925dc;
-  --violet-soft: #f4f3ff;
-  --violet-border: #d9d6fe;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
-  --radius: 10px;
+  color-scheme: light dark;
+  --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --shell: #14293A;
+  --shell-hover: #1D384E;
+  --shell-ink: #F4F7F8;
+  --shell-muted: #A6BCCB;
+  --shell-accent: #4CC0D4;
+
+  --bg: #F3F5F6;
+  --surface: #FFFFFF;
+  --surface-subtle: #EAEFF1;
+  --border: #D5DDE2;
+  --border-strong: #AEB9C2;
+  --text: #131B22;
+  --text-secondary: #3B4954;
+  --muted: #596875;
+
+  --accent: #0F5C6E;
+  --accent-deep: #0B4452;
+  --accent-soft: #E8F3F5;
+  --accent-border: #B3D4DC;
+
+  --red: #B91C1C;
+  --red-soft: #FDF2F2;
+  --red-border: #F2B8B5;
+
+  --amber: #924D07;
+  --amber-soft: #FEF7EC;
+  --amber-border: #E9C78F;
+
+  --green: #146340;
+  --green-soft: #ECF7F1;
+  --green-border: #A7D9BF;
+
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  accent-color: var(--accent);
+  scrollbar-color: var(--border-strong) var(--bg);
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f131a;
-    --surface: #161b24;
-    --surface-subtle: #1d2430;
-    --border: #273040;
-    --border-strong: #39465c;
-    --text: #eaedf2;
-    --text-secondary: #c5cdd9;
-    --muted: #8a95a6;
-    --accent: #6cb0ff;
-    --accent-soft: rgba(108, 176, 255, 0.14);
-    --red: #ff857a;
-    --red-soft: rgba(248, 81, 73, 0.13);
-    --red-border: rgba(248, 81, 73, 0.36);
-    --amber: #f0b849;
-    --amber-soft: rgba(210, 153, 34, 0.13);
-    --amber-border: rgba(210, 153, 34, 0.36);
-    --green: #4cc38a;
-    --green-soft: rgba(63, 185, 80, 0.13);
-    --green-border: rgba(63, 185, 80, 0.36);
-    --violet: #bda3ff;
-    --violet-soft: rgba(158, 119, 237, 0.15);
-    --violet-border: rgba(158, 119, 237, 0.38);
-    --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    --shell: #0A131A;
+    --shell-hover: #142430;
+    --shell-ink: #E6EDF2;
+    --shell-muted: #8CA3B3;
+    --shell-accent: #4CC0D4;
+
+    --bg: #0E171F;
+    --surface: #14212B;
+    --surface-subtle: #1B2B38;
+    --border: #273A4A;
+    --border-strong: #3B5368;
+    --text: #E6EDF2;
+    --text-secondary: #B4C2CD;
+    --muted: #8496A4;
+
+    --accent: #4CC0D4;
+    --accent-deep: #72D0E0;
+    --accent-soft: rgba(76, 192, 212, 0.14);
+    --accent-border: rgba(76, 192, 212, 0.34);
+
+    --red: #F87171;
+    --red-soft: rgba(248, 113, 113, 0.13);
+    --red-border: rgba(248, 113, 113, 0.36);
+
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, 0.12);
+    --amber-border: rgba(251, 191, 36, 0.36);
+
+    --green: #4ADE80;
+    --green-soft: rgba(74, 222, 128, 0.12);
+    --green-border: rgba(74, 222, 128, 0.34);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0f131a;
-  --surface: #161b24;
-  --surface-subtle: #1d2430;
-  --border: #273040;
-  --border-strong: #39465c;
-  --text: #eaedf2;
-  --text-secondary: #c5cdd9;
-  --muted: #8a95a6;
-  --accent: #6cb0ff;
-  --accent-soft: rgba(108, 176, 255, 0.14);
-  --red: #ff857a;
-  --red-soft: rgba(248, 81, 73, 0.13);
-  --red-border: rgba(248, 81, 73, 0.36);
-  --amber: #f0b849;
-  --amber-soft: rgba(210, 153, 34, 0.13);
-  --amber-border: rgba(210, 153, 34, 0.36);
-  --green: #4cc38a;
-  --green-soft: rgba(63, 185, 80, 0.13);
-  --green-border: rgba(63, 185, 80, 0.36);
-  --violet: #bda3ff;
-  --violet-soft: rgba(158, 119, 237, 0.15);
-  --violet-border: rgba(158, 119, 237, 0.38);
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
+  --shell: #0A131A;
+  --shell-hover: #142430;
+  --shell-ink: #E6EDF2;
+  --shell-muted: #8CA3B3;
+  --shell-accent: #4CC0D4;
+
+  --bg: #0E171F;
+  --surface: #14212B;
+  --surface-subtle: #1B2B38;
+  --border: #273A4A;
+  --border-strong: #3B5368;
+  --text: #E6EDF2;
+  --text-secondary: #B4C2CD;
+  --muted: #8496A4;
+
+  --accent: #4CC0D4;
+  --accent-deep: #72D0E0;
+  --accent-soft: rgba(76, 192, 212, 0.14);
+  --accent-border: rgba(76, 192, 212, 0.34);
+
+  --red: #F87171;
+  --red-soft: rgba(248, 113, 113, 0.13);
+  --red-border: rgba(248, 113, 113, 0.36);
+
+  --amber: #FBBF24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
+  --amber-border: rgba(251, 191, 36, 0.36);
+
+  --green: #4ADE80;
+  --green-soft: rgba(74, 222, 128, 0.12);
+  --green-border: rgba(74, 222, 128, 0.34);
 }
-* { box-sizing: border-box; }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
   background: var(--bg);
   color: var(--text);
-  line-height: 1.6;
-  font-size: 15px;
+  line-height: 1.58;
+  font-size: 0.9375rem;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  touch-action: manipulation;
+}
+a:hover { text-decoration: underline; color: var(--accent-deep); }
+button, input, select { font-family: inherit; touch-action: manipulation; }
 
-/* Unified Sticky Topbar */
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Visually hidden & accessible skip link */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+.skip-link:focus-visible {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  z-index: 2000;
+  padding: 8px 14px;
+  background: var(--shell);
+  color: var(--shell-ink);
+  border: 2px solid var(--shell-accent);
+  border-radius: var(--radius-xs);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Committed Aegean-Slate Shell Topbar */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 900;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background: var(--shell);
+  color: var(--shell-ink);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 0 rgba(19, 27, 34, 0.12);
+}
+.topbar :where(a, button):focus-visible {
+  outline: 2px solid var(--shell-accent);
+  outline-offset: 2px;
 }
 .topbar-inner {
-  max-width: 1120px;
+  max-width: 1200px;
+  min-block-size: 52px;
   margin: 0 auto;
-  padding: 10px 20px;
+  padding: 6px 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px 16px;
 }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: var(--text);
+  gap: 9px;
+  color: var(--shell-ink);
   font-weight: 700;
-  font-size: 0.96rem;
-  letter-spacing: -0.01em;
+  font-size: 0.97rem;
+  letter-spacing: -0.015em;
+  text-decoration: none;
 }
-.brand:hover { text-decoration: none; color: var(--accent); }
+.brand:hover { text-decoration: none; color: #ffffff; }
 .brand-scope {
-  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 600;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 2px 7px;
-  border-radius: 999px;
+  color: var(--shell-accent);
+  border: 1px solid rgba(76, 192, 212, 0.42);
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  letter-spacing: 0.02em;
 }
 .nav-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 .nav-link {
-  padding: 5px 10px;
-  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  padding: 6px 11px;
+  border-radius: var(--radius-xs);
+  border-bottom: 2px solid transparent;
   font-size: 0.84rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--shell-muted);
+  transition: color 0.12s, background-color 0.12s;
 }
-.nav-link:hover { background: var(--surface-subtle); text-decoration: none; color: var(--text); }
-.nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.nav-link:hover {
+  background: var(--shell-hover);
+  color: var(--shell-ink);
+  text-decoration: none;
+}
+.nav-link.active {
+  color: var(--shell-ink);
+  font-weight: 600;
+  border-bottom-color: var(--shell-accent);
+}
 .theme-btn {
-  margin-left: 4px;
+  margin-left: 8px;
+  min-block-size: 32px;
   padding: 5px 10px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   background: transparent;
-  color: var(--muted);
+  color: var(--shell-muted);
   cursor: pointer;
-  font-size: 0.79rem;
+  font-size: 0.78rem;
   font-weight: 500;
+  transition: color 0.12s, border-color 0.12s, background-color 0.12s;
 }
-.theme-btn:hover { border-color: var(--border-strong); color: var(--text); }
+.theme-btn:hover {
+  border-color: var(--shell-accent);
+  color: var(--shell-ink);
+  background: var(--shell-hover);
+}
 
-/* Layout */
-.wrap { max-width: 1120px; margin: 0 auto; padding: 22px 20px 72px; }
-.wrap.narrow { max-width: 900px; }
-h1 { margin: 0 0 6px; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.02em; }
-h2 { margin: 28px 0 10px; font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.01em; }
-h3 { margin: 16px 0 8px; font-size: 0.96rem; line-height: 1.35; }
-.sub { color: var(--muted); font-size: 0.91rem; margin: 0; }
+/* Page Containers & Headings */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 20px 20px 68px; }
+.wrap.narrow { max-width: 920px; }
+h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.32rem, 1.15rem + 0.65vw, 1.56rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h2 {
+  margin: 32px 0 10px;
+  padding-top: 12px;
+  border-top: 2px solid var(--text);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  scroll-margin-top: 68px;
+}
+h3 {
+  margin: 20px 0 8px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.35;
+  scroll-margin-top: 68px;
+}
+.sub { color: var(--muted); font-size: 0.89rem; margin: 0; }
+.prose p, .guide-prose > p, .guide-prose li {
+  font-family: var(--font-serif);
+  font-size: 1.01rem;
+  line-height: 1.68;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+.guide-prose > p { margin: 0 0 12px; }
+.guide-prose ul { margin: 8px 0 16px; padding-left: 22px; }
+.guide-prose li { margin-bottom: 7px; }
 
-/* Compact Masthead */
+/* Masthead */
 .masthead {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px 20px;
-  margin-bottom: 16px;
+  gap: 10px 20px;
+  margin-bottom: 14px;
 }
-.masthead-left { max-width: 720px; }
+.masthead-left { max-width: 760px; }
 .masthead-right {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
-.kpi-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 18px;
-  padding: 10px 16px;
+
+/* Flat Ruled Telemetry Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   margin-bottom: 14px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font-size: 0.84rem;
-  color: var(--muted);
-  box-shadow: var(--shadow);
+  border-top: 2px solid var(--text);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
 }
-.kpi-item { display: inline-flex; align-items: baseline; gap: 5px; }
-.kpi-item strong {
+.kpi-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 10px;
+  border-right: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+.kpi-cell:last-child { border-right: none; }
+.kpi-cell strong {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--text);
-  font-size: 0.96rem;
   font-variant-numeric: tabular-nums;
 }
-.kpi-item.accent strong { color: var(--accent); }
-.kpi-item.rev strong { color: var(--violet); }
-.kpi-sep { color: var(--border-strong); user-select: none; }
+.kpi-cell.urgent strong { color: var(--red); }
+.kpi-cell.accent strong { color: var(--accent); }
+.kpi-cell.rev strong { color: var(--amber); }
 
-/* Map Card */
+/* Flat Map Frame */
 .map-box {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-xs);
   overflow: hidden;
   margin-bottom: 14px;
-  box-shadow: var(--shadow);
 }
 .map-bar {
   display: flex;
@@ -229,27 +405,26 @@ h3 { margin: 16px 0 8px; font-size: 0.96rem; line-height: 1.35; }
   align-items: center;
   justify-content: space-between;
   gap: 8px 14px;
-  padding: 9px 14px;
-  background: var(--surface);
+  padding: 8px 14px;
+  background: var(--surface-subtle);
   border-bottom: 1px solid var(--border);
   font-size: 0.8rem;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 .map-box.collapsed .map-bar { border-bottom: none; }
 .map-box.collapsed #map { display: none; }
-.map-legend-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-#map { width: 100%; height: 320px; background: var(--surface-subtle); }
+.map-legend-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+#map { width: 100%; height: 300px; background: var(--surface-subtle); }
 #digest-map { width: 100%; height: 300px; background: var(--surface-subtle); }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
 
-/* Streamlined Controls */
+/* Filter & Search Toolbar */
 .controls-panel {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px 14px;
-  margin-bottom: 14px;
-  box-shadow: var(--shadow);
+  border-radius: var(--radius-xs);
+  padding: 11px 14px;
+  margin-bottom: 12px;
 }
 .controls-row {
   display: flex;
@@ -265,121 +440,234 @@ h3 { margin: 16px 0 8px; font-size: 0.96rem; line-height: 1.35; }
 .advanced-row { display: none; }
 .advanced-row.open { display: flex; }
 input[type="search"], select.filter-select {
-  padding: 7px 11px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: var(--bg);
+  min-block-size: 36px;
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
   color: var(--text);
-  font-size: 0.87rem;
+  font-size: 0.875rem;
 }
-input[type="search"]:focus, select.filter-select:focus {
-  outline: 2px solid var(--accent-soft);
+input[type="search"]::placeholder { color: var(--muted); }
+input[type="search"]:focus-visible, select.filter-select:focus-visible {
   border-color: var(--accent);
 }
-input[type="search"] { flex: 1 1 240px; }
-select.filter-select { min-width: 155px; }
-button.pill {
+input[type="search"] { flex: 1 1 250px; min-width: 0; }
+select.filter-select { min-width: 160px; }
+
+/* Segmented Rectangular Filter Controls */
+.seg-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background: var(--surface-subtle);
+}
+button.seg-btn {
+  min-block-size: 32px;
   padding: 5px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
+  border: none;
+  border-right: 1px solid var(--border);
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 600;
+  transition: background-color 0.12s, color 0.12s;
 }
-button.pill:hover { background: var(--surface-subtle); color: var(--text); }
-button.pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; }
-button.pill.rev-pill.active { background: var(--violet); border-color: var(--violet); }
-.ctrl-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+button.seg-btn:last-child { border-right: none; }
+button.seg-btn:hover { background: var(--surface); color: var(--text); }
+button.seg-btn.active {
+  background: var(--shell);
+  color: var(--shell-ink);
+}
+button.seg-btn.rev-seg.active {
+  background: var(--amber);
+  color: #ffffff;
+}
+.ctrl-right { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 button.ghost-btn {
-  padding: 5px 9px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--muted);
+  min-block-size: 32px;
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
   cursor: pointer;
   font-size: 0.79rem;
-  font-weight: 500;
+  font-weight: 600;
+  transition: border-color 0.12s, color 0.12s, background-color 0.12s;
 }
-button.ghost-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-subtle); }
+button.ghost-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+}
 
-/* Calm Two-Tier Cards */
+/* High-Density Statutory Clock Ledger */
 .list-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 10px;
-  font-size: 0.83rem;
+  margin-bottom: 8px;
+  font-size: 0.8125rem;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
-.cards { display: flex; flex-direction: column; gap: 10px; }
-.card {
+.docket-ledger {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 15px 18px;
-  box-shadow: var(--shadow);
-  transition: border-color 0.12s;
+  border-radius: var(--radius-xs);
 }
-.card:hover { border-color: var(--border-strong); }
-.card.urgent-edge { border-left: 3px solid var(--red); }
-.card.ek1 { border-left: 3px solid var(--accent); }
-.card.has-rev { border-left: 3px solid var(--violet); }
-.card.urgent-edge.has-rev { border-left: 3px solid var(--red); }
+.docket-row {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.12s;
+}
+.docket-row:last-child { border-bottom: none; }
+.docket-row:hover { background: var(--bg); }
+.docket-row.row-highlight {
+  background: var(--accent-soft);
+}
 
-/* Tier 1: Quiet Metadata Context Row (zero boxes!) */
+/* Left Statutory Countdown Column */
+.clock-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px 12px;
+  border-right: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.clock-cell.urgent {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.clock-cell.warn {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+.clock-cell.active-ok {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.clock-cell.open-proc {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.clock-cell.expired {
+  background: var(--surface-subtle);
+  color: var(--muted);
+}
+.clock-num {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.clock-code {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+.clock-date {
+  font-size: 0.72rem;
+  opacity: 0.85;
+  line-height: 1.2;
+}
+.clock-bar {
+  margin-top: 4px;
+  width: 100%;
+  height: 3px;
+  background: rgba(19, 27, 34, 0.12);
+  overflow: hidden;
+}
+:root[data-theme="dark"] .clock-bar { background: rgba(230, 237, 242, 0.14); }
+.clock-bar-fill {
+  height: 100%;
+  background: currentColor;
+}
+
+/* Right Filing Body Column */
+.row-body {
+  padding: 11px 16px;
+  min-width: 0;
+}
 .card-ctx {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: 4px 12px;
-  font-size: 0.79rem;
+  font-size: 0.78rem;
   color: var(--muted);
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
-.ctx-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.ctx-loc { color: var(--text-secondary); font-weight: 600; }
-.ctx-ek1 { color: var(--accent); font-weight: 600; }
-.ctx-geo { color: var(--green); font-weight: 500; }
-.ctx-sep { color: var(--border-strong); }
-.ctx-right { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ctx-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.ctx-loc { color: var(--text); font-weight: 600; }
+.ctx-ek1 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.ctx-geo { color: var(--green); font-weight: 600; }
+.ctx-sep { color: var(--border-strong); user-select: none; }
+.ctx-right {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 
-.title { font-weight: 650; font-size: 1.01rem; line-height: 1.38; color: var(--text); margin: 0; }
+.title {
+  font-weight: 600;
+  font-size: 0.97rem;
+  line-height: 1.36;
+  letter-spacing: -0.005em;
+  color: var(--text);
+  margin: 0;
+}
 .title a { color: var(--text); }
-.title a:hover { color: var(--accent); text-decoration: none; }
-.owner-line { font-size: 0.82rem; color: var(--muted); margin: 3px 0 0; }
+.title a:hover { color: var(--accent); text-decoration: underline; }
+.owner-line { font-size: 0.8125rem; color: var(--muted); margin: 2px 0 0; }
 
-/* Tier 2: Signal Pills (Status, Clock, Findings, Revision ONLY) */
-.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+/* Sharp Structural Signal Tags */
+.badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-size: 0.74rem;
-  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  font-size: 0.73rem;
+  font-weight: 600;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   color: var(--text-secondary);
 }
-.badge.urgent { background: var(--red-soft); border-color: var(--red-border); color: var(--red); font-weight: 600; }
-.badge.warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); font-weight: 600; }
-.badge.ok { background: var(--green-soft); border-color: var(--green-border); color: var(--green); font-weight: 600; }
-.badge.info { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
-.badge.rev { background: var(--violet-soft); border-color: var(--violet-border); color: var(--violet); font-weight: 600; }
-.badge.muted { color: var(--muted); }
+.badge.urgent { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
+.badge.warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+.badge.ok { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+.badge.info { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+.badge.rev { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+.badge.muted { color: var(--muted); font-weight: 500; }
 
-/* Calm 2-line Clamped Summary */
 .summary-clamp {
-  margin: 9px 0 0;
-  font-size: 0.87rem;
+  margin: 7px 0 0;
+  font-size: 0.855rem;
   color: var(--text-secondary);
-  line-height: 1.52;
+  line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -388,55 +676,86 @@ button.ghost-btn:hover { color: var(--text); border-color: var(--border-strong);
 .summary-clamp.muted { color: var(--muted); }
 
 .rev-inline {
-  margin-top: 8px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  background: var(--violet-soft);
-  border: 1px solid var(--violet-border);
-  font-size: 0.8rem;
+  margin-top: 7px;
+  padding: 5px 9px;
+  border-radius: var(--radius-xs);
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  font-size: 0.79rem;
   color: var(--text-secondary);
 }
-.rev-inline strong { color: var(--violet); }
+.rev-inline strong { color: var(--amber); }
 
-/* Quiet Action Row */
+/* Quiet Inline Action Row */
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
-  font-size: 0.82rem;
-  margin-top: 10px;
-  padding-top: 9px;
+  gap: 8px 14px;
+  font-size: 0.8rem;
+  margin-top: 8px;
+  padding-top: 7px;
   border-top: 1px solid var(--border);
 }
 .btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 12px;
-  border-radius: 7px;
+  min-block-size: 30px;
+  padding: 4px 11px;
+  border-radius: var(--radius-xs);
   background: var(--accent);
   color: #ffffff;
   font-weight: 600;
-  font-size: 0.81rem;
+  font-size: 0.79rem;
+  border: 1px solid var(--accent);
+  transition: background-color 0.12s, border-color 0.12s;
 }
-.btn-primary:hover { text-decoration: none; filter: brightness(1.06); }
+:root[data-theme="dark"] .btn-primary { color: #0A131A; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primary { color: #0A131A; }
+}
+.btn-primary:hover {
+  text-decoration: none;
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: #ffffff;
+}
+:root[data-theme="dark"] .btn-primary:hover { color: #0A131A; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primary:hover { color: #0A131A; }
+}
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 11px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: var(--surface-subtle);
-  color: var(--text-secondary);
-  font-weight: 500;
-  font-size: 0.81rem;
+  min-block-size: 30px;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.79rem;
   cursor: pointer;
+  transition: border-color 0.12s, background-color 0.12s;
 }
-.btn-secondary:hover { text-decoration: none; border-color: var(--border-strong); color: var(--text); }
-.quiet-link { color: var(--muted); font-weight: 500; }
-.quiet-link:hover { color: var(--accent); }
+.btn-secondary:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+.quiet-link {
+  color: var(--muted);
+  font-weight: 500;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.quiet-link:hover { color: var(--accent); text-decoration: underline; }
 
 /* Pagination Bar */
 .pager {
@@ -445,15 +764,16 @@ button.ghost-btn:hover { color: var(--text); border-color: var(--border-strong);
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 .pager button {
-  padding: 8px 18px;
-  border-radius: 8px;
+  min-block-size: 36px;
+  padding: 7px 16px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--text);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -465,15 +785,40 @@ button.ghost-btn:hover { color: var(--text); border-color: var(--border-strong);
   font-weight: 500;
 }
 
-/* Digest & Guide Tables, Accordions, Callouts */
+/* Digest & Guide Flat Panels, Tables, Accordions */
+.sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 14px 16px;
+  margin: 10px 0;
+}
+.sheet.summary-sheet p:first-child {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.66;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+.integrity-strip {
+  padding: 9px 14px;
+  margin: 14px 0;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
 table.kv {
   width: 100%;
   border-collapse: collapse;
   margin: 12px 0;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   background: var(--surface);
-  border-radius: var(--radius);
-  overflow: hidden;
   border: 1px solid var(--border);
 }
 table.kv th, table.kv td {
@@ -483,7 +828,13 @@ table.kv th, table.kv td {
   vertical-align: top;
 }
 table.kv tr:last-child th, table.kv tr:last-child td { border-bottom: none; }
-table.kv th { width: 240px; background: var(--surface-subtle); color: var(--text); font-weight: 600; }
+table.kv th {
+  width: 240px;
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-weight: 600;
+  text-wrap: balance;
+}
 table.data-tbl {
   width: 100%;
   border-collapse: collapse;
@@ -491,8 +842,7 @@ table.data-tbl {
   font-size: 0.84rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
+  font-variant-numeric: tabular-nums;
 }
 table.data-tbl th, table.data-tbl td {
   border-bottom: 1px solid var(--border);
@@ -500,45 +850,64 @@ table.data-tbl th, table.data-tbl td {
   text-align: left;
   vertical-align: top;
 }
-table.data-tbl th { background: var(--surface-subtle); font-weight: 600; color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; }
+table.data-tbl th {
+  background: var(--surface-subtle);
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+}
 table.data-tbl tr:last-child td { border-bottom: none; }
 code {
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   padding: 1px 5px;
-  border-radius: 5px;
+  border-radius: var(--radius-xs);
   font-size: 0.84em;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pno {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 blockquote {
   margin: 10px 0;
   padding: 12px 16px;
-  border-left: 3px solid var(--accent);
+  border: 1px solid var(--border);
   background: var(--surface-subtle);
-  border-radius: 0 8px 8px 0;
+  border-radius: var(--radius-xs);
   font-size: 0.89rem;
   color: var(--text-secondary);
 }
 .callout {
-  padding: 14px 16px;
-  border-radius: var(--radius);
+  padding: 13px 16px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border);
   background: var(--surface);
-  margin: 14px 0;
+  margin: 12px 0;
 }
-.callout.rev { background: var(--violet-soft); border-color: var(--violet-border); }
+.callout.rev { background: var(--amber-soft); border-color: var(--amber-border); }
+.callout.urgent { background: var(--red-soft); border-color: var(--red-border); }
 details.accordion {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  margin: 10px 0;
+  border-radius: var(--radius-xs);
+  margin: 8px 0;
   overflow: hidden;
 }
 details.accordion summary {
-  padding: 12px 16px;
+  padding: 11px 15px;
   cursor: pointer;
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.91rem;
   color: var(--text);
   list-style: none;
   display: flex;
@@ -549,12 +918,16 @@ details.accordion summary {
 details.accordion summary::-webkit-details-marker { display: none; }
 details.accordion summary::after {
   content: "+";
-  font-size: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
   color: var(--muted);
-  font-weight: 400;
+  font-weight: 600;
 }
 details.accordion[open] summary::after { content: "−"; }
-details.accordion[open] summary { border-bottom: 1px solid var(--border); background: var(--surface-subtle); }
+details.accordion[open] summary {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
 .accordion-body { padding: 14px 16px; }
 .timeline {
   list-style: none;
@@ -575,52 +948,33 @@ details.accordion[open] summary { border-bottom: 1px solid var(--border); backgr
   border: 2px solid var(--surface);
 }
 .hit { margin: 8px 0; font-size: 0.87rem; line-height: 1.55; }
-.pno { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
 .notice {
   margin-top: 32px;
   padding: 13px 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
   background: var(--surface-subtle);
   font-size: 0.82rem;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
-.toc-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 20px; }
-.toc-pills a {
-  padding: 5px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
+.guide-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.guide-toc a {
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--text-secondary);
   font-size: 0.81rem;
-  font-weight: 500;
+  font-weight: 600;
 }
-.toc-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-.step-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 12px;
-  margin: 14px 0 22px;
-}
-.step-num {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 5px;
-}
-pre.template-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 18px;
-  overflow-x: auto;
-  font-size: 0.84rem;
-  line-height: 1.55;
-  white-space: pre-wrap;
-}
+.guide-toc a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .section-head-row {
   display: flex;
   flex-wrap: wrap;
@@ -628,56 +982,150 @@ pre.template-box {
   justify-content: space-between;
   gap: 10px;
 }
-.leaflet-popup-content { color: #101828; font-size: 0.84rem; line-height: 1.45; }
-/* Calm muted editorial map styling on free OSM tiles (markers on overlay-pane stay full color) */
+
+/* Leaflet Map Presentation */
+.leaflet-popup-content {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+.leaflet-popup-content a { color: var(--accent); }
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 2px;
+  box-shadow: 0 4px 12px rgba(19, 27, 34, 0.22);
+}
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+.leaflet-container a.leaflet-popup-close-button:hover { color: var(--text); }
+.leaflet-bar {
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background-color: var(--surface);
+  color: var(--text);
+  border-bottom-color: var(--border);
+}
+.leaflet-bar a:hover { background-color: var(--surface-subtle); }
+.leaflet-control-attribution {
+  background: var(--surface) !important;
+  color: var(--muted) !important;
+}
+.leaflet-control-attribution a { color: var(--accent) !important; }
 .leaflet-tile-pane {
-  filter: saturate(0.32) contrast(0.96) brightness(1.03);
+  filter: saturate(0.42) contrast(0.96) brightness(1.02);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .leaflet-tile-pane {
-    filter: invert(1) hue-rotate(180deg) saturate(0.32) brightness(0.88) contrast(0.94);
+    filter: invert(1) hue-rotate(180deg) saturate(0.36) brightness(0.86) contrast(0.95);
   }
 }
 :root[data-theme="dark"] .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(180deg) saturate(0.32) brightness(0.88) contrast(0.94);
+  filter: invert(1) hue-rotate(180deg) saturate(0.36) brightness(0.86) contrast(0.95);
 }
-@media (max-width: 700px) {
-  table.kv th { width: 140px; }
-  #map { height: 270px; }
-  .topbar-inner { padding: 9px 14px; }
-  .wrap { padding: 16px 14px 54px; }
+
+/* Responsive Field Breakpoint */
+@media (max-width: 960px) {
+  .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kpi-cell { border-bottom: 1px solid var(--border); }
+  .kpi-cell:nth-child(3n) { border-right: none; }
+  .kpi-cell:nth-last-child(-n+3) { border-bottom: none; }
 }
+@media (max-width: 720px) {
+  .topbar-inner { padding: 6px 14px; }
+  .wrap { padding: 14px 14px 54px; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-cell { justify-content: flex-start; text-align: left; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .kpi-cell:nth-child(3n) { border-right: 1px solid var(--border); }
+  .kpi-cell:nth-child(2n) { border-right: none; }
+  .kpi-cell:nth-last-child(-n+2) { border-bottom: none; }
+  .docket-row { grid-template-columns: 1fr; }
+  .clock-cell {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+  }
+  .clock-bar { display: none; }
+  .row-body { padding: 10px 12px; }
+  table.kv th { width: 132px; }
+  #map { height: 240px; }
+}
+@media (pointer: coarse) {
+  .nav-link, button.seg-btn, button.ghost-btn, .btn-primary, .btn-secondary {
+    min-block-size: 40px;
+  }
+}
+
+/* Courtroom-Ready Print Stylesheet */
 @media print {
-  .topbar, .no-print, #digest-map, .map-box { display: none !important; }
-  body { background: #ffffff; color: #000000; font-size: 11pt; }
-  .card, table.kv, table.data-tbl, details.accordion { box-shadow: none; break-inside: avoid; }
-  details.accordion { border: 1px solid #ccc; }
-  a { color: #000000; text-decoration: underline; }
+  .topbar, .no-print, #digest-map, .map-box, .skip-link { display: none !important; }
+  :root, :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-subtle: #f5f6f7;
+    --border: #9aa3ab;
+    --border-strong: #6b757d;
+    --text: #111315;
+    --text-secondary: #222629;
+    --muted: #4b5563;
+    --accent: #111315;
+    --red: #111315;
+    --amber: #111315;
+    --green: #111315;
+    --red-soft: #ffffff;
+    --amber-soft: #ffffff;
+    --green-soft: #ffffff;
+    --accent-soft: #ffffff;
+  }
+  body { background: #ffffff; color: #111315; font-size: 10.5pt; line-height: 1.5; }
+  .wrap { max-width: none; padding: 0; }
+  h2 { border-top: 1.5pt solid #111315; page-break-after: avoid; }
+  .sheet, .callout, table.kv, table.data-tbl, details.accordion, .notice, .integrity-strip {
+    box-shadow: none;
+    break-inside: avoid;
+    border: 1pt solid #8a96a0;
+  }
+  a { color: #111315; text-decoration: underline; }
 }
 </style>
 </head>
 <body data-page="digest">
-<nav class="topbar">
+<a class="skip-link visually-hidden" href="#main-content">İçeriğe geç</a>
+<header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../index.html">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/><circle cx="12" cy="12" r="2.2" fill="#4CC0D4" stroke="none"/></svg>
       <span>Türkiye e-ÇED İzleme</span>
-      <span class="brand-scope">81 İl</span>
+      <span class="brand-scope" translate="no">81 İL</span>
     </a>
-    <div class="nav-links">
-      <a class="nav-link " href="../index.html">Duyurular</a>
-      <a class="nav-link " href="../rehber.html" data-track-event="guide_opened" data-track-detail="topbar">Kullanım Rehberi</a>
+    <nav class="nav-links" aria-label="Ana">
+      <a class="nav-link "  href="../index.html">Duyurular</a>
+      <a class="nav-link "  href="../rehber.html" data-track-event="guide_opened" data-track-detail="topbar">Kullanım Rehberi</a>
       <a class="nav-link" href="../feed.xml" data-track-event="rss_clicked" data-track-detail="topbar">RSS</a>
       <a class="nav-link" href="https://eced-duyuru.csb.gov.tr/eced-prod/duyurular.xhtml" target="_blank" rel="noopener" data-track-event="portal_clicked" data-track-detail="topbar">Resmi e-ÇED ↗</a>
-      <button id="theme-toggle" class="theme-btn" type="button">Tema</button>
-    </div>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Tema değiştir">Tema</button>
+    </nav>
   </div>
-</nav>
-<div class="wrap narrow">
+</header>
+<main id="main-content" class="wrap narrow">
   <header style="margin-bottom:16px;">
     <div class="card-ctx no-print" style="margin-bottom:8px;">
       <span><a href="../index.html">← Duyurulara dön</a> · <strong>KARAMAN / MERKEZ</strong> · Ek-2 · I., II. ve V. Grup Madenler</span>
-      <span><code>#61786</code> · 19.11.2026</span>
+      <span class="ctx-right"><code translate="no">#61786</code> · 19.11.2026</span>
     </div>
     <h1>Mermer Ocağı (S: 202600148 ER:3542481)</h1>
     <p class="sub">MEDMAR MERMER MADENCİLİK SAN. VE TİC. A.Ş.</p>
@@ -687,7 +1135,7 @@ pre.template-box {
       <span class="badge rev">1 İlişkili</span>
       
     </div>
-    <div class="actions no-print" style="border-top:none;padding-top:4px;">
+    <div class="actions no-print" style="border-top:none;padding-top:6px;">
       <a class="btn-primary" href="http://eced.csb.gov.tr/jsp/dosya/dosyaGoster.htm?tempAd=sign3819887545429237251.pdf&amp;orjinalAd=MEDMARPTD.pdf&amp;yuklemeTarihi=2026-11-18" target="_blank" rel="noopener" data-track-event="official_pdf_clicked" data-track-fid="61786" data-track-prov="KARAMAN" data-track-stage="process_open" data-track-detail="digest">Resmi PDF Dosyası ↗</a>
       <a class="btn-secondary" href="http://eced.csb.gov.tr/jsp/ek1/61786" target="_blank" rel="noopener" data-track-event="portal_clicked" data-track-fid="61786" data-track-prov="KARAMAN" data-track-stage="process_open" data-track-detail="digest">e-ÇED Portal Kaydı ↗</a>
       <a class="btn-secondary" href="61786.md" data-track-event="markdown_downloaded" data-track-fid="61786" data-track-prov="KARAMAN" data-track-stage="process_open" data-track-detail="digest">Markdown (.md)</a>
@@ -696,23 +1144,23 @@ pre.template-box {
   </header>
 
   <table class="kv">
-    <tr><th>Hazırlayan Kuruluş</th><td>FAY ÇEVRE TEKNOLOJİLERİ MÜHENDİSLİK DANIŞMANLIK VE İNŞAAT SANAYİ TİCARET LİMİTED ŞİRKETİ</td></tr>
-    <tr><th>Sektör / Alt Sektör</th><td>I., II. ve V. Grup Madenler / II. Grup Madenler</td></tr>
-    <tr><th>Duyuru ve Yükleme</th><td>Duyuru: <code>19.11.2026</code> · Yükleme: <code>18/11/2026 09:35:52</code></td></tr>
-    <tr><th>PDF Kapsamı</th><td>96.94 MB · 392 sayfa (350 metin / 42 taranmış) · <a href="https://www.openstreetmap.org/?mlat=37.1891&amp;mlon=33.5756#map=12/37.1891/33.5756" target="_blank" rel="noopener">OpenStreetMap ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=37.1891,33.5756" target="_blank" rel="noopener">Google Haritalar ↗</a></td></tr>
+    <tr><th scope="row">Hazırlayan Kuruluş</th><td>FAY ÇEVRE TEKNOLOJİLERİ MÜHENDİSLİK DANIŞMANLIK VE İNŞAAT SANAYİ TİCARET LİMİTED ŞİRKETİ</td></tr>
+    <tr><th scope="row">Sektör / Alt Sektör</th><td>I., II. ve V. Grup Madenler / II. Grup Madenler</td></tr>
+    <tr><th scope="row">Duyuru ve Yükleme</th><td>Duyuru: <code translate="no">19.11.2026</code> · Yükleme: <code translate="no">18/11/2026 09:35:52</code></td></tr>
+    <tr><th scope="row">PDF Kapsamı</th><td>96.94&nbsp;MB · 392 sayfa (350 metin / 42 taranmış) · <a href="https://www.openstreetmap.org/?mlat=37.1891&amp;mlon=33.5756#map=12/37.1891/33.5756" target="_blank" rel="noopener">OpenStreetMap ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=37.1891,33.5756" target="_blank" rel="noopener">Google Haritalar ↗</a></td></tr>
   </table>
 
   <h2>Belge Bütünlüğü, Revizyon ve Süreç Geçmişi</h2>
 <p class="sub">Her PDF dosyasının SHA-256 özeti, yükleme tarihi ve teknik göstergeleri arşivlenir; 2009/7 Genelgesi kapsamındaki değişiklikler sürümler arası fark olarak kaydedilir.</p>
-<table class="data-tbl"><thead><tr><th>Sürüm</th><th>Arşiv Tarihi</th><th>Aşama</th><th>Yükleme Tarihi</th><th>Sayfa</th><th>SHA-256</th></tr></thead><tbody><tr><td><code>v1</code></td><td><code>2026-11-22T01:00:43</code></td><td>ÇED Süreci Başlayan</td><td><code>2026-11-18</code></td><td>392</td><td><code>1f92c0bc06f60709…</code></td></tr></tbody></table>
-<h3>Aynı İlçede İlişkili / Tekrar veya Parçalı Başvurular</h3><table class="data-tbl"><thead><tr><th>Dosya</th><th>Tarih</th><th>Aşama</th><th>Proje ve Eşleşme Nedeni</th></tr></thead><tbody><tr><td><code>#61787</code></td><td>25.11.2026</td><td><span class='badge'>ÇED Süreci Başlayan</span></td><td>MERMER OCAĞI (S: 202600174 ER:3542670)<br/><span class='sub'>Aynı ilçe ve proje sahibi (olası proje parçalama veya yeniden başvuru)</span></td></tr></tbody></table>
+<table class="data-tbl"><thead><tr><th scope="col">Sürüm</th><th scope="col">Arşiv Tarihi</th><th scope="col">Aşama</th><th scope="col">Yükleme Tarihi</th><th scope="col">Sayfa</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><code translate="no">v1</code></td><td><code translate="no">2026-11-22T01:00:43</code></td><td>ÇED Süreci Başlayan</td><td><code translate="no">2026-11-18</code></td><td>392</td><td><code translate="no">1f92c0bc06f60709…</code></td></tr></tbody></table>
+<h3>Aynı İlçede İlişkili / Tekrar veya Parçalı Başvurular</h3><table class="data-tbl"><thead><tr><th scope="col">Dosya</th><th scope="col">Tarih</th><th scope="col">Aşama</th><th scope="col">Proje ve Eşleşme Nedeni</th></tr></thead><tbody><tr><td><code translate="no">#61787</code></td><td>25.11.2026</td><td><span class='badge'>ÇED Süreci Başlayan</span></td><td>MERMER OCAĞI (S: 202600174 ER:3542670)<br/><span class='sub'>Aynı ilçe ve proje sahibi (olası proje parçalama veya yeniden başvuru)</span></td></tr></tbody></table>
 
   
-  <h2>Bilimsel Ön Değerlendirme <span class="badge">gemini-3.5-flash-lite</span></h2>
+  <h2>Bilimsel Ön Değerlendirme <span class="badge" translate="no">gemini-3.5-flash-lite</span></h2>
   <p class="sub">Resmi PDF'ten seçilen 23 sayfa (s.1, s.2, s.3, s.4, s.6, s.8, s.9, s.10, s.11, s.13, s.14, s.15, s.18, s.20, s.21, s.25, s.34, s.43, s.65, s.76, s.82, s.112, s.113) üzerinden üretilmiştir; her bulguyu <code>[s. N]</code> kaynağından doğrulayınız.</p>
-  <section class="card ek1" style="margin-top:10px;">
+  <section class="sheet summary-sheet" style="margin-top:10px;">
     <p style="margin-top:0;"><strong>Özet:</strong> Karaman ili Merkez ilçesi Taşkale Köyü sınırları içerisinde Medmar Mermer Madencilik San. ve Tic. A.Ş. tarafından 99,52 hektarlık ruhsat alanının 17,05 hektarlık kısmında mermer ocağı işletilmesi planlanmaktadır. Proje kapsamında yılda toplam 150.000 m3 malzeme (135.000 m3 pasa/moloz ve 15.000 m3 blok mermer) üretilmesi öngörülmekte olup, tahmini proje ömrü 26 yıl olarak hesaplanmıştır. Faaliyet alanı meri 1/100.000 ölçekli Çevre Düzeni Planına göre mera, tarla ve ham toprak vasıflı araziler üzerinde yer almaktadır.</p>
-    <details style="margin-top:10px;font-size:0.85rem;color:var(--muted);"><summary style="cursor:pointer;">English summary</summary><p style="margin:6px 0 0;">Medmar Mermer Madencilik A.Ş. plans to operate a marble quarry on a 17.05-hectare ÇED area within a 99.52-hectare licensed zone located in Taşkale Village, Central District, Karaman Province. The project anticipates an annual total material extraction of 150,000 m3 (comprising 135,000 m3 of waste/rubble and 15,000 m3 of block marble) with an estimated project life of 26 years. The project site encompasses pasture, arable land, and barren soil categories according to regional land-use plans.</p></details>
+    <details lang="en" style="margin-top:10px;font-size:0.86rem;color:var(--muted);"><summary style="cursor:pointer;">English summary</summary><p style="margin:6px 0 0;font-family:var(--font-serif);">Medmar Mermer Madencilik A.Ş. plans to operate a marble quarry on a 17.05-hectare ÇED area within a 99.52-hectare licensed zone located in Taşkale Village, Central District, Karaman Province. The project anticipates an annual total material extraction of 150,000 m3 (comprising 135,000 m3 of waste/rubble and 15,000 m3 of block marble) with an estimated project life of 26 years. The project site encompasses pasture, arable land, and barren soil categories according to regional land-use plans.</p></details>
     <div class="badges" style="margin-top:10px;">
       <span class="badge">Saha: Yalnızca literatür taramasına dayalı</span>
       <span class="badge">Mevsimsellik: İncelenen sayfalarda tespit edilemedi</span>
@@ -720,25 +1168,25 @@ pre.template-box {
     </div>
     <p class="sub" style="margin-top:10px;color:var(--text-secondary);"><strong>Zeytinlik ve Korunan Alanlar:</strong> Proje alanında 3573 sayılı Zeytincilik Kanunu kapsamında zeytinlik bulunmadığı, ayrıca EK-5 duyarlı yöreler listesinde yer alan milli park, tabiat parkı veya sit alanı bulunmadığı belirtilmiştir [s. 10].<br/>Dosyadaki flora ve fauna değerlendirmeleri tamamen geçmiş literatür taramalarına (Davis, Baytop, Demirsoy vb.) dayandırılmış olup, alanın ekosistem özelliklerini yansıtacak çok mevsimli ve sahipsiz/bağımsız arazi gözlem raporları dosyada sunulmamıştır [s. 67]. Birikimli bölgesel etki analizi ise somut nicel verilerden yoksun olup rutin ifadeler içermektedir.</p>
   </section>
-  <h3>Danıştay Ölçütlerine Göre Bilimsel ve Hukuki Bulgular</h3><section class="card"><div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">5403 / Orman / Korunan Alan</span> <strong>Mera ve Tarım Arazilerinde İzin Alınmadan ÇED Süreci Başlatılması</strong> <span class="pno">[s. 8, s. 9, s. 65]</span> — Proje alanı 1/100.000 ölçekli Çevre Düzeni Planına göre mera ve tarla vasıflı parseller üzerinde yer almaktadır [s. 8, 9]. 4342 sayılı Mera Kanunu ve 5403 sayılı Toprak Koruma ve Arazi Kullanımı Kanunu gereği zorunlu olan tahsis değişikliği ve tarım dışı kullanım izinleri alınmadan faaliyet yürütülemeyeceği belirtilse de, ÇED başvuru aşamasında bu kurum izinlerinin henüz temin edilmemiş olması mevzuata aykırılık teşkil etmektedir.</div>
+  <h3>Danıştay Ölçütlerine Göre Bilimsel ve Hukuki Bulgular</h3><section class="sheet"><div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">5403 / Orman / Korunan Alan</span> <strong>Mera ve Tarım Arazilerinde İzin Alınmadan ÇED Süreci Başlatılması</strong> <span class="pno">[s. 8, s. 9, s. 65]</span> — Proje alanı 1/100.000 ölçekli Çevre Düzeni Planına göre mera ve tarla vasıflı parseller üzerinde yer almaktadır [s. 8, 9]. 4342 sayılı Mera Kanunu ve 5403 sayılı Toprak Koruma ve Arazi Kullanımı Kanunu gereği zorunlu olan tahsis değişikliği ve tarım dışı kullanım izinleri alınmadan faaliyet yürütülemeyeceği belirtilse de, ÇED başvuru aşamasında bu kurum izinlerinin henüz temin edilmemiş olması mevzuata aykırılık teşkil etmektedir.</div>
 <div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">Flora / Fauna &amp; Mevsimsellik</span> <strong>Tek Mevsim ve Literatür Bazlı Yetersiz Flora-Fauna Envanteri</strong> <span class="pno">[s. 67]</span> — Flora ve fauna bölümünde arazi çalışmalarına atıf yapılsa da, verilerin tamamı geçmiş akademik literatür eserlerine ve genel haritalara dayandırılmıştır [s. 67]. Hassas ekosistemlerde mevsimsel değişimleri yansıtan özgün ve saha bazlı bir biyolojik çeşitlilik raporu eksiktir.</div>
 <div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Su / Hidrojeoloji</span> <strong>Yeraltı Suyu Seviyesi ve Proses Suyu Teminine İlişkin Belirsizlikler</strong> <span class="pno">[s. 21, s. 34]</span> — Proses faaliyetleri sırasında günlük 33,6 m3 su kullanılacağı ifade edilmesine rağmen [s. 34], bu suyun DSİ yeraltı suyu izni olmaksızın nereden ve hangi kaynaktan temin edileceği netleştirilmemiştir. Sadece suyla karşılaşılması durumunda çalışmanın durdurulacağı taahhüt edilmiştir [s. 21].</div></section>
-  <h3>Öne Çıkan Sayısal Bulgular</h3><table class="kv"><tr><th>Ruhsat Alanı</th><td>99,52 ha <span class="pno">[s. 8]</span></td></tr>
-<tr><th>ÇED Alanı</th><td>17,05 ha <span class="pno">[s. 8]</span></td></tr>
-<tr><th>Ocak Alanı</th><td>15,30 ha <span class="pno">[s. 25]</span></td></tr>
-<tr><th>Yıllık Toplam Üretim</th><td>150.000 m3/yıl (405.000 ton/yıl) <span class="pno">[s. 21]</span></td></tr>
-<tr><th>Blok Mermer Üretimi</th><td>15.000 m3/yıl (40.500 ton/yıl) <span class="pno">[s. 21]</span></td></tr>
-<tr><th>Pasa / Moloz Miktarı</th><td>135.000 m3/yıl (364.500 ton/yıl) <span class="pno">[s. 21]</span></td></tr>
-<tr><th>Proje Bedeli</th><td>14.450.000 TL <span class="pno">[s. 2]</span></td></tr>
-<tr><th>Proje Ömrü</th><td>26 yıl <span class="pno">[s. 21]</span></td></tr>
-<tr><th>En Yakın Yerleşim</th><td>5,8 km güneydoğu (Taşkale Köyü) <span class="pno">[s. 9]</span></td></tr>
-<tr><th>Çalışma Düzeni</th><td>12 ay/yıl, 300 gün/yıl, 16 saat/gün (2 vardiya) <span class="pno">[s. 21]</span></td></tr></table>
+  <h3>Öne Çıkan Sayısal Bulgular</h3><table class="kv"><tr><th scope="row">Ruhsat Alanı</th><td>99,52 ha <span class="pno">[s. 8]</span></td></tr>
+<tr><th scope="row">ÇED Alanı</th><td>17,05 ha <span class="pno">[s. 8]</span></td></tr>
+<tr><th scope="row">Ocak Alanı</th><td>15,30 ha <span class="pno">[s. 25]</span></td></tr>
+<tr><th scope="row">Yıllık Toplam Üretim</th><td>150.000 m3/yıl (405.000 ton/yıl) <span class="pno">[s. 21]</span></td></tr>
+<tr><th scope="row">Blok Mermer Üretimi</th><td>15.000 m3/yıl (40.500 ton/yıl) <span class="pno">[s. 21]</span></td></tr>
+<tr><th scope="row">Pasa / Moloz Miktarı</th><td>135.000 m3/yıl (364.500 ton/yıl) <span class="pno">[s. 21]</span></td></tr>
+<tr><th scope="row">Proje Bedeli</th><td>14.450.000 TL <span class="pno">[s. 2]</span></td></tr>
+<tr><th scope="row">Proje Ömrü</th><td>26 yıl <span class="pno">[s. 21]</span></td></tr>
+<tr><th scope="row">En Yakın Yerleşim</th><td>5,8 km güneydoğu (Taşkale Köyü) <span class="pno">[s. 9]</span></td></tr>
+<tr><th scope="row">Çalışma Düzeni</th><td>12 ay/yıl, 300 gün/yıl, 16 saat/gün (2 vardiya) <span class="pno">[s. 21]</span></td></tr></table>
   
   
-  <h3>Keşif ve Bilirkişi Heyeti İçin Önerilen Uzmanlık Alanları</h3><section class="card"><div class="badges" style="margin-top:0;"><span class="badge info">Şehir ve Bölge Plancısı</span> <span class="badge info">Ziraat Mühendisi</span> <span class="badge info">Orman Mühendisi</span> <span class="badge info">Hidrojeoloji Mühendisi</span> <span class="badge info">Biyolog</span> <span class="badge info">Çevre Mühendisi</span></div><p class="sub" style="margin-top:8px;">Bilirkişi heyetinin tek sayıda uzmandan oluşması, proje niteliğine uygun tüm disiplinleri içermesi ve plan kararlarıyla ilişkili davalarda Şehir ve Bölge Plancısına yer verilmesi gerekmektedir.</p></section>
-  <div class="section-head-row" style="margin-top:16px;"><h3 style="margin:0;">HKT Tutanakları ve Bilirkişi İçin Taslak Teknik Sorular</h3><button type="button" class="btn-secondary no-print" id="copy-qs-btn">Soruları Kopyala</button></div><section class="card" style="margin-top:8px;"><ul style="margin:0;padding-left:20px;"><li>Proje alanının 1/100.000 ölçekli Çevre Düzeni Planı&#x27;nda &#x27;Mera&#x27; ve &#x27;Tarla&#x27; olarak görülen kısımları için İl Tarım ve Orman Müdürlüğü&#x27;nden ve Mera Komisyonu&#x27;ndan alınmış kesin tahsis değişikliği izinleri PTD aşamasında neden tamamlanmamıştır? <span class="pno">[s. 8, s. 9]</span></li>
+  <h3>Keşif ve Bilirkişi Heyeti İçin Önerilen Uzmanlık Alanları</h3><section class="sheet"><div class="badges" style="margin-top:0;"><span class="badge info">Şehir ve Bölge Plancısı</span> <span class="badge info">Ziraat Mühendisi</span> <span class="badge info">Orman Mühendisi</span> <span class="badge info">Hidrojeoloji Mühendisi</span> <span class="badge info">Biyolog</span> <span class="badge info">Çevre Mühendisi</span></div><p class="sub" style="margin-top:8px;">Bilirkişi heyetinin tek sayıda uzmandan oluşması, proje niteliğine uygun tüm disiplinleri içermesi ve plan kararlarıyla ilişkili davalarda Şehir ve Bölge Plancısına yer verilmesi gerekmektedir.</p></section>
+  <div class="section-head-row" style="margin-top:20px;"><h3 style="margin:0;">HKT Tutanakları ve Bilirkişi İçin Taslak Teknik Sorular</h3><div style="display:flex;align-items:center;gap:8px;"><span id="copy-qs-status" class="visually-hidden" aria-live="polite"></span><button type="button" class="btn-secondary no-print" id="copy-qs-btn">Soruları Kopyala</button></div></div><section class="sheet" style="margin-top:8px;"><ul style="margin:0;padding-left:20px;"><li>Proje alanının 1/100.000 ölçekli Çevre Düzeni Planı&#x27;nda &#x27;Mera&#x27; ve &#x27;Tarla&#x27; olarak görülen kısımları için İl Tarım ve Orman Müdürlüğü&#x27;nden ve Mera Komisyonu&#x27;ndan alınmış kesin tahsis değişikliği izinleri PTD aşamasında neden tamamlanmamıştır? <span class="pno">[s. 8, s. 9]</span></li>
 <li>Günlük 33,6 m3 olarak hesaplanan proses suyu ihtiyacının hangi su kaynağından, hangi yasal izinlerle ve hangi miktarlarda çekileceği DSİ görüşüne dayanarak somut olarak açıklanmış mıdır? <span class="pno">[s. 21, s. 34]</span></li>
-<li>Alanda gerçekleştirileceği iddia edilen flora ve fauna incelemelerinin hangi tarihlerde ve hangi bilimsel metodolojiyle yapıldığını kanıtlayan orijinal arazi gözlem formları ve uzman imzalı raporlar neden PTD ekinde sunulmamıştır? <span class="pno">[s. 67]</span></li></ul><textarea id="qs-plain" style="display:none;">1. Proje alanının 1/100.000 ölçekli Çevre Düzeni Planı&#x27;nda &#x27;Mera&#x27; ve &#x27;Tarla&#x27; olarak görülen kısımları için İl Tarım ve Orman Müdürlüğü&#x27;nden ve Mera Komisyonu&#x27;ndan alınmış kesin tahsis değişikliği izinleri PTD aşamasında neden tamamlanmamıştır? [s. 8, s. 9]
+<li>Alanda gerçekleştirileceği iddia edilen flora ve fauna incelemelerinin hangi tarihlerde ve hangi bilimsel metodolojiyle yapıldığını kanıtlayan orijinal arazi gözlem formları ve uzman imzalı raporlar neden PTD ekinde sunulmamıştır? <span class="pno">[s. 67]</span></li></ul><textarea id="qs-plain" style="display:none;" aria-hidden="true">1. Proje alanının 1/100.000 ölçekli Çevre Düzeni Planı&#x27;nda &#x27;Mera&#x27; ve &#x27;Tarla&#x27; olarak görülen kısımları için İl Tarım ve Orman Müdürlüğü&#x27;nden ve Mera Komisyonu&#x27;ndan alınmış kesin tahsis değişikliği izinleri PTD aşamasında neden tamamlanmamıştır? [s. 8, s. 9]
 2. Günlük 33,6 m3 olarak hesaplanan proses suyu ihtiyacının hangi su kaynağından, hangi yasal izinlerle ve hangi miktarlarda çekileceği DSİ görüşüne dayanarak somut olarak açıklanmış mıdır? [s. 21, s. 34]
 3. Alanda gerçekleştirileceği iddia edilen flora ve fauna incelemelerinin hangi tarihlerde ve hangi bilimsel metodolojiyle yapıldığını kanıtlayan orijinal arazi gözlem formları ve uzman imzalı raporlar neden PTD ekinde sunulmamıştır? [s. 67]</textarea></section>
   <p class="sub" style="margin-top:10px;"><em>İnceleme sınırları:</em> Dosyanın ekler kısmında yer alan bazı haritalar, taahhütnameler ve kurum yazışmaları taranmış görsel formatta olduğundan metin madenciliği sınırlı düzeyde gerçekleştirilebilmiştir; ancak temel PTD metni ve tablo içerikleri tam olarak taranmıştır.</p>
@@ -746,7 +1194,7 @@ pre.template-box {
 
   <h2>Konum Haritası ve 3 km Çevre Taraması</h2>
   <div class="map-box">
-    <div id="digest-map"></div>
+    <div id="digest-map" role="region" aria-label="Proje konum haritası"></div>
     <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (67 nokta, datum: UTM-Z36/WGS84, sayfa: s.107, s.123, s.124, s.363).</span></div>
   </div>
   
@@ -757,24 +1205,24 @@ pre.template-box {
     <div class="accordion-body"><blockquote>KARAMAN ili MERKEZ,  ilcesinde KARAMAN ili MERKEZ,  ilçesi TAŞKALE KÖYÜ 202600148 RUHSAT NUMARALI SAHA mevkiindeki MEDMAR MERMER MADENCİLİK SAN. VE TİC. A.Ş. tarafından yapılması planlanan Mermer Ocağı (S: 202600148 ER:3542481) projesi ile ilgili olarak KARAMAN Valiliğimize sunulan P.T.D. Dosyası Çevresel Etki Değerlendirmesi Yönetmeliği&#x27;nin 16. maddesi doğrultusunda incelenmiş ve projeye ilişkin ÇED Süreci başlamıştır. İlgililere ve kamuoyuna duyurulur.</blockquote></div>
   </details>
   <details class="accordion">
-    <summary>Otomatik Metin Taraması (9 Deterministik Kontrol)</summary>
+    <summary>Otomatik Metin Taraması (11 Deterministik Kontrol)</summary>
     <div class="accordion-body">
-      <table class="kv" style="margin-top:0;"><tr><th>Saha veya arazi çalışması ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
-<tr><th>Literatür taraması ifadesi</th><td><span class="badge warn">Literatür ifadesi mevcut</span></td></tr>
-<tr><th>Mevsimsel örnekleme ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
-<tr><th>Kümülatif etki değerlendirmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
-<tr><th>3573 sayılı Zeytincilik Kanunu veya zeytinlik ifadesi</th><td><span class="badge urgent">Tespit edilemedi — PDF kontrolü gerekir</span></td></tr>
-<tr><th>Yeraltı suyu, akifer veya hidrojeoloji ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
-<tr><th>Endemik tür, IUCN veya Bern Sözleşmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
-<tr><th>Kapasite artışı, ilave ünite veya eşik değer ifadesi</th><td><span class="badge muted">Tespit edilmedi</span></td></tr>
-<tr><th>2009/7 Genelgesi veya yargı kararı sonrası revizyon ifadesi</th><td><span class="badge muted">Tespit edilmedi</span></td></tr>
-<tr><th>Kurum görüşleri (DSİ, İl Tarım, OGM, MAPEG)</th><td><span class="badge urgent">Tespit edilemedi — PDF kontrolü gerekir</span></td></tr>
-<tr><th>Deprem, fay hattı veya jeoteknik stabilite ifadesi</th><td><span class="badge muted">Tespit edilmedi</span></td></tr></table>
+      <table class="kv" style="margin-top:0;"><tr><th scope="row">Saha veya arazi çalışması ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">Literatür taraması ifadesi</th><td><span class="badge warn">Literatür ifadesi mevcut</span></td></tr>
+<tr><th scope="row">Mevsimsel örnekleme ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">Kümülatif etki değerlendirmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">3573 sayılı Zeytincilik Kanunu veya zeytinlik ifadesi</th><td><span class="badge urgent">Tespit edilemedi — PDF kontrolü gerekir</span></td></tr>
+<tr><th scope="row">Yeraltı suyu, akifer veya hidrojeoloji ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">Endemik tür, IUCN veya Bern Sözleşmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">Kapasite artışı, ilave ünite veya eşik değer ifadesi</th><td><span class="badge muted">Tespit edilmedi</span></td></tr>
+<tr><th scope="row">2009/7 Genelgesi veya yargı kararı sonrası revizyon ifadesi</th><td><span class="badge muted">Tespit edilmedi</span></td></tr>
+<tr><th scope="row">Kurum görüşleri (DSİ, İl Tarım, OGM, MAPEG)</th><td><span class="badge urgent">Tespit edilemedi — PDF kontrolü gerekir</span></td></tr>
+<tr><th scope="row">Deprem, fay hattı veya jeoteknik stabilite ifadesi</th><td><span class="badge muted">Tespit edilmedi</span></td></tr></table>
       <p class="sub">Metin katmanı (OCR) bulunmayan taranmış harita ve kurum görüşü ekleri otomatik taramaya dahil edilmemiştir.</p>
     </div>
   </details>
   <details class="accordion">
-    <summary>Sayfa Kaynaklı Ham Alıntılar (7 Teknik Başlık)</summary>
+    <summary>Sayfa Kaynaklı Ham Alıntılar (8 Teknik Başlık)</summary>
     <div class="accordion-body"><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Koordinatlar, Parsel ve Alan Büyüklüğü <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(52 sayfa: s.6, s.8, s.9, s.21, s.22, s.25, s.29, s.30, s.37, s.38, s.40, s.41, s.55, s.62 (+38 sayfa))</span></h3><div class="hit"><span class="pno">[s. 6]</span> <code>KOORDİNAT</code> — …MADENCİLİK SAN. VE TİC. A.Ş. MERMER OCAĞI İŞLETİLMESİ PROJESİ v EKLER EK-1 : PROJE İÇİN SEÇİLEN YERİN KOORDİNATLARI EK-2 : PROJE KAPSAMINDA HAZIRLANMIŞ HARİTALAR a) Vaziyet Planı b) Topografik Haritası c) Jeoloji Haritası ve St…</div>
 <div class="hit"><span class="pno">[s. 8]</span> <code>99,52 ha</code> — …2600148 Erişim Numarası 3542481 Yürürlüğe Giriş Tarihi 09.11.2026 Ruhsatın Bitim Tarihi 09.11.2036 Ruhsat Alanı 99,52 ha Maden Grubu Adı II-B Ruhsat Sahibi Medmar Mermer Madencilik San. ve Tic. A.Ş. Proje kapsamında 99,52 ha’lık ruhs…</div>
 <div class="hit"><span class="pno">[s. 8]</span> <code>17,05 ha</code> — …u Adı II-B Ruhsat Sahibi Medmar Mermer Madencilik San. ve Tic. A.Ş. Proje kapsamında 99,52 ha’lık ruhsat alanının 17,05 ha’lık kısmı ÇED alanı olarak belirlenmiş olup mermer ocağında mevsimsel şartlara göre yılda 12 ay, 300 gün, günde 16 saa…</div>
@@ -819,35 +1267,75 @@ pre.template-box {
 <li><span class="pno">[s. 112]</span> ÇEVRESEL VE SOSYAL</li></ul></div>
   </details>
 
-  <div class="notice">
-    Bu sayfa, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın kamuya açık <code>eced-duyuru.csb.gov.tr</code> duyuru portalındaki kayıtlar esas alınarak bilgilendirme amacıyla hazırlanmıştır. Alıntıların tamamı 1 tabanlı PDF sayfa numarasıyla (<code>[s. N]</code>) gösterilmektedir. Yasal sürelerin ve hukuki başvuru yollarının yetkili hukukçular tarafından teyit edilmesi gerekir.
-  </div>
-</div>
+  <footer class="notice">
+    Bu sayfa, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın kamuya açık <code translate="no">eced-duyuru.csb.gov.tr</code> duyuru portalındaki kayıtlar esas alınarak bilgilendirme amacıyla hazırlanmıştır. Alıntıların tamamı 1 tabanlı PDF sayfa numarasıyla (<code translate="no">[s. N]</code>) gösterilmektedir. Yasal sürelerin ve hukuki başvuru yollarının yetkili hukukçular tarafından teyit edilmesi gerekir.
+  </footer>
+</main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 
 (() => {
   const root = document.documentElement;
-  const saved = localStorage.getItem('eced_theme');
-  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
-  function isDarkNow() {
-    const cur = root.getAttribute('data-theme');
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    return cur ? cur === 'dark' : prefersDark;
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function systemScheme() {
+    return mql && mql.matches ? 'dark' : 'light';
   }
+  function getStored() {
+    try {
+      const v = localStorage.getItem('eced_theme');
+      return v === 'light' || v === 'dark' ? v : null;
+    } catch {
+      return null;
+    }
+  }
+  function applyScheme(stored) {
+    if (stored === 'light' || stored === 'dark') {
+      root.setAttribute('data-theme', stored);
+      if (meta) meta.setAttribute('content', stored);
+    } else {
+      root.removeAttribute('data-theme');
+      if (meta) meta.setAttribute('content', 'light dark');
+    }
+  }
+  function isDarkNow() {
+    const s = getStored();
+    return (s || systemScheme()) === 'dark';
+  }
+
+  applyScheme(getStored());
   window.__ecedIsDark = isDarkNow;
+
   const btn = document.getElementById('theme-toggle');
   if (!btn) return;
   function syncLabel() {
-    btn.textContent = isDarkNow() ? 'Açık Tema' : 'Koyu Tema';
+    const dark = isDarkNow();
+    btn.textContent = dark ? 'Açık Tema' : 'Koyu Tema';
+    btn.setAttribute('aria-label', dark ? 'Açık temaya geç' : 'Koyu temaya geç');
   }
   syncLabel();
+
   btn.addEventListener('click', () => {
-    const next = isDarkNow() ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem('eced_theme', next);
+    const target = isDarkNow() ? 'light' : 'dark';
+    const nextStored = target === systemScheme() ? null : target;
+    try {
+      if (nextStored) localStorage.setItem('eced_theme', nextStored);
+      else localStorage.removeItem('eced_theme');
+    } catch {}
+    applyScheme(nextStored);
     syncLabel();
-    window.dispatchEvent(new CustomEvent('eced-theme-change', { detail: { dark: next === 'dark' } }));
+    window.dispatchEvent(new CustomEvent('eced-theme-change', { detail: { dark: target === 'dark' } }));
+  });
+
+  if (mql && mql.addEventListener) {
+    mql.addEventListener('change', syncLabel);
+  }
+  window.addEventListener('storage', (ev) => {
+    if (ev.key === 'eced_theme') {
+      applyScheme(getStored());
+      syncLabel();
+    }
   });
 })();
 
@@ -925,16 +1413,19 @@ function createOsmTileLayer() {
     window.__ecedTrack('digest_printed', trackBase);
   });
   const copyBtn = document.getElementById('copy-qs-btn');
+  const copyStatus = document.getElementById('copy-qs-status');
   const qsTxt = document.getElementById('qs-plain');
   if (copyBtn && qsTxt) {
     copyBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(qsTxt.value);
-        copyBtn.textContent = 'Kopyalandı ✓';
+        copyBtn.textContent = 'Kopyalandı';
+        if (copyStatus) copyStatus.textContent = 'Teknik sorular panoya kopyalandı.';
         window.__ecedTrack('copy_action', Object.assign({}, trackBase, { detail: 'hkt_questions' }));
         setTimeout(() => (copyBtn.textContent = 'Soruları Kopyala'), 2200);
       } catch (e) {
         copyBtn.textContent = 'Kopyalanamadı';
+        if (copyStatus) copyStatus.textContent = 'Panoya kopyalama başarısız oldu.';
       }
     });
   }
@@ -945,10 +1436,10 @@ function createOsmTileLayer() {
   if (g.precision === 'exact_pdf') {
     L.circle([g.lat, g.lon], {
       radius: 3000,
-      color: '#d97706',
+      color: '#0F5C6E',
       weight: 1.5,
       dashArray: '6 5',
-      fillColor: '#d97706',
+      fillColor: '#0F5C6E',
       fillOpacity: 0.04
     }).bindTooltip('3 km yasal referans çemberi (3573 m.20)').addTo(map);
     for (const gm of (g.gis_markers || [])) {
@@ -965,17 +1456,17 @@ function createOsmTileLayer() {
   }
   if (g.precision === 'exact_pdf' && g.points.length > 1) {
     const latlngs = g.points.map(p => [p[0], p[1]]);
-    const poly = L.polyline(latlngs, { color: '#175cd3', weight: 3, opacity: 0.85 }).addTo(map);
+    const poly = L.polyline(latlngs, { color: '#0F5C6E', weight: 3, opacity: 0.88 }).addTo(map);
     for (const ll of latlngs.slice(0, 30)) {
-      L.circleMarker(ll, { radius: 4, color: '#ffffff', fillColor: '#d92d20', fillOpacity: 0.9, weight: 1 }).addTo(map);
+      L.circleMarker(ll, { radius: 4, color: '#ffffff', fillColor: '#B91C1C', fillOpacity: 0.92, weight: 1 }).addTo(map);
     }
     map.fitBounds(poly.getBounds().pad(0.25));
   } else {
     L.circleMarker([g.lat, g.lon], {
       radius: g.precision === 'exact_pdf' ? 8 : 11,
       color: '#ffffff',
-      fillColor: g.precision === 'exact_pdf' ? '#d92d20' : '#175cd3',
-      fillOpacity: g.precision === 'exact_pdf' ? 0.9 : 0.45,
+      fillColor: g.precision === 'exact_pdf' ? '#B91C1C' : '#0F5C6E',
+      fillOpacity: g.precision === 'exact_pdf' ? 0.92 : 0.45,
       weight: 2
     }).bindPopup(g.label).addTo(map).openPopup();
   }
