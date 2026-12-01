@@ -1129,7 +1129,7 @@ details.accordion[open] summary {
       <p class="sub">81 ildeki kamuya açık ÇED duyuruları, 10/30 günlük yasal süreler, SHA-256 PDF revizyon takibi ve sayfa kaynaklı teknik ön özetler.</p>
     </div>
     <div class="masthead-right">
-      <span>Güncelleme: <code translate="no">2026-12-01 13:43</code></span>
+      <span>Güncelleme: <code translate="no">2026-12-01 17:38</code></span>
       <a class="btn-secondary" href="rehber.html" data-track-event="guide_opened" data-track-detail="hero">Kullanım Rehberi →</a>
     </div>
   </header>
@@ -10656,11 +10656,15 @@ details.accordion[open] summary {
 
 (() => {
   const host = window.location.hostname || '';
-  const enabled = window.location.protocol !== 'file:'
+  const isAutomated = Boolean(navigator.webdriver)
+    || document.visibilityState === 'prerender';
+  const enabled = !isAutomated
+    && window.location.protocol !== 'file:'
     && host !== ''
     && host !== 'localhost'
     && host !== '127.0.0.1'
-    && !host.endsWith('.github.io');
+    && !host.endsWith('.github.io')
+    && !host.endsWith('.workers.dev');
 
   function refHost() {
     try {

@@ -45,6 +45,31 @@ const ALLOWED_EVENTS = new Set([
 
 const ALLOWED_PAGES = new Set(["index", "digest", "guide"]);
 
+// Checked in memory only to drop crawlers/headless traffic; User-Agent is never stored.
+const BOT_UA_RE =
+  /bot|crawl|spider|slurp|headless|phantom|selenium|playwright|puppeteer|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|statuscake|datadog|bingpreview|facebookexternalhit|meta-external|whatsapp|telegram|twitterbot|discordbot|linkedinbot|slackbot|applebot|yandex|baidu|ahrefs|semrush|mj12|bytespider|gptbot|claudebot|anthropic|perplexity|curl|wget|python-|httpx|aiohttp|urllib|go-http-client|java\/|axios|node-fetch|undici/i;
+
+function isLikelyBot(request) {
+  const cf = request.cf || {};
+  if (cf.verifiedBot === true) return true;
+  if (cf.botManagement && typeof cf.botManagement.score === "number" && cf.botManagement.score < 30) {
+    return true;
+  }
+  const ua = request.headers.get("user-agent") || "";
+  if (!ua || BOT_UA_RE.test(ua)) return true;
+  const acceptLang = request.headers.get("accept-language") || "";
+  if (!acceptLang) return true;
+  const origin = request.headers.get("origin");
+  if (origin) {
+    try {
+      if (new URL(origin).origin !== new URL(request.url).origin) return true;
+    } catch {
+      return true;
+    }
+  }
+  return false;
+}
+
 function cleanStr(val, maxLen = 64) {
   if (typeof val !== "string") return "";
   return val.replace(/[\x00-\x1f\x7f]/g, "").trim().slice(0, maxLen);
@@ -69,6 +94,9 @@ function cleanRefHost(val) {
 export async function handleEventPost(request, env) {
   if (!env || !env.CED_EVENTS) {
     return new Response(null, { status: 204 });
+  }
+  if (isLikelyBot(request)) {
+    return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   }
 
   let rawText = "";

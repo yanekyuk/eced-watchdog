@@ -1192,11 +1192,15 @@ function createOsmTileLayer() {
 ANALYTICS_JS = """
 (() => {
   const host = window.location.hostname || '';
-  const enabled = window.location.protocol !== 'file:'
+  const isAutomated = Boolean(navigator.webdriver)
+    || document.visibilityState === 'prerender';
+  const enabled = !isAutomated
+    && window.location.protocol !== 'file:'
     && host !== ''
     && host !== 'localhost'
     && host !== '127.0.0.1'
-    && !host.endsWith('.github.io');
+    && !host.endsWith('.github.io')
+    && !host.endsWith('.workers.dev');
 
   function refHost() {
     try {

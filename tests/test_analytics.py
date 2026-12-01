@@ -96,8 +96,8 @@ class TestAnalyticsStats(unittest.TestCase):
 import worker from {json.dumps(fn_path.as_uri())};
 const written = [];
 const env = {{ CED_EVENTS: {{ writeDataPoint: (dp) => written.push(dp) }} }};
-function mkReq(path, method, body, cf = {{ country: 'TR', region: 'Izmir' }}) {{
-  const r = new Request('https://example.org' + path, {{ method, body }});
+function mkReq(path, method, body, cf = {{ country: 'TR', region: 'Izmir' }}, headers = {{ 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) Gecko/20100101 Firefox/133.0', 'accept-language': 'tr-TR,tr;q=0.9', 'origin': 'https://example.org' }}) {{
+  const r = new Request('https://example.org' + path, {{ method, body, headers }});
   r.cf = cf;
   return r;
 }}
@@ -111,11 +111,34 @@ const ok = await worker.fetch(mkReq('/api/event', 'POST', JSON.stringify({{
   ref_host: 'https://t.co/secret-path?foo=bar',
   value: 1
 }})), env);
+const curlBot = await worker.fetch(mkReq(
+  '/api/event', 'POST', JSON.stringify({{ event: 'page_view', page: 'index' }}),
+  {{ country: 'US', region: 'Virginia' }},
+  {{ 'user-agent': 'curl/8.7.1', 'accept-language': 'en-US' }}
+), env);
+const headlessBot = await worker.fetch(mkReq(
+  '/api/event', 'POST', JSON.stringify({{ event: 'page_view', page: 'index' }}),
+  {{ country: 'US', region: 'Virginia' }},
+  {{ 'user-agent': 'Mozilla/5.0 HeadlessChrome/130.0', 'accept-language': 'en-US' }}
+), env);
+const noLangBot = await worker.fetch(mkReq(
+  '/api/event', 'POST', JSON.stringify({{ event: 'page_view', page: 'index' }}),
+  {{ country: 'US', region: 'Virginia' }},
+  {{ 'user-agent': 'Mozilla/5.0' }}
+), env);
+const verifiedBot = await worker.fetch(mkReq(
+  '/api/event', 'POST', JSON.stringify({{ event: 'page_view', page: 'index' }}),
+  {{ country: 'US', region: 'Virginia', verifiedBot: true }}
+), env);
 const badEvent = await worker.fetch(mkReq('/api/event', 'POST', JSON.stringify({{ event: 'evil_event' }})), env);
 const tooBig = await worker.fetch(mkReq('/api/event', 'POST', 'x'.repeat(2000)), env);
 const notFound = await worker.fetch(mkReq('/nonexistent', 'GET', null), env);
 console.log(JSON.stringify({{
   okStatus: ok.status,
+  curlStatus: curlBot.status,
+  headlessStatus: headlessBot.status,
+  noLangStatus: noLangBot.status,
+  verifiedBotStatus: verifiedBot.status,
   badStatus: badEvent.status,
   bigStatus: tooBig.status,
   notFoundStatus: notFound.status,
@@ -130,6 +153,10 @@ console.log(JSON.stringify({{
         )
         out = json.loads(proc.stdout)
         self.assertEqual(out["okStatus"], 204)
+        self.assertEqual(out["curlStatus"], 204)
+        self.assertEqual(out["headlessStatus"], 204)
+        self.assertEqual(out["noLangStatus"], 204)
+        self.assertEqual(out["verifiedBotStatus"], 204)
         self.assertEqual(out["badStatus"], 400)
         self.assertEqual(out["bigStatus"], 400)
         self.assertEqual(out["notFoundStatus"], 404)
