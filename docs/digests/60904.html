@@ -1,0 +1,1501 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#14293A" />
+  <script>(function(){try{var s=localStorage.getItem("eced_theme");if(s==="light"||s==="dark"){document.documentElement.setAttribute("data-theme",s);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=s;}}catch(e){}})();</script>
+  <link rel="preload" href="../assets/fonts/public-sans-400-700-normal-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/public-sans-400-700-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="canonical" href="https://ced.yanekyuk.com/digests/60904" />
+  <script>if(location.hostname==="yanekyuk.github.io"||location.hostname==="eced-watchdog.my-account-c56.workers.dev"){var p=(location.hostname==="yanekyuk.github.io"?location.pathname.replace(/^\/eced-watchdog/,''):location.pathname)||'/';location.replace("https://ced.yanekyuk.com"+p+location.search+location.hash);}</script>
+  <title>e-ÇED Ön Özet #60904 — İSTANBUL / BAŞAKŞEHİR</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+:root {
+  color-scheme: light dark;
+  --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --shell: #14293A;
+  --shell-hover: #1D384E;
+  --shell-ink: #F4F7F8;
+  --shell-muted: #A6BCCB;
+  --shell-accent: #4CC0D4;
+
+  --bg: #F3F5F6;
+  --surface: #FFFFFF;
+  --surface-subtle: #EAEFF1;
+  --border: #D5DDE2;
+  --border-strong: #AEB9C2;
+  --text: #131B22;
+  --text-secondary: #3B4954;
+  --muted: #596875;
+
+  --accent: #0F5C6E;
+  --accent-deep: #0B4452;
+  --accent-soft: #E8F3F5;
+  --accent-border: #B3D4DC;
+
+  --red: #B91C1C;
+  --red-soft: #FDF2F2;
+  --red-border: #F2B8B5;
+
+  --amber: #924D07;
+  --amber-soft: #FEF7EC;
+  --amber-border: #E9C78F;
+
+  --green: #146340;
+  --green-soft: #ECF7F1;
+  --green-border: #A7D9BF;
+
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  accent-color: var(--accent);
+  scrollbar-color: var(--border-strong) var(--bg);
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --shell: #0A131A;
+    --shell-hover: #142430;
+    --shell-ink: #E6EDF2;
+    --shell-muted: #8CA3B3;
+    --shell-accent: #4CC0D4;
+
+    --bg: #0E171F;
+    --surface: #14212B;
+    --surface-subtle: #1B2B38;
+    --border: #273A4A;
+    --border-strong: #3B5368;
+    --text: #E6EDF2;
+    --text-secondary: #B4C2CD;
+    --muted: #8496A4;
+
+    --accent: #4CC0D4;
+    --accent-deep: #72D0E0;
+    --accent-soft: rgba(76, 192, 212, 0.14);
+    --accent-border: rgba(76, 192, 212, 0.34);
+
+    --red: #F87171;
+    --red-soft: rgba(248, 113, 113, 0.13);
+    --red-border: rgba(248, 113, 113, 0.36);
+
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, 0.12);
+    --amber-border: rgba(251, 191, 36, 0.36);
+
+    --green: #4ADE80;
+    --green-soft: rgba(74, 222, 128, 0.12);
+    --green-border: rgba(74, 222, 128, 0.34);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --shell: #0A131A;
+  --shell-hover: #142430;
+  --shell-ink: #E6EDF2;
+  --shell-muted: #8CA3B3;
+  --shell-accent: #4CC0D4;
+
+  --bg: #0E171F;
+  --surface: #14212B;
+  --surface-subtle: #1B2B38;
+  --border: #273A4A;
+  --border-strong: #3B5368;
+  --text: #E6EDF2;
+  --text-secondary: #B4C2CD;
+  --muted: #8496A4;
+
+  --accent: #4CC0D4;
+  --accent-deep: #72D0E0;
+  --accent-soft: rgba(76, 192, 212, 0.14);
+  --accent-border: rgba(76, 192, 212, 0.34);
+
+  --red: #F87171;
+  --red-soft: rgba(248, 113, 113, 0.13);
+  --red-border: rgba(248, 113, 113, 0.36);
+
+  --amber: #FBBF24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
+  --amber-border: rgba(251, 191, 36, 0.36);
+
+  --green: #4ADE80;
+  --green-soft: rgba(74, 222, 128, 0.12);
+  --green-border: rgba(74, 222, 128, 0.34);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.58;
+  font-size: 0.9375rem;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  touch-action: manipulation;
+}
+a:hover { text-decoration: underline; color: var(--accent-deep); }
+button, input, select { font-family: inherit; touch-action: manipulation; }
+
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Visually hidden & accessible skip link */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+.skip-link:focus-visible {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  z-index: 2000;
+  padding: 8px 14px;
+  background: var(--shell);
+  color: var(--shell-ink);
+  border: 2px solid var(--shell-accent);
+  border-radius: var(--radius-xs);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Committed Aegean-Slate Shell Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: var(--shell);
+  color: var(--shell-ink);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 0 rgba(19, 27, 34, 0.12);
+}
+.topbar :where(a, button):focus-visible {
+  outline: 2px solid var(--shell-accent);
+  outline-offset: 2px;
+}
+.topbar-inner {
+  max-width: 1200px;
+  min-block-size: 52px;
+  margin: 0 auto;
+  padding: 6px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--shell-ink);
+  font-weight: 700;
+  font-size: 0.97rem;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+.brand:hover { text-decoration: none; color: #ffffff; }
+.brand-scope {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--shell-accent);
+  border: 1px solid rgba(76, 192, 212, 0.42);
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  letter-spacing: 0.02em;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  padding: 6px 11px;
+  border-radius: var(--radius-xs);
+  border-bottom: 2px solid transparent;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--shell-muted);
+  transition: color 0.12s, background-color 0.12s;
+}
+.nav-link:hover {
+  background: var(--shell-hover);
+  color: var(--shell-ink);
+  text-decoration: none;
+}
+.nav-link.active {
+  color: var(--shell-ink);
+  font-weight: 600;
+  border-bottom-color: var(--shell-accent);
+}
+.theme-btn {
+  margin-left: 8px;
+  min-block-size: 32px;
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: transparent;
+  color: var(--shell-muted);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: color 0.12s, border-color 0.12s, background-color 0.12s;
+}
+.theme-btn:hover {
+  border-color: var(--shell-accent);
+  color: var(--shell-ink);
+  background: var(--shell-hover);
+}
+
+/* Page Containers & Headings */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 20px 20px 68px; }
+.wrap.narrow { max-width: 920px; }
+h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.32rem, 1.15rem + 0.65vw, 1.56rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h2 {
+  margin: 32px 0 10px;
+  padding-top: 12px;
+  border-top: 2px solid var(--text);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  scroll-margin-top: 68px;
+}
+h3 {
+  margin: 20px 0 8px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.35;
+  scroll-margin-top: 68px;
+}
+.sub { color: var(--muted); font-size: 0.89rem; margin: 0; }
+.prose p, .guide-prose > p, .guide-prose li {
+  font-family: var(--font-serif);
+  font-size: 1.01rem;
+  line-height: 1.68;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+.guide-prose > p { margin: 0 0 12px; }
+.guide-prose ul { margin: 8px 0 16px; padding-left: 22px; }
+.guide-prose li { margin-bottom: 7px; }
+
+/* Masthead */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-bottom: 14px;
+}
+.masthead-left { max-width: 760px; }
+.masthead-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* Flat Ruled Telemetry Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-bottom: 14px;
+  background: var(--surface);
+  border-top: 2px solid var(--text);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+.kpi-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 10px;
+  border-right: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+.kpi-cell:last-child { border-right: none; }
+.kpi-cell strong {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.kpi-cell.urgent strong { color: var(--red); }
+.kpi-cell.accent strong { color: var(--accent); }
+.kpi-cell.rev strong { color: var(--amber); }
+
+/* Flat Map Frame */
+.map-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.map-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 8px 14px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.map-box.collapsed .map-bar { border-bottom: none; }
+.map-box.collapsed #map { display: none; }
+.map-legend-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+#map { width: 100%; height: 300px; background: var(--surface-subtle); }
+#digest-map { width: 100%; height: 300px; background: var(--surface-subtle); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+/* Filter & Search Toolbar */
+.controls-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 11px 14px;
+  margin-bottom: 12px;
+}
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.controls-row + .controls-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.advanced-row { display: none; }
+.advanced-row.open { display: flex; }
+input[type="search"], select.filter-select {
+  min-block-size: 36px;
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+}
+input[type="search"]::placeholder { color: var(--muted); }
+input[type="search"]:focus-visible, select.filter-select:focus-visible {
+  border-color: var(--accent);
+}
+input[type="search"] { flex: 1 1 250px; min-width: 0; }
+select.filter-select { min-width: 160px; }
+
+/* Segmented Rectangular Filter Controls */
+.seg-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background: var(--surface-subtle);
+}
+button.seg-btn {
+  min-block-size: 32px;
+  padding: 5px 11px;
+  border: none;
+  border-right: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.12s, color 0.12s;
+}
+button.seg-btn:last-child { border-right: none; }
+button.seg-btn:hover { background: var(--surface); color: var(--text); }
+button.seg-btn.active {
+  background: var(--shell);
+  color: var(--shell-ink);
+}
+button.seg-btn.rev-seg.active {
+  background: var(--amber);
+  color: #ffffff;
+}
+.ctrl-right { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+button.ghost-btn {
+  min-block-size: 32px;
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.79rem;
+  font-weight: 600;
+  transition: border-color 0.12s, color 0.12s, background-color 0.12s;
+}
+button.ghost-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+}
+
+/* High-Density Statutory Clock Ledger */
+.list-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.docket-ledger {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+}
+.docket-row {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.12s;
+}
+.docket-row:last-child { border-bottom: none; }
+.docket-row:hover { background: var(--bg); }
+.docket-row.row-highlight {
+  background: var(--accent-soft);
+}
+
+/* Left Statutory Countdown Column */
+.clock-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px 12px;
+  border-right: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.clock-cell.urgent {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.clock-cell.warn {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+.clock-cell.active-ok {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.clock-cell.open-proc {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.clock-cell.expired {
+  background: var(--surface-subtle);
+  color: var(--muted);
+}
+.clock-num {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.clock-code {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+.clock-date {
+  font-size: 0.72rem;
+  opacity: 0.85;
+  line-height: 1.2;
+}
+.clock-bar {
+  margin-top: 4px;
+  width: 100%;
+  height: 3px;
+  background: rgba(19, 27, 34, 0.12);
+  overflow: hidden;
+}
+:root[data-theme="dark"] .clock-bar { background: rgba(230, 237, 242, 0.14); }
+.clock-bar-fill {
+  height: 100%;
+  background: currentColor;
+}
+
+/* Right Filing Body Column */
+.row-body {
+  padding: 11px 16px;
+  min-width: 0;
+}
+.card-ctx {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.ctx-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.ctx-loc { color: var(--text); font-weight: 600; }
+.ctx-ek1 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.ctx-geo { color: var(--green); font-weight: 600; }
+.ctx-sep { color: var(--border-strong); user-select: none; }
+.ctx-right {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 0.97rem;
+  line-height: 1.36;
+  letter-spacing: -0.005em;
+  color: var(--text);
+  margin: 0;
+}
+.title a { color: var(--text); }
+.title a:hover { color: var(--accent); text-decoration: underline; }
+.owner-line { font-size: 0.8125rem; color: var(--muted); margin: 2px 0 0; }
+
+/* Sharp Structural Signal Tags */
+.badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  font-size: 0.73rem;
+  font-weight: 600;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.badge.urgent { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
+.badge.warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+.badge.ok { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+.badge.info { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+.badge.rev { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+.badge.muted { color: var(--muted); font-weight: 500; }
+
+.summary-clamp {
+  margin: 7px 0 0;
+  font-size: 0.855rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.summary-clamp.muted { color: var(--muted); }
+
+.rev-inline {
+  margin-top: 7px;
+  padding: 5px 9px;
+  border-radius: var(--radius-xs);
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+}
+.rev-inline strong { color: var(--amber); }
+
+/* Quiet Inline Action Row */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 0.8rem;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--border);
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-block-size: 30px;
+  padding: 4px 11px;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.79rem;
+  border: 1px solid var(--accent);
+  transition: background-color 0.12s, border-color 0.12s;
+}
+:root[data-theme="dark"] .btn-primary { color: #0A131A; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primary { color: #0A131A; }
+}
+.btn-primary:hover {
+  text-decoration: none;
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: #ffffff;
+}
+:root[data-theme="dark"] .btn-primary:hover { color: #0A131A; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primary:hover { color: #0A131A; }
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-block-size: 30px;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.79rem;
+  cursor: pointer;
+  transition: border-color 0.12s, background-color 0.12s;
+}
+.btn-secondary:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+.quiet-link {
+  color: var(--muted);
+  font-weight: 500;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.quiet-link:hover { color: var(--accent); text-decoration: underline; }
+
+/* Pagination Bar */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.pager button {
+  min-block-size: 36px;
+  padding: 7px 16px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pager button:hover { border-color: var(--accent); color: var(--accent); }
+.pager .pager-all {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Digest & Guide Flat Panels, Tables, Accordions */
+.sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 14px 16px;
+  margin: 10px 0;
+}
+.sheet.summary-sheet p:first-child {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.66;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+.integrity-strip {
+  padding: 9px 14px;
+  margin: 14px 0;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+table.kv {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.875rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+table.kv th, table.kv td {
+  border-bottom: 1px solid var(--border);
+  padding: 9px 13px;
+  text-align: left;
+  vertical-align: top;
+}
+table.kv tr:last-child th, table.kv tr:last-child td { border-bottom: none; }
+table.kv th {
+  width: 240px;
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-weight: 600;
+  text-wrap: balance;
+}
+table.data-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.84rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+table.data-tbl th, table.data-tbl td {
+  border-bottom: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+table.data-tbl th {
+  background: var(--surface-subtle);
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+}
+table.data-tbl tr:last-child td { border-bottom: none; }
+code {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  font-size: 0.84em;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pno {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  border-radius: var(--radius-xs);
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+}
+.callout {
+  padding: 13px 16px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin: 12px 0;
+}
+.callout.rev { background: var(--amber-soft); border-color: var(--amber-border); }
+.callout.urgent { background: var(--red-soft); border-color: var(--red-border); }
+details.accordion {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  margin: 8px 0;
+  overflow: hidden;
+}
+details.accordion summary {
+  padding: 11px 15px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.91rem;
+  color: var(--text);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+}
+details.accordion summary::-webkit-details-marker { display: none; }
+details.accordion summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+details.accordion[open] summary::after { content: "−"; }
+details.accordion[open] summary {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+.accordion-body { padding: 14px 16px; }
+.timeline {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0 0 0 18px;
+  border-left: 2px solid var(--border-strong);
+}
+.timeline li { position: relative; margin: 0 0 9px; padding-left: 8px; font-size: 0.86rem; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+.hit { margin: 8px 0; font-size: 0.87rem; line-height: 1.55; }
+.notice {
+  margin-top: 32px;
+  padding: 13px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface-subtle);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+.guide-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.guide-toc a {
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.81rem;
+  font-weight: 600;
+}
+.guide-toc a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Leaflet Map Presentation */
+.leaflet-popup-content {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+.leaflet-popup-content a { color: var(--accent); }
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 2px;
+  box-shadow: 0 4px 12px rgba(19, 27, 34, 0.22);
+}
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+.leaflet-container a.leaflet-popup-close-button:hover { color: var(--text); }
+.leaflet-bar {
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background-color: var(--surface);
+  color: var(--text);
+  border-bottom-color: var(--border);
+}
+.leaflet-bar a:hover { background-color: var(--surface-subtle); }
+.leaflet-control-attribution {
+  background: var(--surface) !important;
+  color: var(--muted) !important;
+}
+.leaflet-control-attribution a { color: var(--accent) !important; }
+.leaflet-tile-pane {
+  filter: saturate(0.42) contrast(0.96) brightness(1.02);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) saturate(0.36) brightness(0.86) contrast(0.95);
+  }
+}
+:root[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) saturate(0.36) brightness(0.86) contrast(0.95);
+}
+
+/* Responsive Field Breakpoint */
+@media (max-width: 960px) {
+  .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kpi-cell { border-bottom: 1px solid var(--border); }
+  .kpi-cell:nth-child(3n) { border-right: none; }
+  .kpi-cell:nth-last-child(-n+3) { border-bottom: none; }
+}
+@media (max-width: 720px) {
+  .topbar-inner { padding: 6px 14px; }
+  .wrap { padding: 14px 14px 54px; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-cell { justify-content: flex-start; text-align: left; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .kpi-cell:nth-child(3n) { border-right: 1px solid var(--border); }
+  .kpi-cell:nth-child(2n) { border-right: none; }
+  .kpi-cell:nth-last-child(-n+2) { border-bottom: none; }
+  .docket-row { grid-template-columns: 1fr; }
+  .clock-cell {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+  }
+  .clock-bar { display: none; }
+  .row-body { padding: 10px 12px; }
+  table.kv th { width: 132px; }
+  #map { height: 240px; }
+}
+@media (pointer: coarse) {
+  .nav-link, button.seg-btn, button.ghost-btn, .btn-primary, .btn-secondary {
+    min-block-size: 40px;
+  }
+}
+
+/* Courtroom-Ready Print Stylesheet */
+@media print {
+  .topbar, .no-print, #digest-map, .map-box, .skip-link { display: none !important; }
+  :root, :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-subtle: #f5f6f7;
+    --border: #9aa3ab;
+    --border-strong: #6b757d;
+    --text: #111315;
+    --text-secondary: #222629;
+    --muted: #4b5563;
+    --accent: #111315;
+    --red: #111315;
+    --amber: #111315;
+    --green: #111315;
+    --red-soft: #ffffff;
+    --amber-soft: #ffffff;
+    --green-soft: #ffffff;
+    --accent-soft: #ffffff;
+  }
+  body { background: #ffffff; color: #111315; font-size: 10.5pt; line-height: 1.5; }
+  .wrap { max-width: none; padding: 0; }
+  h2 { border-top: 1.5pt solid #111315; page-break-after: avoid; }
+  .sheet, .callout, table.kv, table.data-tbl, details.accordion, .notice, .integrity-strip {
+    box-shadow: none;
+    break-inside: avoid;
+    border: 1pt solid #8a96a0;
+  }
+  a { color: #111315; text-decoration: underline; }
+}
+</style>
+</head>
+<body data-page="digest">
+<a class="skip-link visually-hidden" href="#main-content">İçeriğe geç</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/><circle cx="12" cy="12" r="2.2" fill="#4CC0D4" stroke="none"/></svg>
+      <span>Türkiye e-ÇED İzleme</span>
+      <span class="brand-scope" translate="no">81 İL</span>
+    </a>
+    <nav class="nav-links" aria-label="Ana">
+      <a class="nav-link "  href="../index.html">Duyurular</a>
+      <a class="nav-link "  href="../rehber.html" data-track-event="guide_opened" data-track-detail="topbar">Kullanım Rehberi</a>
+      <a class="nav-link" href="../feed.xml" data-track-event="rss_clicked" data-track-detail="topbar">RSS</a>
+      <a class="nav-link" href="https://eced-duyuru.csb.gov.tr/eced-prod/duyurular.xhtml" target="_blank" rel="noopener" data-track-event="portal_clicked" data-track-detail="topbar">Resmi e-ÇED ↗</a>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Tema değiştir">Tema</button>
+    </nav>
+  </div>
+</header>
+<main id="main-content" class="wrap narrow">
+  <header style="margin-bottom:16px;">
+    <div class="card-ctx no-print" style="margin-bottom:8px;">
+      <span><a href="../index.html">← Duyurulara dön</a> · <strong>İSTANBUL / BAŞAKŞEHİR</strong> · Ek-1 · Atık</span>
+      <span class="ctx-right"><code translate="no">#60904</code> · 01.12.2026</span>
+    </div>
+    <h1>Değerli Metal Geri Kazanım Tesisi</h1>
+    <p class="sub">Özlem Ramat Ve Kuyumculuk Sanayi Ticaret Limited Şirketi</p>
+    <div class="badges" style="margin-top:10px;">
+      <span class="badge">Nihai Karar</span>
+      <span class="badge warn">Madde 14 Askı · 9 gün kaldı (2026-12-11)</span>
+      <span class="badge rev">1 İlişkili</span>
+      
+    </div>
+    <div class="actions no-print" style="border-top:none;padding-top:6px;">
+      <a class="btn-primary" href="http://eced.csb.gov.tr/jsp/dosya/dosyaGoster.htm?tempAd=sign1931290967966618546.pdf&amp;orjinalAd=60904_Son_Sekli_Verilen_Rapor.pdf&amp;yuklemeTarihi=2026-11-30" target="_blank" rel="noopener" data-track-event="official_pdf_clicked" data-track-fid="60904" data-track-prov="İSTANBUL" data-track-stage="aski_10d" data-track-detail="digest">Resmi PDF Dosyası ↗</a>
+      <a class="btn-secondary" href="http://eced.csb.gov.tr/jsp/ek1/60904" target="_blank" rel="noopener" data-track-event="portal_clicked" data-track-fid="60904" data-track-prov="İSTANBUL" data-track-stage="aski_10d" data-track-detail="digest">e-ÇED Portal Kaydı ↗</a>
+      <a class="btn-secondary" href="60904.md" data-track-event="markdown_downloaded" data-track-fid="60904" data-track-prov="İSTANBUL" data-track-stage="aski_10d" data-track-detail="digest">Markdown (.md)</a>
+      <button type="button" class="btn-secondary" onclick="window.print()">Yazdır / PDF</button>
+    </div>
+  </header>
+
+  <table class="kv">
+    <tr><th scope="row">Hazırlayan Kuruluş</th><td>PPM KİR.ÖNL.VE YÖN. DAN. MÜH. İNŞ. TAAH. SAN.VE.TİC. LTD.ŞTİ.</td></tr>
+    <tr><th scope="row">Sektör / Alt Sektör</th><td>Atık / Atık Bertaraf /Geri Kazanım/ Depolama Tesisi Projeleri</td></tr>
+    <tr><th scope="row">Duyuru ve Yükleme</th><td>Duyuru: <code translate="no">01.12.2026</code> · Yükleme: <code translate="no">04/09/2026 11:48:46</code></td></tr>
+    <tr><th scope="row">PDF Kapsamı</th><td>113.00&nbsp;MB · 455 sayfa (326 metin / 129 taranmış) · <a href="https://www.openstreetmap.org/?mlat=41.09476&amp;mlon=28.7946#map=12/41.09476/28.7946" target="_blank" rel="noopener">OpenStreetMap ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=41.09476,28.7946" target="_blank" rel="noopener">Google Haritalar ↗</a></td></tr>
+  </table>
+
+  <h2>Belge Bütünlüğü, Revizyon ve Süreç Geçmişi</h2>
+<p class="sub">Her PDF dosyasının SHA-256 özeti, yükleme tarihi ve teknik göstergeleri arşivlenir; 2009/7 Genelgesi kapsamındaki değişiklikler sürümler arası fark olarak kaydedilir.</p>
+<table class="data-tbl"><thead><tr><th scope="col">Sürüm</th><th scope="col">Arşiv Tarihi</th><th scope="col">Aşama</th><th scope="col">Yükleme Tarihi</th><th scope="col">Sayfa</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><code translate="no">v1</code></td><td><code translate="no">2026-12-02T09:08:21</code></td><td>Nihai Karar</td><td><code translate="no">2026-11-30</code></td><td>455</td><td><code translate="no">4088e2e49de53f09…</code></td></tr></tbody></table>
+<h3>Aynı İlçede İlişkili / Tekrar veya Parçalı Başvurular</h3><table class="data-tbl"><thead><tr><th scope="col">Dosya</th><th scope="col">Tarih</th><th scope="col">Aşama</th><th scope="col">Proje ve Eşleşme Nedeni</th></tr></thead><tbody><tr><td><a href="39727.html"><strong>#39727 (Ön Özet)</strong></a></td><td>13.11.2026</td><td><span class='badge'>ÇED Gerekli Değil/ÇED Olumlu</span></td><td>ELOKSAL KAPLAMA TESİSİ<br/><span class='sub'>Aynı saha / yakın koordinat (1783 m — olası el değiştirme, kümülatif yük veya proje parçalama)</span></td></tr></tbody></table>
+
+  
+  <h2>Bilimsel Ön Değerlendirme <span class="badge" translate="no">gemini-4-hydrogen</span></h2>
+  <p class="sub">Resmi PDF'ten seçilen 24 sayfa (s.1, s.2, s.3, s.4, s.5, s.6, s.7, s.8, s.9, s.10, s.11, s.12, s.13, s.14, s.15, s.16, s.19, s.22, s.76, s.92, s.93, s.94, s.123, s.124) üzerinden üretilmiştir; her bulguyu <code>[s. N]</code> kaynağından doğrulayınız.</p>
+  <section class="sheet summary-sheet" style="margin-top:10px;">
+    <p style="margin-top:0;"><strong>Özet:</strong> Özlem Ramat Ve Kuyumculuk Sanayi Ticaret Limited Şirketi tarafından İstanbul İli, Başakşehir İlçesi, İkitelli OSB Mahallesi, Çevre Sanayi Sitesi, 2. Blok No: 30, 32, 34, 36 adresindeki mevcut üç katlı imalathane binası içerisinde Değerli Metal Geri Kazanım Tesisi kurulması planlanmaktadır [s. 1, 15]. ÇED Yönetmeliği Ek-1 Madde 11-a ve Ek-2 Madde 5-e kapsamında değerlendirilen tesisin, yılda 11.973.600 kg tehlikeli ve tehlikesiz atık kabul ederek kral suyu ve kal yöntemleriyle yılda 11.836 kg altın ve 624 kg gümüş geri kazanımı gerçekleştirmesi öngörülmektedir [s. 2, 14, 15]. Kabul edilecek atıklar arasında siyanür içeren atıklar (11 03 01*), sıyırma asit ve bazları ile baca gazı tozlarının da yer aldığı 34 adet tehlikeli atık kodundan yıllık 5.125.440 kg tehlikeli atık bulunmaktadır [s. 19]. Proje alanı 3573 sayılı Zeytincilik Kanunu, orman veya içme suyu havzası koruma alanları dışında kalmakla birlikte, Başakşehir&#x27;in Eosen kalkerlerinden oluşan zemin yapısı üzerinde parsel özelinde jeolojik-jeoteknik etüt raporunun bulunmaması ve ağır kimyasal proseslerin mevcut çoklu sanayi sitesi binasında yürütülecek olması temel çevresel ve yapısal riskleri oluşturmaktadır [s. 92, 94, 123].</p>
+    <details lang="en" style="margin-top:10px;font-size:0.86rem;color:var(--muted);"><summary style="cursor:pointer;">English summary</summary><p style="margin:6px 0 0;font-family:var(--font-serif);">Özlem Ramat Ve Kuyumculuk Sanayi Ticaret Limited Şirketi proposes to establish a Precious Metal Recovery Facility inside an existing three-level industrial building located at Çevre Sanayi Sitesi, Block 2, Nos. 30, 32, 34, and 36 in İkitelli Organized Industrial Zone, Başakşehir, İstanbul [s. 1, 15]. Assessed under Annex-1 Item 11-a and Annex-2 Item 5-e of the Turkish EIA Regulation, the facility plans to process 11,973,600 kg/year of hazardous and non-hazardous waste using aqua regia and cupellation methods to recover 11,836 kg/year of gold and 624 kg/year of silver [s. 2, 14, 15]. The permitted intake includes 5,125,440 kg/year of hazardous waste across 34 waste codes, including cyanide-bearing wastes (11 03 01*), stripping acids and bases, and flue gas dusts [s. 19]. While the site lies outside olive groves, forests, and drinking water protection zones, key environmental and safety stakes center on operating intensive chemical and metallurgical processes inside a rented multi-tenant industrial block overlying Eocene limestone without a parcel-specific geological-geotechnical survey [s. 15, 92, 94, 123].</p></details>
+    <div class="badges" style="margin-top:10px;">
+      <span class="badge">Saha: İncelenen sayfalarda tespit edilemedi</span>
+      <span class="badge">Mevsimsellik: İncelenen sayfalarda tespit edilemedi</span>
+      <span class="badge">Kümülatif: Eksik veya tespit edilemedi</span>
+    </div>
+    <p class="sub" style="margin-top:10px;color:var(--text-secondary);"><strong>Zeytinlik ve Korunan Alanlar:</strong> Proje alanı; 3573 sayılı Zeytincilik Kanunu, Orman Kanunu, Mera Kanunu, İçme-Kullanma Suyu Havzalarının Korunmasına Dair Yönetmelik, Kültür ve Tabiat Varlıklarını Koruma Kanunu ve Özel Çevre Koruma Bölgeleri kapsamında koruma altına alınmış alanlar içerisinde kalmamaktadır [s. 93, 94]. En yakın korunan alan kuzeybatıda yaklaşık 5,43 km mesafedeki Şamlar Tabiat Parkı, en yakın sulak alan ise güneybatıda yaklaşık 6,57 km mesafedeki Küçükçekmece Gölü Sulak Alanı&#x27;dır [s. 92, 94].<br/>İncelemeye sunulan ÇED raporu sayfalarında proje sahasına özgü tamamlanmış bir başlangıç toprak, yeraltı suyu, hava kalitesi veya flora-fauna saha envanteri ile mevsimsel örnekleme çalışması yer almamaktadır [s. 92, 123]. Yeraltı sularının korunmasına ilişkin değerlendirmeler yalnızca mevcut bina içerisindeki geçici depolama alanlarının kimyasala dayanıklı sızdırmaz olduğu beyanına ve işletme aşamasında mevzuata uyulacağı taahhüdüne dayanmaktadır [s. 123]. Ayrıca içindekiler dizininde raporun 82, 127 ve 180. sayfalarında bulunduğu görülen flora-fauna, bölgenin mevcut kirlilik yükü ve kümülatif etki değerlendirmesi bölümleri alıntılanan sayfalar arasında bulunmadığından bu başlıkların bilimsel içeriği incelenememiştir [s. 4, 5, 6].</p>
+  </section>
+  <h3>Danıştay Ölçütlerine Göre Bilimsel ve Hukuki Bulgular</h3><section class="sheet"><div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Ölçüm / İç Tutarlılık</span> <strong>Parsel ve Bina Özelinde Jeolojik-Jeoteknik Etüt Raporunun Bulunmaması</strong> <span class="pno">[s. 15, s. 92]</span> — Raporda, İkitelli OSB sınırları içindeki yaklaşık 700 hektarlık alan için 17 Ağustos 1999 depremi sonrasında 15 Ekim 1999 tarihli genelge uyarınca genel jeolojik-jeoteknik etütlerin yapıldığı belirtilmekte, ancak projenin gerçekleştirileceği alana özel bir Jeolojik-Jeoteknik Etüt Raporu bulunmadığı açıkça ifade edilmektedir [s. 92]. Kimyasal ve yüksek sıcaklıklı ısıl işlemlerin yapılacağı tesisin mevcut üç katlı bir imalathane binasında kurulacak olması nedeniyle, parsel özelindeki zemin ve yapısal uygunluk etüdünün sonraya bırakılması mahallinde keşif ve bilirkişi incelemesiyle doğrulanması gereken önemli bir teknik eksikliktir [s. 15, 92].</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Su / Hidrojeoloji</span> <strong>Eosen Kalker Zeminde Yüksek Tehlikeli Atık İşleme ve Başlangıç Analizi Eksikliği</strong> <span class="pno">[s. 15, s. 19, s. 123]</span> — Tesiste siyanür içeren atıklar (11 03 01*), sıyırma asit ve bazları (11 01 05*, 11 01 07*) ile ağır metal içerikli baca gazı tozları dahil yılda 5.125.440 kg tehlikeli atığın kral suyu ve kal yöntemleriyle işlenmesi planlanmaktadır [s. 15, 19]. Başakşehir ilçesinin doğal zemin yapısının Eosen kalkerlerinden oluştuğu belirtilmesine karşın, alıntılanan sayfalarda mevcut bina zeminindeki sızdırmazlık kaplamalarının bağımsız test verilerine veya tesis öncesi toprak/yeraltı suyu başlangıç analizlerine yer verilmeyerek yalnızca işletme aşaması taahhütleriyle yetinilmiştir [s. 123].</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">5403 / Orman / Korunan Alan</span> <strong>İmar Planı Revizyon Notlarında Faaliyet Belirsizliği ve Çoklu Sanayi Sitesi Konumu</strong> <span class="pno">[s. 1, s. 15, s. 124]</span> — İkitelli OSB 599 ada 1 numaralı parselin 15.11.2002 tarihli imar planında sanayi alanında kaldığı, ancak 18.01.2019 tarihinde onaylanan revizyon plan notlarında planlanan faaliyet konusu hakkında herhangi bir husus belirtilmediği aktarılmıştır [s. 124]. Her ne kadar İkitelli OSB tarafından OSB Uygulama Yönetmeliği&#x27;nin 54. maddesi çerçevesinde sakınca olmadığı yönünde görüş verilmiş olsa da, tesisin bitişik/çoklu bir sanayi sitesi bloğunda (Çevre Sanayi Sitesi 2. Blok No: 30, 32, 34, 36) kiralık mevcut yapı içinde dışarıdan da tehlikeli atık kabul edecek olması komşu işletmeler ve şehir planlama ilkeleri açısından yerinde inceleme gerektirmektedir [s. 1, 15, 124].</div>
+<div class="hit"><span class="badge muted">DÜŞÜK</span> <span class="badge">Ölçüm / İç Tutarlılık</span> <strong>Sektöre Özgü Teknik Standartların Belirtilmemesi ve İlgisiz Sözleşmelerin Sıralanması</strong> <span class="pno">[s. 76]</span> — Raporun I.10.3 numaralı bölümünde planlanan faaliyete özel kullanılan herhangi bir ulusal veya uluslararası standart bulunmadığı ifade edilmiş, ardından İstanbul Başakşehir&#x27;deki kapalı sanayi binası projesiyle ilgisiz şekilde Bern Sözleşmesi kapsamındaki Deniz Kaplumbağası Üreme Alanları, Akdeniz Foku Yaşama Alanları, Barcelona Sözleşmesi ve Akdeniz&#x27;de Ortak Öneme Sahip 100 Kıyısal Tarihi Sit gibi sözleşmeler sıralanmıştır [s. 76]. Metalürjik geri kazanım, asit yıkama ve siyanürlü atık yönetimine ilişkin güncel teknik standartların (örneğin BAT/BREF veya kimyasal güvenlik standartları) bu bölümde tanımlanmamış olması raporun teknik özen eksikliğini göstermektedir [s. 76].</div></section>
+  <h3>Öne Çıkan Sayısal Bulgular</h3><table class="kv"><tr><th scope="row">Proje Bedeli</th><td>30.843.948 TL <span class="pno">[s. 2]</span></td></tr>
+<tr><th scope="row">Yıllık Toplam Atık Kabul Kapasitesi</th><td>11.973.600 kg/yıl (tehlikeli ve tehlikesiz atık) <span class="pno">[s. 14]</span></td></tr>
+<tr><th scope="row">Yıllık Tehlikeli Atık Kabul Kapasitesi</th><td>5.125.440 kg/yıl (2 vardiya) / 2.562.720 kg/yıl (1 vardiya) <span class="pno">[s. 19]</span></td></tr>
+<tr><th scope="row">Yıllık Altın Geri Kazanım Kapasitesi</th><td>11.836 kg/yıl (%99,95-99,99 safiyet) <span class="pno">[s. 14]</span></td></tr>
+<tr><th scope="row">Yıllık Gümüş Geri Kazanım Kapasitesi</th><td>624 kg/yıl (%99,95-99,99 safiyet) <span class="pno">[s. 14]</span></td></tr>
+<tr><th scope="row">Çalışma Düzeni ve İstihdam</th><td>Yılda 300 gün, günde 16 saat, çift vardiya, 22 personel <span class="pno">[s. 15]</span></td></tr>
+<tr><th scope="row">Tapu ve Yapı Vasfı</th><td>İkitelli OSB 599 ada 1 parsel; bir zemin iki katlı normal bak imalathane <span class="pno">[s. 15]</span></td></tr>
+<tr><th scope="row">En Yakın Korunan Alan</th><td>Şamlar Tabiat Parkı, yaklaşık 5,43 km (kuzeybatı) <span class="pno">[s. 92]</span></td></tr>
+<tr><th scope="row">En Yakın Sulak Alan</th><td>Küçükçekmece Gölü Sulak Alanı, yaklaşık 6,57 km (güneybatı) <span class="pno">[s. 94]</span></td></tr></table>
+  <h3>Kurum Görüşleri (DSİ / İl Tarım / OGM / MAPEG)</h3><section class="sheet"><p style="margin:0;font-size:0.9rem;">İncelenebilen sayfalarda yalnızca İstanbul İkitelli Organize Sanayi Bölgesi&#x27;nin görüşlerine yer verilmiş olup, 1. İDK toplantısı kapsamında sunulan 17.11.2026 tarihli ve 2026/10487 sayılı yazıda OSB Uygulama Yönetmeliği&#x27;nin 54. maddesi çerçevesinde tesisin faaliyet göstermesinde sakınca olmadığı bildirilmiştir [s. 124]. Ek-5.1&#x27;e atıfla aktarılan önceki OSB yazısında ise 599 ada 1 parselin sanayi alanında kaldığı ancak 18.01.2019 tarihli revizyon plan notlarında faaliyet konusu hakkında bir hüküm yer almadığı belirtilmiştir [s. 124]. İSKİ ile 26.02.2004 tarihli ana su protokolüne değinilmekle birlikte projeye özgü İSKİ atıksu/altyapı görüşü, ÇŞİB ilgili birim görüşleri, itfaiye/AFAD veya İl Tarım görüşleri alıntılanan sayfalarda görülmemektedir [s. 123].</p></section>
+  <h3>Bağlantılı Diğer İdari İzin ve Plan Süreçleri</h3><section class="sheet"><div class="badges" style="margin-top:0;"><span class="badge rev">Çevre İzin ve Lisans Yönetmeliği kapsamında İl Müdürlüğü Uygunluk Yazısı, Geçici Faaliyet Belgesi, Hava Emisyonu Çevre İzni ve Tehlikeli/Tehlikesiz Atık Geri Kazanım Lisansı [s. 76]</span> <span class="badge rev">İkitelli OSB Uygulama Yönetmeliği Madde 54 kapsamındaki uygunluk işlemleri ile İşyeri Açma ve Çalışma (GSM) Ruhsatı [s. 124]</span> <span class="badge rev">Parsel özelinde Jeolojik-Jeoteknik Etüt Raporu, mevcut yapının statik/deprem dayanım uygunluğu ve yangın/kimyasal güvenlik (itfaiye) onayları [s. 15, 92]</span> <span class="badge rev">İSKİ Atıksu Kanal Bağlantı ve Deşarj İzin İşlemleri [s. 123]</span></div><p class="sub" style="margin-top:8px;">Projenin sektörü ve kapsamı gereği ÇED sürecine paralel yürüyebilecek diğer ruhsat, lisans veya imar/plan işlemleri.</p></section>
+  <h3>Keşif ve Bilirkişi Heyeti İçin Önerilen Uzmanlık Alanları</h3><section class="sheet"><div class="badges" style="margin-top:0;"><span class="badge info">Çevre Mühendisi</span> <span class="badge info">Kimya Mühendisi</span> <span class="badge info">Metalurji ve Malzeme Mühendisi</span> <span class="badge info">Jeoloji ve Geoteknik Mühendisi</span> <span class="badge info">Hidrojeoloji Mühendisi</span> <span class="badge info">Şehir ve Bölge Plancısı</span></div><p class="sub" style="margin-top:8px;">Bilirkişi heyetinin tek sayıda uzmandan oluşması, proje niteliğine uygun tüm disiplinleri içermesi ve plan kararlarıyla ilişkili davalarda Şehir ve Bölge Plancısına yer verilmesi gerekmektedir.</p></section>
+  <div class="section-head-row" style="margin-top:20px;"><h3 style="margin:0;">HKT Tutanakları ve Bilirkişi İçin Taslak Teknik Sorular</h3><div style="display:flex;align-items:center;gap:8px;"><span id="copy-qs-status" class="visually-hidden" aria-live="polite"></span><button type="button" class="btn-secondary no-print" id="copy-qs-btn">Soruları Kopyala</button></div></div><section class="sheet" style="margin-top:8px;"><ul style="margin:0;padding-left:20px;"><li>Tesisin kurulacağı İkitelli OSB Çevre Sanayi Sitesi 2. Blok No: 30, 32, 34, 36 adresindeki mevcut zemin artı iki katlı binada döner ocak, kal ocağı, kral suyu ve siyanür içeren atıkların (11 03 01*) işlenmesi öngörülmesine rağmen, 1999 depremi sonrası hazırlanan 700 hektarlık genel etüt dışında parsel ve bina özelinde Jeolojik-Jeoteknik Etüt Raporu bulunmaması karşısında yapının deprem dayanımı ve zemin güvenliği hangi somut verilerle doğrulanmıştır? <span class="pno">[s. 1, s. 15, s. 19, s. 92]</span></li>
+<li>Başakşehir ilçesindeki doğal zemin yapısının Eosen kalkerlerinden oluştuğu belirtilmesine karşın, yılda 5.125.440 kg tehlikeli atığın (asitler, bazlar, siyanürlü atıklar ve baca gazı tozları) mevcut kiralık bina içerisinde depolanması ve işlenmesi sırasında olası sızıntı veya kazaların yeraltı sularına ulaşmasını önleyecek geçirimsizlik, taşma havuzu ve drenaj önlemleri hangi bağımsız laboratuvar ve mühendislik testleriyle belgelenmiştir? <span class="pno">[s. 15, s. 19, s. 123]</span></li>
+<li>18.01.2019 onaylı imar planı revizyon notlarında tesisin faaliyet konusu hakkında herhangi bir hüküm bulunmamasına ve tesisin çoklu sanayi sitesi bloğu içinde yer almasına rağmen, İkitelli OSB ve çevre illerdeki diğer işletmelerden kabul edilecek atıklarla birlikte oluşacak asit buharı, ağır metal ve gaz emisyonlarının komşu işyerleri üzerindeki etkileri nasıl değerlendirilmiştir? <span class="pno">[s. 1, s. 15, s. 124]</span></li>
+<li>Raporda projeye özgü ulusal veya uluslararası bir standart kullanılmadığı ifade edilerek yalnızca denizel ve kıyısal koruma sözleşmelerinin sıralanması karşısında, kral suyu ile saflaştırma ve kurşunla kal işlemlerinde hangi güncel en iyi mevcut teknikler (BAT/BREF) ve kimyasal gaz arıtma standartları uygulanacaktır? <span class="pno">[s. 15, s. 76]</span></li></ul><textarea id="qs-plain" style="display:none;" aria-hidden="true">1. Tesisin kurulacağı İkitelli OSB Çevre Sanayi Sitesi 2. Blok No: 30, 32, 34, 36 adresindeki mevcut zemin artı iki katlı binada döner ocak, kal ocağı, kral suyu ve siyanür içeren atıkların (11 03 01*) işlenmesi öngörülmesine rağmen, 1999 depremi sonrası hazırlanan 700 hektarlık genel etüt dışında parsel ve bina özelinde Jeolojik-Jeoteknik Etüt Raporu bulunmaması karşısında yapının deprem dayanımı ve zemin güvenliği hangi somut verilerle doğrulanmıştır? [s. 1, s. 15, s. 19, s. 92]
+2. Başakşehir ilçesindeki doğal zemin yapısının Eosen kalkerlerinden oluştuğu belirtilmesine karşın, yılda 5.125.440 kg tehlikeli atığın (asitler, bazlar, siyanürlü atıklar ve baca gazı tozları) mevcut kiralık bina içerisinde depolanması ve işlenmesi sırasında olası sızıntı veya kazaların yeraltı sularına ulaşmasını önleyecek geçirimsizlik, taşma havuzu ve drenaj önlemleri hangi bağımsız laboratuvar ve mühendislik testleriyle belgelenmiştir? [s. 15, s. 19, s. 123]
+3. 18.01.2019 onaylı imar planı revizyon notlarında tesisin faaliyet konusu hakkında herhangi bir hüküm bulunmamasına ve tesisin çoklu sanayi sitesi bloğu içinde yer almasına rağmen, İkitelli OSB ve çevre illerdeki diğer işletmelerden kabul edilecek atıklarla birlikte oluşacak asit buharı, ağır metal ve gaz emisyonlarının komşu işyerleri üzerindeki etkileri nasıl değerlendirilmiştir? [s. 1, s. 15, s. 124]
+4. Raporda projeye özgü ulusal veya uluslararası bir standart kullanılmadığı ifade edilerek yalnızca denizel ve kıyısal koruma sözleşmelerinin sıralanması karşısında, kral suyu ile saflaştırma ve kurşunla kal işlemlerinde hangi güncel en iyi mevcut teknikler (BAT/BREF) ve kimyasal gaz arıtma standartları uygulanacaktır? [s. 15, s. 76]</textarea></section>
+  <p class="sub" style="margin-top:10px;"><em>İnceleme sınırları:</em> Toplam 455 sayfalık ÇED Raporunun 129 sayfası taranmış görüntü formatında olduğu için metin çıkarımı yapılamamış ve inceleme yalnızca alıntılanan 24 sayfa ([1-16, 19, 22, 76, 92-94, 123-124]) üzerinden gerçekleştirilmiştir. Bu nedenle tesise kabul edilecek tehlikesiz atık kodları listesi, proses akım şemalarının ve gaz arıtma/atıksu ünitelerinin teknik detayları, flora-fauna bölümü, bölgesel jeoloji-deprem analizi, bölgenin mevcut kirlilik yükü, Bölüm 3 çevresel etki hesaplamaları, Bölüm 4 Kümülatif ÇED, Bölüm 5 İzleme Planı ile Ek-3, Ek-5 ve Ek-7&#x27;de yer alan yerleşim planları ve diğer kurum görüşleri doğrudan incelenememiştir.</p>
+
+
+  <h2>Konum Haritası ve 3 km Çevre Taraması</h2>
+  <div class="map-box">
+    <div id="digest-map" role="region" aria-label="Proje konum haritası"></div>
+    <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (4 nokta, datum: UTM-Z35/ED50, sayfa: s.83).</span></div>
+  </div>
+  
+
+  <h2>Ham Kayıt ve Derin Teknik Ekler</h2>
+  <details class="accordion">
+    <summary>Resmi Duyuru Metni (Bakanlık İlanı)</summary>
+    <div class="accordion-body"><blockquote>İSTANBUL ili BAŞAKŞEHİR,  ilcesinde İSTANBUL İli BAŞAKŞEHİR,  ilcesinde Özlem Ramat Ve Kuyumculuk Sanayi Ticaret Limited Şirketitarafından yapılması planlanan Değerli Metal Geri Kazanım Tesisi projesi ile ilgili olarak hazırlanan ÇED Raporu , İnceleme ve Değerlendirme Komisyonu (İDK) tarafından incelenerek son şekli verilmiş olup, söz konusu rapor halkın görüş ve önerilerini almak üzere ÇED Yönetmeliği&#x27;nin 14.Maddesi (1) no&#x27;lu bendi kapsamında Bakanlıkta ve Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü&#x27;nde on (10) takvim günü görüşe açılmıştır. Bakanlığa/Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü&#x27;ne iletilen görüşler projeyle ilgili karar alma sürecinde dikkate alınacaktır. Görüş ve öneriler için bu süreç içerisinde Çevre, Şehircilik ve İklim Değişikliği Bakanlığı&#x27;na veya İSTANBUL Çevre ve Şehircilik İl Müdürlüklerine müracaat edilebilir. İlgililere ve kamuoyuna duyurulur.</blockquote></div>
+  </details>
+  <details class="accordion">
+    <summary>Otomatik Metin Taraması (11 Deterministik Kontrol)</summary>
+    <div class="accordion-body">
+      <table class="kv" style="margin-top:0;"><tr><th scope="row">Saha veya arazi çalışması ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">Literatür taraması ifadesi</th><td><span class="badge muted">Tespit edilmedi</span></td></tr>
+<tr><th scope="row">Mevsimsel örnekleme ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">Kümülatif etki değerlendirmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">3573 sayılı Zeytincilik Kanunu veya zeytinlik ifadesi</th><td><span class="badge urgent">Tespit edilemedi — PDF kontrolü gerekir</span></td></tr>
+<tr><th scope="row">Yeraltı suyu, akifer veya hidrojeoloji ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">Endemik tür, IUCN veya Bern Sözleşmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">Kapasite artışı, ilave ünite veya eşik değer ifadesi</th><td><span class="badge warn">Metinde geçmektedir — parçalama / 2009/7 kontrolü</span></td></tr>
+<tr><th scope="row">2009/7 Genelgesi veya yargı kararı sonrası revizyon ifadesi</th><td><span class="badge muted">Tespit edilmedi</span></td></tr>
+<tr><th scope="row">Kurum görüşleri (DSİ, İl Tarım, OGM, MAPEG)</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">Deprem, fay hattı veya jeoteknik stabilite ifadesi</th><td><span class="badge warn">Literatür ifadesi mevcut</span></td></tr></table>
+      <p class="sub">Metin katmanı (OCR) bulunmayan taranmış harita ve kurum görüşü ekleri otomatik taramaya dahil edilmemiştir.</p>
+    </div>
+  </details>
+  <details class="accordion">
+    <summary>Sayfa Kaynaklı Ham Alıntılar (8 Teknik Başlık)</summary>
+    <div class="accordion-body"><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Koordinatlar, Parsel ve Alan Büyüklüğü <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(66 sayfa: s.2, s.5, s.16, s.19, s.20, s.21, s.23, s.24, s.26, s.27, s.34, s.35, s.37, s.38 (+52 sayfa))</span></h3><div class="hit"><span class="pno">[s. 2]</span> <code>utm</code> — …likesiz atıkların ve/veya belediye atıklarının geri kazanıldığı ve/veya biyobozunur atık işleme (mekanik ayırma, biyokurutma, biyometanizasyon, kompost) tesisleri, Projenin Ana NACE Kodu: 24.41.16 - İşlenmemiş, yarı işlenmiş, toz halde altın…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>Koordinat</code> — …anayi Ticaret Limited Şirketi Değerli Metal Geri Kazanım Tesisi ÇED Raporu iii (Tarım Arazileri, Büyüklükleri, Koordinatları, Harita Üzerinde İşaretlenmesi, Ürün Desenleri ve Bunların Yıllık Üretim Miktarı, Tarım Reformu Uygulama Alanları,…</div>
+<div class="hit"><span class="pno">[s. 16]</span> <code>utm</code> — …ikesiz atıkların ve/veya belediye atıklarının geri kazanıldığı ve/veya biyobozunur atık işleme (mekanik ayırma, biyokurutma, biyometanizasyon, kompost) tesisleri,” kapsamında değerlendirilerek, Çevresel Etki Değerlendirmesi Yönetmeliği ka…</div>
+<div class="hit"><span class="pno">[s. 19]</span> <code>utm</code> — …10 04 06* Gaz Arıtımından Kaynaklanan Katı Atıklar 10 04 07* Gaz Arıtım Çamurları Ve Filtre Kekleri 10 04 09* Soğutma Suyunun Arıtılmasından Kaynaklanan Yağ İçerikli Atıklar 10 07 07* Soğutma Suyunun Arıtılmasından Kaynaklanan Y…</div>
+<div class="hit"><span class="pno">[s. 20]</span> <code>utm</code> — …Partiküller Ve Toz 10 07 05 Gaz Arıtımından Kaynaklanan Çamurlar Ve Filtre Kekleri 10 07 08 10 07 07 Dışındaki Soğutma Suyu Arıtma Atıkları 10 07 99 Başka Bir Şekilde Tanımlanmamış Atıklar 10 08 04 Partiküller Ve Toz 10 08 09…</div>
+<div class="hit"><span class="pno">[s. 21]</span> <code>ada 1 no&#x27;lu parsel</code> — …anlanmaktadır. İkitelli OSB’den temin edilen görüş yazısında da (Bkz. Ek -5.1) İkitelli Organize Sanayi Bölgesi 599 ada 1 no&#x27;lu parselde bulunan taşınmaz, 15.11.2002 tasdik tarihli 1. Etap Uygulamalı İmar Planlarında sanayi alanında kalmakta olup, 18.01…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Su Kullanımı, Hidrojeoloji ve Deşarj <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(22 sayfa: s.2, s.5, s.16, s.94, s.95, s.102, s.123, s.143, s.149, s.160, s.161, s.162, s.174, s.176 (+8 sayfa))</span></h3><div class="hit"><span class="pno">[s. 2]</span> <code>1 ton/gün</code> — …meye Tabi Projeler, , Madde 5-Atık Geri Kazanım ve /veya Bertaraf Tesisleri (hafriyat toprağı hariç olmak üzere); e) 1 ton/gün ve üzeri tehlikesiz atıkların ve/veya belediye atıklarının geri kazanıldığı ve/veya biyobozunur atık işleme (mekanik ay…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>Yeraltı Suyu</code> — …Karşı Alınacak Önlemler ............ 160 III.12. Proje Kapsamında Gerçekleştirilecek Faaliyetler Sonucunda Yüzeysel ve Yeraltı Suyu Kaynaklarının Etkilenme Durumları ve Alınacak Tedbirler .............................................................…</div>
+<div class="hit"><span class="pno">[s. 16]</span> <code>1 ton/gün</code> — …a tesisleri; a) Tehlikeli ve/veya özel işleme tabi atıkların geri kazanıldığı tesisler EK-2 Listesi, Madde 5-e) 1 ton/gün ve üzeri tehlikesiz atıkların ve/veya belediye atıklarının geri kazanıldığı ve/veya biyobozunur atık işleme (mekanik a…</div>
+<div class="hit"><span class="pno">[s. 94]</span> <code>sulak alan</code> — …r, bataklık sazlık ve turbiyeler ile bu alanların kıyı kenar çizgisinden itibaren kara tarafına doğru ekolojik açıdan sulak alan kalan yerler içerisinde kalmamaktadır. ÇED alanına en yakın sulak alan güneybatı yönünde yaklaşık olarak 6,57 km me…</div>
+<div class="hit"><span class="pno">[s. 94]</span> <code>yeraltı suyu</code> — …olarak 6,57 km mesafede bulunan Küçükçekmece Gölü Sulak Alanı olup aşağıda gösterilmiştir. ç) Göller, akarsular ve yeraltı suyu işletme sahaları içerisinde kalmamaktadır.</div>
+<div class="hit"><span class="pno">[s. 95]</span> <code>yeraltı suyu</code> — …e) İçme-kullanma suyu havzaları koruma alanları: İçme-kullanma suyu temin edilen veya edilmesi planlanan yerüstü ve yeraltı suyu kaynaklarının tabii su toplama alanı içerisinde kalan alanlar içerisinde kalmamaktadır. II.3. Flora ve Fauna (Proj…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Korunan Alanlar, Orman ve Zeytinlikler <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(9 sayfa: s.4, s.92, s.93, s.94, s.95, s.123, s.143, s.175, s.212)</span></h3><div class="hit"><span class="pno">[s. 4]</span> <code>Özel Çevre Koruma</code> — …oruma Alanları, Boğaziçi Kanununa göre koruma altına alınan alanlar, Biyogenetik Rezerv Alanları, Biyosfer Rezervleri, Özel Çevre Koruma Bölgeleri, Özel Koruma Alanları, içme ve kullanma su kaynakları ile ilgili koruma alanları, Turizm Alan ve Merkezleri…</div>
+<div class="hit"><span class="pno">[s. 92]</span> <code>Özel Çevre Koruma</code> — …ruma Alanları, Boğaziçi Kanununa göre koruma altına alınan alanlar, Biyogenetik Rezerv Alanları, Biyosfer Rezervleri, Özel Çevre Koruma Bölgeleri, Özel Koruma Alanları, içme ve kullanma su kaynakları ile ilgili koruma alanları, Turizm Alan ve Merkezleri…</div>
+<div class="hit"><span class="pno">[s. 92]</span> <code>Tabiat Parkı</code> — …t Koruma Alanları” içerisinde kalmamaktadır. ÇED alanının kuzeybatısında yaklaşık olarak 5,43 km mesafedeki Şamlar Tabiat Parkı, en yakın mesafede bulunan korunması gerekli alan olup proje alanına konumu aşağıdaki uydu görüntüsünde yer almaktadı…</div>
+<div class="hit"><span class="pno">[s. 93]</span> <code>Özel Çevre Koruma</code> — …tanımlanan alanlar içerisinde kalmamaktadır. f) Çevre Kanununun 9 uncu maddesi uyarınca Cumhurbaşkanı tarafından &quot;Özel Çevre Koruma Bölgeleri&quot; olarak tespit ve ilan edilen alanlar içerisinde kalmamaktadır. g) Boğaziçi Kanununa göre koruma altına…</div>
+<div class="hit"><span class="pno">[s. 94]</span> <code>orman alanı</code> — …mculuk Sanayi Ticaret Limited Şirketi Değerli Metal Geri Kazanım Tesisi ÇED Raporu 81 ğ) Orman Kanunu uyarınca orman alanı sayılan yerler içerisinde kalmamaktadır. h) Kıyı Kanunu gereğince yapı yasağı getirilen alanlar içerisinde kalmamak…</div>
+<div class="hit"><span class="pno">[s. 94]</span> <code>kıyı kenar</code> — …ı olmak üzere canlıların yaşama ortamı olarak önem taşıyan bütün sular, bataklık sazlık ve turbiyeler ile bu alanların kıyı kenar çizgisinden itibaren kara tarafına doğru ekolojik açıdan sulak alan kalan yerler içerisinde kalmamaktadır. ÇED ala…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Flora, Fauna ve Saha Metodolojisi <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(9 sayfa: s.4, s.5, s.76, s.94, s.95, s.124, s.145, s.175, s.212)</span></h3><div class="hit"><span class="pno">[s. 4]</span> <code>endemik</code> — …nesli tehlikeye düşmüş türler, bunların yaşama ortamları ve tehlike kategorilerinin Red Data Book’a göre irdelenmesi, endemik türler ile önemli bitki alanı bulunması durumunda alınacak önlemler, flora tablosunun oluşturulması, alanda bulunan bi…</div>
+<div class="hit"><span class="pno">[s. 4]</span> <code>Bern Sözleşmesi</code> — …incelenmesi, faunanın uygun formda düzenlenmesi, Kara Avcılığı Kanunu ve Yönetmelikleri kapsamında yapılacak işlemler, Bern Sözleşmesi kapsamında bulunan türlerin belirlenmesi, proje faaliyetlerinden etkilenecek canlılar için alınması gereken koruma önl…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>endemik</code> — …....................................... 161 III.14. Projenin İnşaat ve İşletme Döneminde Flora – Fauna (Mevcut türler, endemik türlerin bulunduğu yerler, önemli bitki alanı bulunan yerler ve varsa nesli tehlike altında olan fauna türlerinin yaş…</div>
+<div class="hit"><span class="pno">[s. 76]</span> <code>BERN Sözleşmesi</code> — …atüsü verilen kültürel, tarihi ve doğal alanlar  Avrupa’nın Yaban Hayatı ve Yaşama Ortamlarını Koruma Sözleşmesi&quot; (BERN Sözleşmesi) uyarınca koruma altına alınmış alanlardan &quot;Önemli Deniz Kaplumbağası Üreme Alanları&quot;nda belirtilen I. ve II. Koruma…</div>
+<div class="hit"><span class="pno">[s. 94]</span> <code>BERN Sözleşmesi</code> — …sözleşmeler uyarınca korunması gerekli alanlar a)&quot;Avrupa’nın Yaban Hayatı ve Yaşama Ortamlarını Koruma Sözleşmesi&quot; (BERN Sözleşmesi) uyarınca koruma altına alınmış alanlardan &quot;Önemli Deniz Kaplumbağası Üreme Alanlarında belirtilen I. ve II. Koruma B…</div>
+<div class="hit"><span class="pno">[s. 95]</span> <code>endemik</code> — …82 d) Bilimsel araştırmalar için önem arzeden ve/veya nesli tehlikeye düşmüş veya düşebilir türler ve ülkemiz için endemik olan türlerin yaşama ortamı olan alanlar, biyosfer rezervi, biyotoplar, biyogenetik rezerv alanları, benzersiz özellik…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Emisyonlar, Jeokimya ve Atıklar <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(76 sayfa: s.3, s.4, s.11, s.15, s.18, s.19, s.23, s.24, s.26, s.27, s.29, s.30, s.32, s.33 (+62 sayfa))</span></h3><div class="hit"><span class="pno">[s. 3]</span> <code>Deprem</code> — ….................. 72 II.1.3. Proje Alanı ve Yakın Çevresinde Bulunan Tarım Arazilerinin, Yeraltı ve Yüzey Sularının, Deprem Kuşaklarının, Jeolojik Yapının, Yerleşim Alanlarının, Ulaşım Ağının, Enerji İletim Hatlarının, Boru Hatlarının, Arazi…</div>
+<div class="hit"><span class="pno">[s. 4]</span> <code>deprem</code> — ….................................................................................... 90 (7269 sayılı yasada belirtilen deprem dışındaki heyelan, su baskını, çığ, kaya düşmesi vb. afet riskleri hakkında bilgi verilmeli, ilgili haritaları üzerind…</div>
+<div class="hit"><span class="pno">[s. 11]</span> <code>Tehlikeli Atık</code> — …....................................................................................... 3 Şekil 2. Tesise Kabul Edilen Tehlikeli Atık Kodları (10 08 17*,11 01 09*,19 02 05*,12 01 14*) İş Akım Şeması .....................................................…</div>
+<div class="hit"><span class="pno">[s. 15]</span> <code>tehlikeli atık</code> — …i ile tehlikesiz atıkların geri kazanım işlemi gerçekleştirilecektir. Bu işlemler esnasında pota, cüruf, asitli su vb. tehlikeli atık koduna sahip atıklar oluşacaktır. Tesiste, tehlikeli atık işleme lisansı alınması ile birlikte yine kendi bünyesin…</div>
+<div class="hit"><span class="pno">[s. 18]</span> <code>tehlikeli atık</code> — …i ile tehlikesiz atıkların geri kazanım işlemi gerçekleştirilecektir. Bu işlemler esnasında pota, cüruf, asitli su vb. tehlikeli atık koduna sahip atıklar oluşacaktır. Tesiste, tehlikeli atık işleme lisansı alınması ile birlikte yine kendi bünyesin…</div>
+<div class="hit"><span class="pno">[s. 19]</span> <code>Tehlikeli Atık</code> — …Atıklar ve Kodları Atık 1 Vardiya Toplam ( Kg/Yıl ) 2 Vardiya Toplam ( Kg/Yıl ) Tehlikeli Atık Geri Kazanımı Atık Kodları Açıklaması 2.562.720…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Proje Bedeli, Güç ve Kapasite <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(27 sayfa: s.2, s.3, s.15, s.22, s.63, s.64, s.65, s.66, s.67, s.70, s.73, s.74, s.75, s.113 (+13 sayfa))</span></h3><div class="hit"><span class="pno">[s. 2]</span> <code>Proje Bedeli</code> — …Vergi Numarası / Ticaret Odası Sicil No (İsteğe bağlı) 7010714676 Projenin Adı: Değerli Metal Geri Kazanım Tesisi Proje Bedeli: 30.843.948 TL Proje İçin Seçilen Yerin Açık Adresi (İli, İlçesi, Mevki): İstanbul İli, Başakşehir İlçesi, İkitelli…</div>
+<div class="hit"><span class="pno">[s. 2]</span> <code>30.843.948 TL</code> — …/ Ticaret Odası Sicil No (İsteğe bağlı) 7010714676 Projenin Adı: Değerli Metal Geri Kazanım Tesisi Proje Bedeli: 30.843.948 TL Proje İçin Seçilen Yerin Açık Adresi (İli, İlçesi, Mevki): İstanbul İli, Başakşehir İlçesi, İkitelli OSB Mahallesi,…</div>
+<div class="hit"><span class="pno">[s. 3]</span> <code>kapasite</code> — …..................................................................................................... 4 I.2. Mevcut ve kapasite artışı projesi kapsamında tüm ünitelerin özellikleri, kapasiteleri, proses akım şeması, her faaliyet için her ünitede…</div>
+<div class="hit"><span class="pno">[s. 15]</span> <code>proje bedeli</code> — …onusu projeye ait kira sözleşmesi Ek-7.4’te, makine ekipmanlara ait proforma faturalar ise Ek-7.2’de yer almakta olup proje bedeli belirlenirken makine ekipman giderleri, etüt, plan ve proje hazırlama bedeli ile öngörülemeyen giderler olarak kalemle…</div>
+<div class="hit"><span class="pno">[s. 15]</span> <code>30.843.948 TL</code> — …oje hazırlama bedeli ile öngörülemeyen giderler olarak kalemlere göre aşağıda detaylandırılmış ve toplam proje bedeli 30.843.948 TL olarak hesaplanmıştır. Söz konusu ÇED Raporuna konu proje alanına ait uydu görüntüsü Şekil 1’de yer almaktadır. Sö…</div>
+<div class="hit"><span class="pno">[s. 22]</span> <code>kapasite</code> — …mat Ve Kuyumculuk Sanayi Ticaret Limited Şirketi Değerli Metal Geri Kazanım Tesisi ÇED Raporu 9 I.2. Mevcut ve kapasite artışı projesi kapsamında tüm ünitelerin özellikleri, kapasiteleri, proses akım şeması, her faaliyet için her ünitede…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Proje Parçalama, Kapasite Artışı ve Eşik Değerler <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(15 sayfa: s.3, s.5, s.16, s.22, s.78, s.83, s.86, s.88, s.90, s.139, s.143, s.144, s.194, s.218 (+1 sayfa))</span></h3><div class="hit"><span class="pno">[s. 3]</span> <code>kapasite artışı</code> — …..................................................................................................... 4 I.2. Mevcut ve kapasite artışı projesi kapsamında tüm ünitelerin özellikleri, kapasiteleri, proses akım şeması, her faaliyet için her ünitede gerçekl…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>5403 Sayılı</code> — …f Dışına Çıkarılacak Tarım Arazilerin Vasıflarını Gösterir Bilgi ve Belgeler (proje alanı ve etki alanındaki alanların 5403 Sayılı Toprak Koruma Kanunu ve Arazi Kullanımı Kanunu uyarınca değerlendirilmesi), Mera Alanları, Koordinatları, Harita Üzeri…</div>
+<div class="hit"><span class="pno">[s. 16]</span> <code>ÇED alanı</code> — …esisi ÇED Raporu 3 Şekil 1. Proje Alanı Uydu Görüntüsü Yine 1/100.000 Ölçekli Çevre Düzeni Planı’na göre ÇED alanı Organize Sanayi Bölgesi kullanımında kalmaktadır. Proje alanının işaretlendiği Çevre Düzeni Planı ve aslı gibidir onay…</div>
+<div class="hit"><span class="pno">[s. 22]</span> <code>kapasite artışı</code> — …mat Ve Kuyumculuk Sanayi Ticaret Limited Şirketi Değerli Metal Geri Kazanım Tesisi ÇED Raporu 9 I.2. Mevcut ve kapasite artışı projesi kapsamında tüm ünitelerin özellikleri, kapasiteleri, proses akım şeması, her faaliyet için her ünitede gerçekl…</div>
+<div class="hit"><span class="pno">[s. 78]</span> <code>ÇED alanı</code> — …konusu hakkında herhangi bir husus belirtilmediği yer almaktadır. Yine 1/100.000 Ölçekli Çevre Düzeni Planı’na göre ÇED alanı Organize Sanayi Bölgesi kullanımında kalmaktadır. Proje alanının işaretlendiği Çevre Düzeni Planı ve aslı gibidir onay…</div>
+<div class="hit"><span class="pno">[s. 83]</span> <code>ÇED ALANI</code> — …DATUM: ED-50 DOM: 27 - ZON: 35 COĞRAFİK DATUM: WGS-84 PAFTA NO ALAN Y (Sağa) X (Yukarı) Y (Boylam) X (Enlem) ÇED ALANI ÇED1 650785.291 4550946.131 28.794833 41.094190 F21-C4 0.07 Hektar ÇED2 650809.259 4550951.816 28.795120 41…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Kurum Görüşleri (DSİ, İl Tarım, OGM, MAPEG, SİT) <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(3 sayfa: s.123, s.124, s.176)</span></h3><div class="hit"><span class="pno">[s. 123]</span> <code>DSİ</code> — …0875 no&#x27;lu Resmi Gazetede yayınlanan Yeraltısuları Tüzüğü, 23.06.1972 tarih ve 14224 sayılı Resmi Gazetede yayınlanan DSİ Yeraltı Suları Teknik Yönetmeliği) uyulacaktır. Ayrıca &quot;Yeraltı Sularının Kirlenmeye ve Bozulmaya Karşı Korunması Hakk…</div>
+<div class="hit"><span class="pno">[s. 124]</span> <code>İl Tarım ve Orman</code> — …Alanı 11.738 2,3 Toplam 508.674 100 Şekil 67. Arazi kullanım durumuna göre arazi sınıflandırması (İstanbul İl Tarım ve Orman Müdürlüğü, 2024) Faaliyete konu alan sanayi kullanımlıdır. 1/1.000 Ölçekli Uygulama İmar Planı ve 1/5.000 Ölçekli N…</div>
+<div class="hit"><span class="pno">[s. 176]</span> <code>DSİ</code> — …lanacak, faaliyet sahibinin ve taşınmaz üzerindeki yapılaşmadan dolayı 3. kişilerin görebileceği zarar ziyan hususunda DSİ&#x27;den zarar ziyan talep edilmeyecek, taşkın zararlarından DSİ’nin sorumlu tutulmayacaktır. Proje kapsamında tesisten…</div></div></div>
+  </details>
+  <details class="accordion">
+    <summary>Belge Bölüm Haritası (25 başlık)</summary>
+    <div class="accordion-body"><ul style="margin:0;padding-left:20px;"><li><span class="pno">[s. 245]</span> KISIM 1: Maddenin/karışımın ve şirketin/dağıtıcının kimliği</li>
+<li><span class="pno">[s. 245]</span> 1.1. Madde /Karışımın kimliği</li>
+<li><span class="pno">[s. 245]</span> 1.2. Madde veya karışımın belirlenmiş kullanımları ve tavsiye edilmeyen kullanımları</li>
+<li><span class="pno">[s. 245]</span> 1.3. Güvenlik bilgi formu tedarikçisinin bilgileri</li>
+<li><span class="pno">[s. 245]</span> 1.4. Acil durum telefon numarası</li>
+<li><span class="pno">[s. 245]</span> KISIM 2: Zararlılık tanımlanması</li>
+<li><span class="pno">[s. 245]</span> 2.1. Madde ve karışımın sınıflandırılması</li>
+<li><span class="pno">[s. 245]</span> 11 Aralık 2013 tarihli ve 28848 sayılı (Mükerrer) Resmî Gazete&#x27;de yayınlanan “Maddelerin ve Karışımların Sınıflandırılması, Etiketlenmesi ve Ambalajlanması Hakkında Yönetmelik” (SEA) uyarınca sınıflandırma</li>
+<li><span class="pno">[s. 245]</span> 2.2. Etiket unsurları</li>
+<li><span class="pno">[s. 245]</span> 11 Aralık 2013 tarihli ve 28848 sayılı (Mükerrer) Resmî Gazete&#x27;de yayınlanan “Maddelerin ve Karışımların Sınıflandırılması, Etiketlenmesi ve Ambalajlanması Hakkında Yönetmelik” (SEA) uyarınca sınıflandırma</li>
+<li><span class="pno">[s. 246]</span> 2.3. Diğer zararlar</li>
+<li><span class="pno">[s. 246]</span> Sınıflandırmaya girmeyen diğer tehlikeler</li>
+<li><span class="pno">[s. 246]</span> KISIM 3: Bileşimi/İçindekiler hakkında bilgi</li>
+<li><span class="pno">[s. 246]</span> 3.1. Maddeler</li>
+<li><span class="pno">[s. 246]</span> 3.2. Karışımlar</li>
+<li><span class="pno">[s. 246]</span> KISIM 4: İlk yardım önlemleri</li>
+<li><span class="pno">[s. 246]</span> 4.1. İlk yardım önlemlerinin açıklaması</li>
+<li><span class="pno">[s. 246]</span> 4.2. Akut ve sonradan görülen önemli belirtiler ve etkiler</li>
+<li><span class="pno">[s. 246]</span> 4.3. Tıbbi müdahale ve özel tedavi gereği için ilk işaretler</li>
+<li><span class="pno">[s. 246]</span> KISIM 5: Yangınla mücadele önlemleri</li></ul></div>
+  </details>
+
+  <footer class="notice">
+    Bu sayfa, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın kamuya açık <code translate="no">eced-duyuru.csb.gov.tr</code> duyuru portalındaki kayıtlar esas alınarak bilgilendirme amacıyla hazırlanmıştır. Alıntıların tamamı 1 tabanlı PDF sayfa numarasıyla (<code translate="no">[s. N]</code>) gösterilmektedir. Yasal sürelerin ve hukuki başvuru yollarının yetkili hukukçular tarafından teyit edilmesi gerekir.
+  </footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+
+(() => {
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function systemScheme() {
+    return mql && mql.matches ? 'dark' : 'light';
+  }
+  function getStored() {
+    try {
+      const v = localStorage.getItem('eced_theme');
+      return v === 'light' || v === 'dark' ? v : null;
+    } catch {
+      return null;
+    }
+  }
+  function applyScheme(stored) {
+    if (stored === 'light' || stored === 'dark') {
+      root.setAttribute('data-theme', stored);
+      if (meta) meta.setAttribute('content', stored);
+    } else {
+      root.removeAttribute('data-theme');
+      if (meta) meta.setAttribute('content', 'light dark');
+    }
+  }
+  function isDarkNow() {
+    const s = getStored();
+    return (s || systemScheme()) === 'dark';
+  }
+
+  applyScheme(getStored());
+  window.__ecedIsDark = isDarkNow;
+
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function syncLabel() {
+    const dark = isDarkNow();
+    btn.textContent = dark ? 'Açık Tema' : 'Koyu Tema';
+    btn.setAttribute('aria-label', dark ? 'Açık temaya geç' : 'Koyu temaya geç');
+  }
+  syncLabel();
+
+  btn.addEventListener('click', () => {
+    const target = isDarkNow() ? 'light' : 'dark';
+    const nextStored = target === systemScheme() ? null : target;
+    try {
+      if (nextStored) localStorage.setItem('eced_theme', nextStored);
+      else localStorage.removeItem('eced_theme');
+    } catch {}
+    applyScheme(nextStored);
+    syncLabel();
+    window.dispatchEvent(new CustomEvent('eced-theme-change', { detail: { dark: target === 'dark' } }));
+  });
+
+  if (mql && mql.addEventListener) {
+    mql.addEventListener('change', syncLabel);
+  }
+  window.addEventListener('storage', (ev) => {
+    if (ev.key === 'eced_theme') {
+      applyScheme(getStored());
+      syncLabel();
+    }
+  });
+})();
+
+
+(() => {
+  const host = window.location.hostname || '';
+  const isAutomated = Boolean(navigator.webdriver)
+    || document.visibilityState === 'prerender';
+  const enabled = !isAutomated
+    && window.location.protocol !== 'file:'
+    && host !== ''
+    && host !== 'localhost'
+    && host !== '127.0.0.1'
+    && !host.endsWith('.github.io')
+    && !host.endsWith('.workers.dev');
+
+  function refHost() {
+    try {
+      if (!document.referrer) return 'direct';
+      const u = new URL(document.referrer);
+      return u.hostname && u.hostname !== host ? u.hostname : 'direct';
+    } catch {
+      return 'direct';
+    }
+  }
+
+  const initialRef = refHost();
+
+  window.__ecedTrack = function(event, props) {
+    if (!enabled || !event) return;
+    try {
+      const p = props || {};
+      const body = JSON.stringify({
+        event: String(event),
+        page: p.page || '',
+        filing_id: p.filing_id || '',
+        province: p.province || '',
+        stage: p.stage || '',
+        detail: p.detail || '',
+        ref_host: p.ref_host || initialRef,
+        value: typeof p.value === 'number' ? p.value : 0
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/event', new Blob([body], { type: 'text/plain' }));
+      } else {
+        fetch('/api/event', { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+      }
+    } catch {}
+  };
+
+  document.addEventListener('click', (ev) => {
+    const el = ev.target && ev.target.closest ? ev.target.closest('[data-track-event]') : null;
+    if (!el) return;
+    window.__ecedTrack(el.dataset.trackEvent, {
+      page: el.dataset.trackPage || document.body.dataset.page || '',
+      filing_id: el.dataset.trackFid || '',
+      province: el.dataset.trackProv || '',
+      stage: el.dataset.trackStage || '',
+      detail: el.dataset.trackDetail || ''
+    });
+  });
+})();
+
+
+function createOsmTileLayer() {
+  return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap katkıda bulunanları'
+  });
+}
+
+(() => {
+  const trackBase = {"page": "digest", "filing_id": "60904", "province": "İSTANBUL", "stage": "aski_10d"};
+  window.__ecedTrack('page_view', trackBase);
+  let printTracked = false;
+  window.addEventListener('beforeprint', () => {
+    if (printTracked) return;
+    printTracked = true;
+    window.__ecedTrack('digest_printed', trackBase);
+  });
+  const copyBtn = document.getElementById('copy-qs-btn');
+  const copyStatus = document.getElementById('copy-qs-status');
+  const qsTxt = document.getElementById('qs-plain');
+  if (copyBtn && qsTxt) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(qsTxt.value);
+        copyBtn.textContent = 'Kopyalandı';
+        if (copyStatus) copyStatus.textContent = 'Teknik sorular panoya kopyalandı.';
+        window.__ecedTrack('copy_action', Object.assign({}, trackBase, { detail: 'hkt_questions' }));
+        setTimeout(() => (copyBtn.textContent = 'Soruları Kopyala'), 2200);
+      } catch (e) {
+        copyBtn.textContent = 'Kopyalanamadı';
+        if (copyStatus) copyStatus.textContent = 'Panoya kopyalama başarısız oldu.';
+      }
+    });
+  }
+  if (typeof L === 'undefined') return;
+  const g = {"lat": 41.09476, "lon": 28.7946, "zoom": 12, "precision": "exact_pdf", "points": [[41.09486, 28.79441], [41.09491, 28.7947], [41.09466, 28.7948], [41.0946, 28.79451]], "gis_markers": [], "label": "İSTANBUL / BAŞAKŞEHİR — Değerli Metal Geri Kazanım Tesisi"};
+  const map = L.map('digest-map').setView([g.lat, g.lon], g.zoom);
+  createOsmTileLayer().addTo(map);
+  if (g.precision === 'exact_pdf') {
+    L.circle([g.lat, g.lon], {
+      radius: 3000,
+      color: '#0F5C6E',
+      weight: 1.5,
+      dashArray: '6 5',
+      fillColor: '#0F5C6E',
+      fillOpacity: 0.04
+    }).bindTooltip('3 km yasal referans çemberi (3573 m.20)').addTo(map);
+    for (const gm of (g.gis_markers || [])) {
+      L.circleMarker([gm.lat, gm.lon], {
+        radius: 5,
+        color: '#ffffff',
+        fillColor: gm.color,
+        fillOpacity: 0.9,
+        weight: 1.5
+      }).bindPopup(gm.label).on('popupopen', () => {
+        window.__ecedTrack('map_interacted', Object.assign({}, trackBase, { detail: 'digest_gis_popup' }));
+      }).addTo(map);
+    }
+  }
+  if (g.precision === 'exact_pdf' && g.points.length > 1) {
+    const latlngs = g.points.map(p => [p[0], p[1]]);
+    const poly = L.polyline(latlngs, { color: '#0F5C6E', weight: 3, opacity: 0.88 }).addTo(map);
+    for (const ll of latlngs.slice(0, 30)) {
+      L.circleMarker(ll, { radius: 4, color: '#ffffff', fillColor: '#B91C1C', fillOpacity: 0.92, weight: 1 }).addTo(map);
+    }
+    map.fitBounds(poly.getBounds().pad(0.25));
+  } else {
+    L.circleMarker([g.lat, g.lon], {
+      radius: g.precision === 'exact_pdf' ? 8 : 11,
+      color: '#ffffff',
+      fillColor: g.precision === 'exact_pdf' ? '#B91C1C' : '#0F5C6E',
+      fillOpacity: g.precision === 'exact_pdf' ? 0.92 : 0.45,
+      weight: 2
+    }).bindPopup(g.label).addTo(map).openPopup();
+  }
+})();
+</script>
+</body>
+</html>

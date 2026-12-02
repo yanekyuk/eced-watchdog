@@ -1,0 +1,1498 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#14293A" />
+  <script>(function(){try{var s=localStorage.getItem("eced_theme");if(s==="light"||s==="dark"){document.documentElement.setAttribute("data-theme",s);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=s;}}catch(e){}})();</script>
+  <link rel="preload" href="../assets/fonts/public-sans-400-700-normal-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/public-sans-400-700-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="canonical" href="https://ced.yanekyuk.com/digests/59619" />
+  <script>if(location.hostname==="yanekyuk.github.io"||location.hostname==="eced-watchdog.my-account-c56.workers.dev"){var p=(location.hostname==="yanekyuk.github.io"?location.pathname.replace(/^\/eced-watchdog/,''):location.pathname)||'/';location.replace("https://ced.yanekyuk.com"+p+location.search+location.hash);}</script>
+  <title>e-ÇED Ön Özet #59619 — MUŞ / BULANIK,MERKEZ</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+:root {
+  color-scheme: light dark;
+  --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --shell: #14293A;
+  --shell-hover: #1D384E;
+  --shell-ink: #F4F7F8;
+  --shell-muted: #A6BCCB;
+  --shell-accent: #4CC0D4;
+
+  --bg: #F3F5F6;
+  --surface: #FFFFFF;
+  --surface-subtle: #EAEFF1;
+  --border: #D5DDE2;
+  --border-strong: #AEB9C2;
+  --text: #131B22;
+  --text-secondary: #3B4954;
+  --muted: #596875;
+
+  --accent: #0F5C6E;
+  --accent-deep: #0B4452;
+  --accent-soft: #E8F3F5;
+  --accent-border: #B3D4DC;
+
+  --red: #B91C1C;
+  --red-soft: #FDF2F2;
+  --red-border: #F2B8B5;
+
+  --amber: #924D07;
+  --amber-soft: #FEF7EC;
+  --amber-border: #E9C78F;
+
+  --green: #146340;
+  --green-soft: #ECF7F1;
+  --green-border: #A7D9BF;
+
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  accent-color: var(--accent);
+  scrollbar-color: var(--border-strong) var(--bg);
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --shell: #0A131A;
+    --shell-hover: #142430;
+    --shell-ink: #E6EDF2;
+    --shell-muted: #8CA3B3;
+    --shell-accent: #4CC0D4;
+
+    --bg: #0E171F;
+    --surface: #14212B;
+    --surface-subtle: #1B2B38;
+    --border: #273A4A;
+    --border-strong: #3B5368;
+    --text: #E6EDF2;
+    --text-secondary: #B4C2CD;
+    --muted: #8496A4;
+
+    --accent: #4CC0D4;
+    --accent-deep: #72D0E0;
+    --accent-soft: rgba(76, 192, 212, 0.14);
+    --accent-border: rgba(76, 192, 212, 0.34);
+
+    --red: #F87171;
+    --red-soft: rgba(248, 113, 113, 0.13);
+    --red-border: rgba(248, 113, 113, 0.36);
+
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, 0.12);
+    --amber-border: rgba(251, 191, 36, 0.36);
+
+    --green: #4ADE80;
+    --green-soft: rgba(74, 222, 128, 0.12);
+    --green-border: rgba(74, 222, 128, 0.34);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --shell: #0A131A;
+  --shell-hover: #142430;
+  --shell-ink: #E6EDF2;
+  --shell-muted: #8CA3B3;
+  --shell-accent: #4CC0D4;
+
+  --bg: #0E171F;
+  --surface: #14212B;
+  --surface-subtle: #1B2B38;
+  --border: #273A4A;
+  --border-strong: #3B5368;
+  --text: #E6EDF2;
+  --text-secondary: #B4C2CD;
+  --muted: #8496A4;
+
+  --accent: #4CC0D4;
+  --accent-deep: #72D0E0;
+  --accent-soft: rgba(76, 192, 212, 0.14);
+  --accent-border: rgba(76, 192, 212, 0.34);
+
+  --red: #F87171;
+  --red-soft: rgba(248, 113, 113, 0.13);
+  --red-border: rgba(248, 113, 113, 0.36);
+
+  --amber: #FBBF24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
+  --amber-border: rgba(251, 191, 36, 0.36);
+
+  --green: #4ADE80;
+  --green-soft: rgba(74, 222, 128, 0.12);
+  --green-border: rgba(74, 222, 128, 0.34);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.58;
+  font-size: 0.9375rem;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  touch-action: manipulation;
+}
+a:hover { text-decoration: underline; color: var(--accent-deep); }
+button, input, select { font-family: inherit; touch-action: manipulation; }
+
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Visually hidden & accessible skip link */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+.skip-link:focus-visible {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  z-index: 2000;
+  padding: 8px 14px;
+  background: var(--shell);
+  color: var(--shell-ink);
+  border: 2px solid var(--shell-accent);
+  border-radius: var(--radius-xs);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Committed Aegean-Slate Shell Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: var(--shell);
+  color: var(--shell-ink);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 0 rgba(19, 27, 34, 0.12);
+}
+.topbar :where(a, button):focus-visible {
+  outline: 2px solid var(--shell-accent);
+  outline-offset: 2px;
+}
+.topbar-inner {
+  max-width: 1200px;
+  min-block-size: 52px;
+  margin: 0 auto;
+  padding: 6px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--shell-ink);
+  font-weight: 700;
+  font-size: 0.97rem;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+.brand:hover { text-decoration: none; color: #ffffff; }
+.brand-scope {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--shell-accent);
+  border: 1px solid rgba(76, 192, 212, 0.42);
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  letter-spacing: 0.02em;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  padding: 6px 11px;
+  border-radius: var(--radius-xs);
+  border-bottom: 2px solid transparent;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--shell-muted);
+  transition: color 0.12s, background-color 0.12s;
+}
+.nav-link:hover {
+  background: var(--shell-hover);
+  color: var(--shell-ink);
+  text-decoration: none;
+}
+.nav-link.active {
+  color: var(--shell-ink);
+  font-weight: 600;
+  border-bottom-color: var(--shell-accent);
+}
+.theme-btn {
+  margin-left: 8px;
+  min-block-size: 32px;
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: transparent;
+  color: var(--shell-muted);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: color 0.12s, border-color 0.12s, background-color 0.12s;
+}
+.theme-btn:hover {
+  border-color: var(--shell-accent);
+  color: var(--shell-ink);
+  background: var(--shell-hover);
+}
+
+/* Page Containers & Headings */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 20px 20px 68px; }
+.wrap.narrow { max-width: 920px; }
+h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.32rem, 1.15rem + 0.65vw, 1.56rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h2 {
+  margin: 32px 0 10px;
+  padding-top: 12px;
+  border-top: 2px solid var(--text);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  scroll-margin-top: 68px;
+}
+h3 {
+  margin: 20px 0 8px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.35;
+  scroll-margin-top: 68px;
+}
+.sub { color: var(--muted); font-size: 0.89rem; margin: 0; }
+.prose p, .guide-prose > p, .guide-prose li {
+  font-family: var(--font-serif);
+  font-size: 1.01rem;
+  line-height: 1.68;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+.guide-prose > p { margin: 0 0 12px; }
+.guide-prose ul { margin: 8px 0 16px; padding-left: 22px; }
+.guide-prose li { margin-bottom: 7px; }
+
+/* Masthead */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-bottom: 14px;
+}
+.masthead-left { max-width: 760px; }
+.masthead-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* Flat Ruled Telemetry Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-bottom: 14px;
+  background: var(--surface);
+  border-top: 2px solid var(--text);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+.kpi-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 10px;
+  border-right: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+.kpi-cell:last-child { border-right: none; }
+.kpi-cell strong {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.kpi-cell.urgent strong { color: var(--red); }
+.kpi-cell.accent strong { color: var(--accent); }
+.kpi-cell.rev strong { color: var(--amber); }
+
+/* Flat Map Frame */
+.map-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.map-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 8px 14px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.map-box.collapsed .map-bar { border-bottom: none; }
+.map-box.collapsed #map { display: none; }
+.map-legend-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+#map { width: 100%; height: 300px; background: var(--surface-subtle); }
+#digest-map { width: 100%; height: 300px; background: var(--surface-subtle); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+/* Filter & Search Toolbar */
+.controls-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 11px 14px;
+  margin-bottom: 12px;
+}
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.controls-row + .controls-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.advanced-row { display: none; }
+.advanced-row.open { display: flex; }
+input[type="search"], select.filter-select {
+  min-block-size: 36px;
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+}
+input[type="search"]::placeholder { color: var(--muted); }
+input[type="search"]:focus-visible, select.filter-select:focus-visible {
+  border-color: var(--accent);
+}
+input[type="search"] { flex: 1 1 250px; min-width: 0; }
+select.filter-select { min-width: 160px; }
+
+/* Segmented Rectangular Filter Controls */
+.seg-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background: var(--surface-subtle);
+}
+button.seg-btn {
+  min-block-size: 32px;
+  padding: 5px 11px;
+  border: none;
+  border-right: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.12s, color 0.12s;
+}
+button.seg-btn:last-child { border-right: none; }
+button.seg-btn:hover { background: var(--surface); color: var(--text); }
+button.seg-btn.active {
+  background: var(--shell);
+  color: var(--shell-ink);
+}
+button.seg-btn.rev-seg.active {
+  background: var(--amber);
+  color: #ffffff;
+}
+.ctrl-right { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+button.ghost-btn {
+  min-block-size: 32px;
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.79rem;
+  font-weight: 600;
+  transition: border-color 0.12s, color 0.12s, background-color 0.12s;
+}
+button.ghost-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+}
+
+/* High-Density Statutory Clock Ledger */
+.list-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.docket-ledger {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+}
+.docket-row {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.12s;
+}
+.docket-row:last-child { border-bottom: none; }
+.docket-row:hover { background: var(--bg); }
+.docket-row.row-highlight {
+  background: var(--accent-soft);
+}
+
+/* Left Statutory Countdown Column */
+.clock-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px 12px;
+  border-right: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.clock-cell.urgent {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.clock-cell.warn {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+.clock-cell.active-ok {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.clock-cell.open-proc {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.clock-cell.expired {
+  background: var(--surface-subtle);
+  color: var(--muted);
+}
+.clock-num {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.clock-code {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+.clock-date {
+  font-size: 0.72rem;
+  opacity: 0.85;
+  line-height: 1.2;
+}
+.clock-bar {
+  margin-top: 4px;
+  width: 100%;
+  height: 3px;
+  background: rgba(19, 27, 34, 0.12);
+  overflow: hidden;
+}
+:root[data-theme="dark"] .clock-bar { background: rgba(230, 237, 242, 0.14); }
+.clock-bar-fill {
+  height: 100%;
+  background: currentColor;
+}
+
+/* Right Filing Body Column */
+.row-body {
+  padding: 11px 16px;
+  min-width: 0;
+}
+.card-ctx {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.ctx-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.ctx-loc { color: var(--text); font-weight: 600; }
+.ctx-ek1 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.ctx-geo { color: var(--green); font-weight: 600; }
+.ctx-sep { color: var(--border-strong); user-select: none; }
+.ctx-right {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 0.97rem;
+  line-height: 1.36;
+  letter-spacing: -0.005em;
+  color: var(--text);
+  margin: 0;
+}
+.title a { color: var(--text); }
+.title a:hover { color: var(--accent); text-decoration: underline; }
+.owner-line { font-size: 0.8125rem; color: var(--muted); margin: 2px 0 0; }
+
+/* Sharp Structural Signal Tags */
+.badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  font-size: 0.73rem;
+  font-weight: 600;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.badge.urgent { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
+.badge.warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+.badge.ok { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+.badge.info { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+.badge.rev { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+.badge.muted { color: var(--muted); font-weight: 500; }
+
+.summary-clamp {
+  margin: 7px 0 0;
+  font-size: 0.855rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.summary-clamp.muted { color: var(--muted); }
+
+.rev-inline {
+  margin-top: 7px;
+  padding: 5px 9px;
+  border-radius: var(--radius-xs);
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+}
+.rev-inline strong { color: var(--amber); }
+
+/* Quiet Inline Action Row */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 0.8rem;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--border);
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-block-size: 30px;
+  padding: 4px 11px;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.79rem;
+  border: 1px solid var(--accent);
+  transition: background-color 0.12s, border-color 0.12s;
+}
+:root[data-theme="dark"] .btn-primary { color: #0A131A; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primary { color: #0A131A; }
+}
+.btn-primary:hover {
+  text-decoration: none;
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: #ffffff;
+}
+:root[data-theme="dark"] .btn-primary:hover { color: #0A131A; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primary:hover { color: #0A131A; }
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-block-size: 30px;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.79rem;
+  cursor: pointer;
+  transition: border-color 0.12s, background-color 0.12s;
+}
+.btn-secondary:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+.quiet-link {
+  color: var(--muted);
+  font-weight: 500;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.quiet-link:hover { color: var(--accent); text-decoration: underline; }
+
+/* Pagination Bar */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.pager button {
+  min-block-size: 36px;
+  padding: 7px 16px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pager button:hover { border-color: var(--accent); color: var(--accent); }
+.pager .pager-all {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Digest & Guide Flat Panels, Tables, Accordions */
+.sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 14px 16px;
+  margin: 10px 0;
+}
+.sheet.summary-sheet p:first-child {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.66;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+.integrity-strip {
+  padding: 9px 14px;
+  margin: 14px 0;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+table.kv {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.875rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+table.kv th, table.kv td {
+  border-bottom: 1px solid var(--border);
+  padding: 9px 13px;
+  text-align: left;
+  vertical-align: top;
+}
+table.kv tr:last-child th, table.kv tr:last-child td { border-bottom: none; }
+table.kv th {
+  width: 240px;
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-weight: 600;
+  text-wrap: balance;
+}
+table.data-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.84rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+table.data-tbl th, table.data-tbl td {
+  border-bottom: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+table.data-tbl th {
+  background: var(--surface-subtle);
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+}
+table.data-tbl tr:last-child td { border-bottom: none; }
+code {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  font-size: 0.84em;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pno {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  border-radius: var(--radius-xs);
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+}
+.callout {
+  padding: 13px 16px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin: 12px 0;
+}
+.callout.rev { background: var(--amber-soft); border-color: var(--amber-border); }
+.callout.urgent { background: var(--red-soft); border-color: var(--red-border); }
+details.accordion {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  margin: 8px 0;
+  overflow: hidden;
+}
+details.accordion summary {
+  padding: 11px 15px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.91rem;
+  color: var(--text);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+}
+details.accordion summary::-webkit-details-marker { display: none; }
+details.accordion summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+details.accordion[open] summary::after { content: "−"; }
+details.accordion[open] summary {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+.accordion-body { padding: 14px 16px; }
+.timeline {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0 0 0 18px;
+  border-left: 2px solid var(--border-strong);
+}
+.timeline li { position: relative; margin: 0 0 9px; padding-left: 8px; font-size: 0.86rem; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+.hit { margin: 8px 0; font-size: 0.87rem; line-height: 1.55; }
+.notice {
+  margin-top: 32px;
+  padding: 13px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface-subtle);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+.guide-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.guide-toc a {
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.81rem;
+  font-weight: 600;
+}
+.guide-toc a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Leaflet Map Presentation */
+.leaflet-popup-content {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+.leaflet-popup-content a { color: var(--accent); }
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 2px;
+  box-shadow: 0 4px 12px rgba(19, 27, 34, 0.22);
+}
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+.leaflet-container a.leaflet-popup-close-button:hover { color: var(--text); }
+.leaflet-bar {
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background-color: var(--surface);
+  color: var(--text);
+  border-bottom-color: var(--border);
+}
+.leaflet-bar a:hover { background-color: var(--surface-subtle); }
+.leaflet-control-attribution {
+  background: var(--surface) !important;
+  color: var(--muted) !important;
+}
+.leaflet-control-attribution a { color: var(--accent) !important; }
+.leaflet-tile-pane {
+  filter: saturate(0.42) contrast(0.96) brightness(1.02);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) saturate(0.36) brightness(0.86) contrast(0.95);
+  }
+}
+:root[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) saturate(0.36) brightness(0.86) contrast(0.95);
+}
+
+/* Responsive Field Breakpoint */
+@media (max-width: 960px) {
+  .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kpi-cell { border-bottom: 1px solid var(--border); }
+  .kpi-cell:nth-child(3n) { border-right: none; }
+  .kpi-cell:nth-last-child(-n+3) { border-bottom: none; }
+}
+@media (max-width: 720px) {
+  .topbar-inner { padding: 6px 14px; }
+  .wrap { padding: 14px 14px 54px; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-cell { justify-content: flex-start; text-align: left; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .kpi-cell:nth-child(3n) { border-right: 1px solid var(--border); }
+  .kpi-cell:nth-child(2n) { border-right: none; }
+  .kpi-cell:nth-last-child(-n+2) { border-bottom: none; }
+  .docket-row { grid-template-columns: 1fr; }
+  .clock-cell {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+  }
+  .clock-bar { display: none; }
+  .row-body { padding: 10px 12px; }
+  table.kv th { width: 132px; }
+  #map { height: 240px; }
+}
+@media (pointer: coarse) {
+  .nav-link, button.seg-btn, button.ghost-btn, .btn-primary, .btn-secondary {
+    min-block-size: 40px;
+  }
+}
+
+/* Courtroom-Ready Print Stylesheet */
+@media print {
+  .topbar, .no-print, #digest-map, .map-box, .skip-link { display: none !important; }
+  :root, :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-subtle: #f5f6f7;
+    --border: #9aa3ab;
+    --border-strong: #6b757d;
+    --text: #111315;
+    --text-secondary: #222629;
+    --muted: #4b5563;
+    --accent: #111315;
+    --red: #111315;
+    --amber: #111315;
+    --green: #111315;
+    --red-soft: #ffffff;
+    --amber-soft: #ffffff;
+    --green-soft: #ffffff;
+    --accent-soft: #ffffff;
+  }
+  body { background: #ffffff; color: #111315; font-size: 10.5pt; line-height: 1.5; }
+  .wrap { max-width: none; padding: 0; }
+  h2 { border-top: 1.5pt solid #111315; page-break-after: avoid; }
+  .sheet, .callout, table.kv, table.data-tbl, details.accordion, .notice, .integrity-strip {
+    box-shadow: none;
+    break-inside: avoid;
+    border: 1pt solid #8a96a0;
+  }
+  a { color: #111315; text-decoration: underline; }
+}
+</style>
+</head>
+<body data-page="digest">
+<a class="skip-link visually-hidden" href="#main-content">İçeriğe geç</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/><circle cx="12" cy="12" r="2.2" fill="#4CC0D4" stroke="none"/></svg>
+      <span>Türkiye e-ÇED İzleme</span>
+      <span class="brand-scope" translate="no">81 İL</span>
+    </a>
+    <nav class="nav-links" aria-label="Ana">
+      <a class="nav-link "  href="../index.html">Duyurular</a>
+      <a class="nav-link "  href="../rehber.html" data-track-event="guide_opened" data-track-detail="topbar">Kullanım Rehberi</a>
+      <a class="nav-link" href="../feed.xml" data-track-event="rss_clicked" data-track-detail="topbar">RSS</a>
+      <a class="nav-link" href="https://eced-duyuru.csb.gov.tr/eced-prod/duyurular.xhtml" target="_blank" rel="noopener" data-track-event="portal_clicked" data-track-detail="topbar">Resmi e-ÇED ↗</a>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Tema değiştir">Tema</button>
+    </nav>
+  </div>
+</header>
+<main id="main-content" class="wrap narrow">
+  <header style="margin-bottom:16px;">
+    <div class="card-ctx no-print" style="margin-bottom:8px;">
+      <span><a href="../index.html">← Duyurulara dön</a> · <strong>MUŞ / BULANIK,MERKEZ</strong> · Ek-1 · Enerji</span>
+      <span class="ctx-right"><code translate="no">#59619</code> · 24.11.2026</span>
+    </div>
+    <h1>EĞRİMEÇ GÜNEŞ ENERJİSİ SANTRALİ (149,956 MWe /149,95585 MWm, 222,38 Hektar) VE ELEKTRİK DEPOLAMA TESİSİ (149,956 MWh/149,956 MWe)</h1>
+    <p class="sub">KİLER TEKSTİL ENERJİ YATIRIMLARI SAN. VE TİC. A.Ş.</p>
+    <div class="badges" style="margin-top:10px;">
+      <span class="badge">ÇED Olumlu</span>
+      <span class="badge ok">İYUK 20/A · 22 gün kaldı (2026-12-24)</span>
+      <span class="badge urgent">2009/7 Revizyon</span>
+      
+    </div>
+    <div class="actions no-print" style="border-top:none;padding-top:6px;">
+      <a class="btn-primary" href="http://eced.csb.gov.tr/jsp/dosya/dosyaGoster.htm?tempAd=signature_file6673788438735840015.imz&amp;orjinalAd=59619_Son_Sekli_Verilen_Rapor.pdf&amp;yuklemeTarihi=2026-10-28" target="_blank" rel="noopener" data-track-event="official_pdf_clicked" data-track-fid="59619" data-track-prov="MUŞ" data-track-stage="iyuk_20a" data-track-detail="digest">Resmi PDF Dosyası ↗</a>
+      <a class="btn-secondary" href="http://eced.csb.gov.tr/jsp/ek1/59619" target="_blank" rel="noopener" data-track-event="portal_clicked" data-track-fid="59619" data-track-prov="MUŞ" data-track-stage="iyuk_20a" data-track-detail="digest">e-ÇED Portal Kaydı ↗</a>
+      <a class="btn-secondary" href="59619.md" data-track-event="markdown_downloaded" data-track-fid="59619" data-track-prov="MUŞ" data-track-stage="iyuk_20a" data-track-detail="digest">Markdown (.md)</a>
+      <button type="button" class="btn-secondary" onclick="window.print()">Yazdır / PDF</button>
+    </div>
+  </header>
+
+  <table class="kv">
+    <tr><th scope="row">Hazırlayan Kuruluş</th><td>NOTA ÇEVRE PROJE DAN.MÜH.İNŞ.SAN.VE TİC. LTD. ŞTİ.</td></tr>
+    <tr><th scope="row">Sektör / Alt Sektör</th><td>Enerji / Güneş Enerji Santralleri</td></tr>
+    <tr><th scope="row">Duyuru ve Yükleme</th><td>Duyuru: <code translate="no">24.11.2026</code> · Yükleme: <code translate="no">09/04/2026 02:42:23</code></td></tr>
+    <tr><th scope="row">PDF Kapsamı</th><td>72.97&nbsp;MB · 623 sayfa (529 metin / 94 taranmış) · <a href="https://www.openstreetmap.org/?mlat=38.95877&amp;mlon=41.86868#map=12/38.95877/41.86868" target="_blank" rel="noopener">OpenStreetMap ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=38.95877,41.86868" target="_blank" rel="noopener">Google Haritalar ↗</a></td></tr>
+  </table>
+
+  <div class="integrity-strip"><span class="badge ok">v1 Arşivlendi</span><span>SHA-256: <code translate="no">78559a58e57ba663…</code></span><span>Yükleme: <code translate="no">2026-10-28</code></span><span style="color:var(--muted);">Rapor değiştirilirse sürümler arası fark (v1→v2) otomatik kaydedilir.</span></div>
+
+  
+  <h2>Bilimsel Ön Değerlendirme <span class="badge" translate="no">gemini-4-hydrogen</span></h2>
+  <p class="sub">Resmi PDF'ten seçilen 25 sayfa (s.1, s.2, s.3, s.4, s.5, s.6, s.7, s.8, s.16, s.18, s.19, s.20, s.21, s.23, s.24, s.28, s.29, s.62, s.63, s.239, s.240, s.344, s.345, s.462, s.463) üzerinden üretilmiştir; her bulguyu <code>[s. N]</code> kaynağından doğrulayınız.</p>
+  <section class="sheet summary-sheet" style="margin-top:10px;">
+    <p style="margin-top:0;"><strong>Özet:</strong> Kiler Tekstil Enerji Yatırımları San. ve Tic. A.Ş. tarafından Muş ili Merkez ilçesi Örencik Köyü (146,67 ha) ve Bulanık ilçesi Çataklı Köyü (75,71 ha) sınırlarında toplam 222,38 hektar ÇED alanında 149,956 MWe / 149,95585 MWm kurulu gücünde Eğrimeç Güneş Enerjisi Santrali ve 149,956 MWh / 149,956 MWe kapasiteli Elektrik Depolama Tesisi kurulması planlanmaktadır. Proje kapsamında 212,95 hektarlık alanda 272.728 adet monokristal güneş paneli, 88 adet invertör ve 0,35 hektarlık alanda 1 adet elektrik depolama ünitesi yerleştirilerek yıllık 300 GWh elektrik üretilmesi ve 400 kV Alpaslan-2 HES-Tatvan EİH hattına bağlanması öngörülmektedir. Aynı önlisans (ÖN/11863-26/05801) kapsamındaki ilk başvuru DSİ&#x27;nin Alparslan II Barajı Muş Ovası Sulaması çakışması ve İl Tarım Müdürlüğünün mera-hayvancılık gerekçeli olumsuz görüşleri üzerine ÇED Yönetmeliği m. 5/2-a uyarınca sonlandırılmış, sonrasında koordinatlar revize edilerek 24.11.2026 tarihinde ÇED Olumlu kararı verilmiştir. Revize proje alanı tarım, çayır, mera ve hazine parsellerinden oluşmakta, içinden Biriskol Dere ile isimsiz bir dere yatağı geçmekte ve Örencik Köyü yerleşimine 240 metre mesafede yer almaktadır; buna karşın raporda projenin etki alanının 155 metre ile sınırlandırılması, 5403/4342 izinlerinin ve güncel DSİ değerlendirmesinin belirsizliği ile teknik tutarsızlıklar başlıca çevresel ve hukuki riskleri oluşturmaktadır.</p>
+    <details lang="en" style="margin-top:10px;font-size:0.86rem;color:var(--muted);"><summary style="cursor:pointer;">English summary</summary><p style="margin:6px 0 0;font-family:var(--font-serif);">Kiler Tekstil Enerji Yatırımları San. ve Tic. A.Ş. proposes the Eğrimeç Solar Power Plant (149.956 MWe / 149.95585 MWm) and Energy Storage Facility (149.956 MWh / 149.956 MWe) across 222.38 hectares spanning Örencik Village (Merkez District, 146.67 ha) and Çataklı Village (Bulanık District, 75.71 ha) in Muş Province, with an EIA Affirmative decision announced on 24.11.2026. The project entails installing 272,728 monocrystalline panels over 212.95 ha, 88 inverters, and a 0.35 ha battery storage unit to generate 300 GWh annually, connecting to the 400 kV Alpaslan-2 HPP–Tatvan transmission line. An earlier EIA filing under the same pre-license was terminated after negative opinions from DSİ (overlap with the planned Alparslan II Dam Muş Plain Irrigation scheme) and the Provincial Agriculture Directorate (destruction of ancestral grazing land), prompting a coordinate revision. Key environmental and legal risks in the revised filing include siting on agricultural, meadow, pasture, and Treasury parcels intersected by Biriskol Stream and an unnamed stream 240 m from Örencik Village, an artificially narrow 155 m impact zone, unobtained Law 5403 and Law 4342 land-conversion permits, no documented updated DSİ clearance in the non-technical summary, and internal contradictions regarding endemic flora and topsoil stripping.</p></details>
+    <div class="badges" style="margin-top:10px;">
+      <span class="badge">Saha: Karışık veya yöntemi belirsiz</span>
+      <span class="badge">Mevsimsellik: Belirsiz</span>
+      <span class="badge">Kümülatif: Yüzeysel veya şablon düzeyinde</span>
+    </div>
+    <p class="sub" style="margin-top:10px;color:var(--text-secondary);"><strong>Zeytinlik ve Korunan Alanlar:</strong> Raporda 3573 sayılı Kanun kapsamında zeytinlik alan kaydı bulunmamakta olup, ÇED inceleme ve etki alanında orman vasıflı alan, milli park/tabiat parkı, yaban hayatı koruma/geliştirme sahası, tescilli sulak alan veya maden ruhsat sahası bulunmadığı belirtilmiştir [s. 23, 24]. Buna karşın saha tarım, çayır, mera ve hazine parselleri üzerinde kalmakta [s. 20, 63], saha içinden Biriskol Dere ile isimsiz bir dere geçmekte, güney sınırında Söğütlü Dere yer almakta ve çevrede hayvancılık amaçlı çok sayıda gölet bulunmaktadır [s. 23].<br/>Fotoğraf listesinde proje alanına ait 24 bitki türü (endemik Centaurea fenzlii ve Linum flavum subsp. scabrinerve dahil) ile amfibi türlerinin fotoğraflandığı görülmekte ve flora/fauna çalışmalarının uzmanlarca yürütüldüğü belirtilmektedir [s. 16, 23]. Ancak Teknik Olmayan Özet&#x27;te Ulusal Biyolojik Çeşitlilik Envanter ve İzleme Projesi Raporu&#x27;na atıfla sahada hiçbir canlı grubuna ve özellikli alana rastlanmadığının beyan edilmesi açık bir çelişki oluşturmaktadır [s. 23, 24]. Yer görme çalışmasının 04.02.2026 kış tarihinde yapıldığı belirtilmiş [s. 28], ancak arazi etütlerinin çok mevsimli yapılıp yapılmadığını içeren Bölüm II.2.9 alıntılanan sayfalarda yer almadığından mevsimsel örnekleme durumu doğrulanamamıştır [s. 5]. Proje etki alanının yalnızca inşaat gürültüsü ve modellenmeyen toz varsayımına dayanılarak 155 metre ile sınırlandırılması nedeniyle bölgesel kümülatif etkiler yüzeysel bırakılmıştır [s. 62].</p>
+  </section>
+  <h3>Danıştay Ölçütlerine Göre Bilimsel ve Hukuki Bulgular</h3><section class="sheet"><div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">5403 / Orman / Korunan Alan</span> <strong>Önceki ÇED Sürecini Sonlandıran DSİ ve Tarım/Mera Engellerinin Revize Sahada Tam Olarak Aşılamaması</strong> <span class="pno">[s. 19, s. 20, s. 21, s. 63]</span> — Aynı önlisansa konu ilk ÇED başvurusu, DSİ Genel Müdürlüğünün Alparslan II Barajı Muş Ovası Sulaması ile çakışma bildiren olumsuz görüşü ve Muş İl Tarım ve Orman Müdürlüğünün mera-hayvancılığın biteceği yönündeki olumsuz görüşü üzerine ÇED Yönetmeliği m. 5/2-a gereğince sonlandırılmıştır [s. 19]. Revize edilen 222,38 hektarlık saha da tarım, çayır, mera ve hazine parsellerinden oluşmakta olup [s. 20, 63], Muş İl Tarım ve Orman Müdürlüğünün 06.07.2026 tarihli görüşü 4342 sayılı Mera Kanunu uyarınca tahsis amacı değişikliği ve 5403 sayılı Kanun uyarınca tarım dışı kullanım izni alınması şartına bağlanmıştır [s. 20]. Ayrıca ÇED alanında kalan parsellerin arazi vasfının belirlenmesi ve imar planı değişikliği işlemlerinin ÇED sonrasına bırakıldığı ifade edilmiştir [s. 21]. Buna karşın Teknik Olmayan Özet&#x27;te TEİAŞ, Karayolları ve İl Tarım görüşleri özetlenirken revize koordinatlar için DSİ&#x27;den alınmış güncel bir olumlu görüşe yer verilmemiştir [s. 19, 20, 21].</div>
+<div class="hit"><span class="badge urgent">YÜKSEK</span> <span class="badge">Kümülatif Etki</span> <strong>Etki Alanının 155 Metreyle Sınırlandırılması ve İşletme/İletim Hattı Kümülatif Etkilerinin Dışlanması</strong> <span class="pno">[s. 20, s. 21, s. 23, s. 28, s. 62]</span> — Bölüm II.1.1&#x27;de projenin işletme aşamasında hiçbir emisyon ve gürültü oluşmayacağı varsayılarak etki alanı yalnızca inşaat aşaması gürültüsünün 65 dBA altına düştüğü 153 metre ve hava kalitesi modellemesi yapılmaksızın SKHKKY eşiğinin altında kaldığı kabul edilen kontrollü toz hesabıyla yaklaşık 155 metre olarak belirlenmiştir [s. 62]. Bu dar sınırlandırma nedeniyle 240 metre mesafedeki Örencik Köyü yerleşimi ve konutları [s. 21], çevrede hayvancılık amacıyla kullanılan göletler [s. 23], 88 adet invertör ile 149,956 MWh kapasiteli Elektrik Depolama Tesisi&#x27;nin işletme etkileri ve 400 kV Alpaslan-2 HES-Tatvan EİH bağlantı hattının [s. 20, 28] yaratacağı kümülatif bölgesel etkiler etki alanı değerlendirmesi dışında kalmaktadır.</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Flora / Fauna &amp; Mevsimsellik</span> <strong>Endemik Bitki ve Amfibi Kayıtlarına Rağmen Biyoçeşitlilik Yokmuş Gibi Beyan Verilmesi</strong> <span class="pno">[s. 16, s. 23, s. 24, s. 239]</span> — Raporun Fotoğraf Listesi&#x27;nde proje sahasında endemik Centaurea fenzlii (Battalbaş) ve Linum flavum subsp. scabrinerve (Kabaçimit) taksonları dahil 24 bitki türü ile amfibi türlerinin fotoğraflandığı listelenmektedir [s. 16]. Buna rağmen Teknik Olmayan Özet&#x27;te Ulusal Biyolojik Çeşitlilik Envanter ve İzleme Projesi Raporu&#x27;na dayanılarak proje sahasında ve tampon bölgede hiçbir canlı grubu, tür envanteri veya özellikli alana rastlanılmadığı ileri sürülmektedir [s. 23, 24]. Ayrıca 212,95 hektarlık alanda mevcut çalı, ağaç ve ot formasyonlarının tamamen temizleneceği belirtilirken, bu işlemin biyoçeşitliliği ve habitat kalitesini etkileyecek herhangi bir aktivite oluşturmayacağının savunulması bilimsel açıdan çelişkilidir [s. 23, 239].</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Su / Hidrojeoloji</span> <strong>Saha İçinden Geçen Dere Yatakları ve Hayvancılık Göletleri İçin Taşkın/Hidrojeoloji Riski</strong> <span class="pno">[s. 19, s. 20, s. 21, s. 23, s. 24]</span> — Rapora göre revize GES alanının içerisinden Biriskol Dere ile isimsiz bir dere yatağı geçmekte, güney sınırına paralel olarak Söğütlü Dere akmakta ve çevrede mevsimsel akışlı kuru dere yataklarının mansabında oluşturulmuş, tamamı hayvancılık amaçlı kullanılan çok sayıda gölet bulunmaktadır [s. 23]. Saha içerisinde direk çakma veya betonlu temel uygulamaları [s. 24] planlanırken, dere yataklarının koruma bantları, 2006/27 sayılı Başbakanlık Genelgesi hükümleri ve Alparslan-1/Alparslan-2 baraj havzalarına yüzeysel akış etkileri yönünden güncel DSİ görüşü özet metinde belgelenmemiştir [s. 19, 20, 21, 23].</div>
+<div class="hit"><span class="badge warn">ORTA</span> <span class="badge">Ölçüm / İç Tutarlılık</span> <strong>Bitkisel Toprak Sıyırma, Panel Teknolojisi ve Kapasite Hesaplarında İç Çelişkiler</strong> <span class="pno">[s. 20, s. 23, s. 24, s. 29, s. 239, s. 240]</span> — Raporda birbirini nakzeden çok sayıda teknik ve kopyala-yapıştır hatası bulunmaktadır: (1) Panellerin kurulacağı alanda bitkisel toprak sıyırma işlemi yapılmayacağı ve yalnızca 7.895 m²&#x27;lik tesis alanında sıyırma yapılacağı belirtilirken [s. 23, 240], hemen devamındaki sayfada panellerin kurulacağı alan ve direk ayaklarının hafriyatında üst ve alt örtü toprağının sıyrılıp ayrı depolanması gerektiği yazılmıştır [s. 24]. (2) Tablo 1&#x27;de arazi tipi GES için &#x27;Trapez-sandviç tipi çatı yatay destek aparatları&#x27; ifadesi yer almakta; aynı sayfada hem &#x27;düz zemine optimum açıda sabitlenmesi&#x27; hem de &#x27;tek eksende güneşi takip eden fotovoltaik sistemler&#x27; ibaresi kullanılmaktadır [s. 29]. (3) 272.728 adet x 540 W panel toplamı 147,27 MWp yaptığı halde mekanik güç 149,95585 MWm (bir yerde 149,85585 MWm [s. 29], bir yerde MWe ile yer değiştirilerek [s. 239]) olarak yazılmış, EDT alanı da 0,35 ha [s. 20] ve 3.450 m² [s. 240] şeklinde farklı verilmiştir.</div></section>
+  <h3>Öne Çıkan Sayısal Bulgular</h3><table class="kv"><tr><th scope="row">Toplam ÇED ve Panel Alanı</th><td>222,38 ha ÇED alanı (146,67 ha Merkez/Örencik, 75,71 ha Bulanık/Çataklı); 212,95 ha GES panel sahası; 0,35 ha EDT alanı <span class="pno">[s. 20]</span></td></tr>
+<tr><th scope="row">Kurulu Güç ve Yıllık Üretim</th><td>149,956 MWe / 149,95585 MWm GES ve 149,956 MWh / 149,956 MWe EDT; yıllık 300 GWh üretim (272.728 panel, 88 invertör) <span class="pno">[s. 20]</span></td></tr>
+<tr><th scope="row">Proje Bedeli ve Ekonomik Ömür</th><td>1.979.417.850 TL; 12 ay inşaat süresi, 25 yıl işletme ömrü <span class="pno">[s. 20]</span></td></tr>
+<tr><th scope="row">En Yakın Yerleşim ve Konut</th><td>Kuzeybatıda Örencik Köyü ve konutu 240 m; güneydoğuda Çataklı Köyü ve konutu 930 m <span class="pno">[s. 21]</span></td></tr>
+<tr><th scope="row">Belirlenen Proje Etki Alanı</th><td>Yaklaşık 155 m (inşaat gürültüsünün 153 m&#x27;de 65 dBA altına düşmesi esas alınarak) <span class="pno">[s. 62]</span></td></tr>
+<tr><th scope="row">Arazi Mülkiyet ve Vasıf Durumu</th><td>Tarım, çayır, mera ve hazine parselleri <span class="pno">[s. 63]</span></td></tr>
+<tr><th scope="row">Bitkisel Toprak Sıyırma Alanı</th><td>7.895 m² alanda 0,10 m kalınlıkta sıyırma (4.200 m² depolama alanı) <span class="pno">[s. 240]</span></td></tr>
+<tr><th scope="row">Yüzey Suları ve Göllere Mesafe</th><td>Saha içinden Biriskol Dere ve isimsiz dere; güneyinden Söğütlü Dere; Alpaslan-1 Baraj Gölü 5,7 km kuzeyde <span class="pno">[s. 23]</span></td></tr>
+<tr><th scope="row">İstihdam ve Çalışma Düzeni</th><td>İnşaatta 50, işletmede 30 personel; ayda 26 gün, günde 8 saat gündüz tek vardiya <span class="pno">[s. 21]</span></td></tr>
+<tr><th scope="row">Şebeke Bağlantısı</th><td>400 kV Alpaslan-2 HES-Tatvan EİH&#x27;ya girdi-çıktı bağlantı <span class="pno">[s. 28]</span></td></tr></table>
+  <h3>Kurum Görüşleri (DSİ / İl Tarım / OGM / MAPEG)</h3><section class="sheet"><p style="margin:0;font-size:0.9rem;">Aynı önlisans kapsamındaki ilk ÇED süreci, DSİ Genel Müdürlüğünün 09.11.2023 tarih ve E.4013481 sayılı olumsuz görüşü (Alparslan II Barajı Muş Ovası Sulaması sahası ve iletim borularına çakışma) ile Muş İl Tarım ve Orman Müdürlüğünün E.12123480 sayılı olumsuz görüşü (124 ada 1 parsel mera alanında hayvancılığın bitme aşamasına geleceği) nedeniyle ÇED Yönetmeliği m. 5/2-a uyarınca sonlandırılmıştır [s. 19]. Revize saha için EPDK&#x27;dan 09.04.2026 tarih ve 1307260 sayılı Önlisans Tadili alınmıştır [s. 20]. Muş İl Tarım ve Orman Müdürlüğü 06.07.2026 tarih ve 25566565 sayılı görüşünde 4342 sayılı Mera Kanunu kapsamında tahsis amacı değişikliği ve 5403 sayılı Kanun kapsamında tarım dışı kullanım izinlerinin çalışmaya başlamadan önce alınması şartıyla sakınca bulunmadığını bildirmiştir [s. 20]. Karayolları 11. Bölge Müdürlüğü (07.05.2026 tarih, 4095262 sayılı) ve TEİAŞ Genel Müdürlüğü (03.06.2026 tarih, 3801796 sayılı) projede sakınca görmemiştir [s. 21]. Van Kültür Varlıklarını Koruma Bölge Kurulu İDK görüşü ile diğer kurum görüşleri Ek.VIII.4.4 ve Ek.VIII.4.8&#x27;de yer almakla birlikte bu ekler alıntılanan sayfalarda bulunmamakta, ayrıca revize saha için güncel DSİ görüşü Teknik Olmayan Özet&#x27;te anılmamaktadır [s. 18, 19, 20, 21].</p></section>
+  <h3>Bağlantılı Diğer İdari İzin ve Plan Süreçleri</h3><section class="sheet"><div class="badges" style="margin-top:0;"><span class="badge rev">5403 Sayılı Toprak Koruma ve Arazi Kullanımı Kanunu Kapsamında Tarım Dışı Amaçlı Arazi Kullanım İzni</span> <span class="badge rev">4342 Sayılı Mera Kanunu Kapsamında İl Mera Komisyonu Tahsis Amacı Değişikliği Kararı</span> <span class="badge rev">EPDK Üretim Lisansı (ÖN/11863-26/05801 No&#x27;lu Önlisansın Üretim Lisansına Dönüştürülmesi)</span> <span class="badge rev">1/5.000 Nazım ve 1/1.000 Uygulama İmar Planı Onayı ile Yapı Ruhsatı</span></div><p class="sub" style="margin-top:8px;">Projenin sektörü ve kapsamı gereği ÇED sürecine paralel yürüyebilecek diğer ruhsat, lisans veya imar/plan işlemleri.</p></section>
+  <h3>Keşif ve Bilirkişi Heyeti İçin Önerilen Uzmanlık Alanları</h3><section class="sheet"><div class="badges" style="margin-top:0;"><span class="badge info">Çevre Mühendisi</span> <span class="badge info">Ziraat Mühendisi (Toprak Koruma, Mera ve Tarım Ekonomisi)</span> <span class="badge info">Hidrojeoloji / Hidroloji Mühendisi</span> <span class="badge info">Biyolog (Flora ve Fauna / Ekoloji Uzmanı)</span> <span class="badge info">Şehir ve Bölge Plancısı</span> <span class="badge info">Elektrik-Elektronik veya Enerji Sistemleri Mühendisi</span></div><p class="sub" style="margin-top:8px;">Bilirkişi heyetinin tek sayıda uzmandan oluşması, proje niteliğine uygun tüm disiplinleri içermesi ve plan kararlarıyla ilişkili davalarda Şehir ve Bölge Plancısına yer verilmesi gerekmektedir.</p></section>
+  <div class="section-head-row" style="margin-top:20px;"><h3 style="margin:0;">HKT Tutanakları ve Bilirkişi İçin Taslak Teknik Sorular</h3><div style="display:flex;align-items:center;gap:8px;"><span id="copy-qs-status" class="visually-hidden" aria-live="polite"></span><button type="button" class="btn-secondary no-print" id="copy-qs-btn">Soruları Kopyala</button></div></div><section class="sheet" style="margin-top:8px;"><ul style="margin:0;padding-left:20px;"><li>Önceki ÇED sürecinin DSİ Genel Müdürlüğünün 09.11.2023 tarihli yazısıyla Alparslan II Barajı Muş Ovası Sulaması sahasıyla çakışması nedeniyle sonlandırıldığı ve revize sahanın içinden Biriskol Dere ile isimsiz bir derenin geçip güney sınırından Söğütlü Dere&#x27;nin aktığı dikkate alındığında, revize 222,38 hektarlık koordinatlar için DSİ&#x27;den alınmış güncel ve olumlu bir kurum görüşü mevcut mudur ve 2006/27 sayılı Genelge kapsamında taşkın ve dere yatağı koruma sınırları nasıl belirlenmiştir? <span class="pno">[s. 19, s. 20, s. 23]</span></li>
+<li>Proje etki alanının yalnızca inşaat aşaması gürültüsü (153 m) ve hava kalitesi modellemesi yapılmaksızın kabul edilen toz hesabı esas alınarak 155 metre ile sınırlandırılması sonucunda, 240 metre mesafedeki Örencik Köyü, hayvancılık amaçlı kullanılan çevresel göletler, 88 adet invertör ile 149,956 MWh kapasiteli Elektrik Depolama Tesisi&#x27;nin işletme dönemi gürültü/yangın/EMF riskleri ve 400 kV Alpaslan-2 HES-Tatvan EİH bağlantı hattının kümülatif etkileri neden kapsam dışı bırakılmıştır? <span class="pno">[s. 20, s. 21, s. 23, s. 28, s. 62]</span></li>
+<li>Raporun Fotoğraf Listesi&#x27;nde proje alanında endemik Centaurea fenzlii (Battalbaş) ve Linum flavum subsp. scabrinerve (Kabaçimit) türleri ile amfibilerin fotoğraflandığı belirtilmesine rağmen, Teknik Olmayan Özet&#x27;te sahada ve tampon bölgede hiçbir canlı grubuna ve özellikli alana rastlanmadığının ve 212,95 hektarlık alanda vejetasyon temizliğinin biyoçeşitliliği etkilemeyeceğinin ileri sürülmesi arasındaki çelişki hangi saha verileriyle açıklanmaktadır? <span class="pno">[s. 16, s. 23, s. 24, s. 239]</span></li>
+<li>Arazi tipi 212,95 hektarlık santral için Teknik Özellikler tablosunda çatı tipi destek aparatları yazılması, aynı sayfada hem sabit eğimli hem tek eksen güneşi takip eden sistemden bahsedilmesi, 272.728 adet x 540 W panel hesabının 149,95585 MWm kurulu güçle uyuşmaması ve panel sahasında bitkisel toprağın sıyrılmayacağı ile sıyrılacağı yönündeki çelişkili ifadeler karşısında Nihai ÇED Raporu hangi kesinleştirilmiş teknik projeye göre onaylanmıştır? <span class="pno">[s. 23, s. 24, s. 29, s. 240]</span></li>
+<li>222,38 hektarlık alanın tarım, çayır ve mera parsellerini kapsadığı ve ilk projenin Eğrimeç Köyü hayvancılığını bitirme aşamasına getireceği gerekçesiyle reddedildiği dikkate alındığında, Örencik ve Çataklı köylerinin otlatma alanları üzerindeki kısıtlamanın 4342 sayılı Mera Kanunu ve 5403 sayılı Kanun izinleri alınmadan &#x27;ciddi sorun teşkil etmeyeceği&#x27; sonucuna hangi somut hayvan varlığı ve kaba yem dengesi verileriyle ulaşılmıştır? <span class="pno">[s. 19, s. 20, s. 21, s. 63]</span></li></ul><textarea id="qs-plain" style="display:none;" aria-hidden="true">1. Önceki ÇED sürecinin DSİ Genel Müdürlüğünün 09.11.2023 tarihli yazısıyla Alparslan II Barajı Muş Ovası Sulaması sahasıyla çakışması nedeniyle sonlandırıldığı ve revize sahanın içinden Biriskol Dere ile isimsiz bir derenin geçip güney sınırından Söğütlü Dere&#x27;nin aktığı dikkate alındığında, revize 222,38 hektarlık koordinatlar için DSİ&#x27;den alınmış güncel ve olumlu bir kurum görüşü mevcut mudur ve 2006/27 sayılı Genelge kapsamında taşkın ve dere yatağı koruma sınırları nasıl belirlenmiştir? [s. 19, s. 20, s. 23]
+2. Proje etki alanının yalnızca inşaat aşaması gürültüsü (153 m) ve hava kalitesi modellemesi yapılmaksızın kabul edilen toz hesabı esas alınarak 155 metre ile sınırlandırılması sonucunda, 240 metre mesafedeki Örencik Köyü, hayvancılık amaçlı kullanılan çevresel göletler, 88 adet invertör ile 149,956 MWh kapasiteli Elektrik Depolama Tesisi&#x27;nin işletme dönemi gürültü/yangın/EMF riskleri ve 400 kV Alpaslan-2 HES-Tatvan EİH bağlantı hattının kümülatif etkileri neden kapsam dışı bırakılmıştır? [s. 20, s. 21, s. 23, s. 28, s. 62]
+3. Raporun Fotoğraf Listesi&#x27;nde proje alanında endemik Centaurea fenzlii (Battalbaş) ve Linum flavum subsp. scabrinerve (Kabaçimit) türleri ile amfibilerin fotoğraflandığı belirtilmesine rağmen, Teknik Olmayan Özet&#x27;te sahada ve tampon bölgede hiçbir canlı grubuna ve özellikli alana rastlanmadığının ve 212,95 hektarlık alanda vejetasyon temizliğinin biyoçeşitliliği etkilemeyeceğinin ileri sürülmesi arasındaki çelişki hangi saha verileriyle açıklanmaktadır? [s. 16, s. 23, s. 24, s. 239]
+4. Arazi tipi 212,95 hektarlık santral için Teknik Özellikler tablosunda çatı tipi destek aparatları yazılması, aynı sayfada hem sabit eğimli hem tek eksen güneşi takip eden sistemden bahsedilmesi, 272.728 adet x 540 W panel hesabının 149,95585 MWm kurulu güçle uyuşmaması ve panel sahasında bitkisel toprağın sıyrılmayacağı ile sıyrılacağı yönündeki çelişkili ifadeler karşısında Nihai ÇED Raporu hangi kesinleştirilmiş teknik projeye göre onaylanmıştır? [s. 23, s. 24, s. 29, s. 240]
+5. 222,38 hektarlık alanın tarım, çayır ve mera parsellerini kapsadığı ve ilk projenin Eğrimeç Köyü hayvancılığını bitirme aşamasına getireceği gerekçesiyle reddedildiği dikkate alındığında, Örencik ve Çataklı köylerinin otlatma alanları üzerindeki kısıtlamanın 4342 sayılı Mera Kanunu ve 5403 sayılı Kanun izinleri alınmadan &#x27;ciddi sorun teşkil etmeyeceği&#x27; sonucuna hangi somut hayvan varlığı ve kaba yem dengesi verileriyle ulaşılmıştır? [s. 19, s. 20, s. 21, s. 63]</textarea></section>
+  <p class="sub" style="margin-top:10px;"><em>İnceleme sınırları:</em> Toplam 623 sayfadan oluşan Nihai ÇED Raporu&#x27;nun 94 sayfası taranmış/görüntü formatında olup, bu inceleme yalnızca sağlanan 25 adet alıntılanmış sayfaya dayanmaktadır. Bu nedenle jeoloji, depremsellik, diri fay ve heyelan riski (Bölüm II.2.2-II.2.3), hidroloji/hidrojeoloji ayrıntıları (Bölüm II.2.4), toprak ve tarım-mera verileri (Bölüm II.2.5-II.2.6), flora-fauna saha tarihleri ve tür listeleri (Bölüm II.2.9), inşaat ve işletme dönemi gürültü/EMF/yangın/atık/kümülatif etki hesaplamaları (Bölüm III) ile taranmış kurum görüşleri ve HKT tutanakları (Ek.VIII.4 ve Ek.VIII.5) doğrudan incelenememiştir.</p>
+
+
+  <h2>Konum Haritası ve 3 km Çevre Taraması</h2>
+  <div class="map-box">
+    <div id="digest-map" role="region" aria-label="Proje konum haritası"></div>
+    <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (81 nokta, datum: UTM-Z37/ED50, sayfa: s.44, s.45).</span></div>
+  </div>
+  <h3>Bağımsız Mekânsal Doğrulama (3 km · OpenStreetMap)</h3><table class="kv"><tr><th scope="row">Zeytinlik / Meyve Bahçesi (3573 m.20)</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th scope="row">Akarsu / Sulak Alan / Su Kaynağı</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th scope="row">Korunan Alan / Orman</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th scope="row">En Yakın Yerleşimler (Yöre Sakinleri)</th><td><strong>4 kayıt</strong> · en yakın <code>~1571 m</code> — Örencik (~1571 m), Mezra (~2017 m), Oymataş (~2338 m)</td></tr><tr><th scope="row">Okul / Sağlık Tesisleri</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr></table><p class="sub"><em>Not:</em> OpenStreetMap gönüllü harita verisidir; haritada eksik veya eski kayıtlar olabilir. Kesin mesafe ve zeytinlik/korunan alan tespiti için uydu görüntüsü, İlçe Tarım kayıtları ve mahallinde keşif esas alınmalıdır.</p>
+
+  <h2>Ham Kayıt ve Derin Teknik Ekler</h2>
+  <details class="accordion">
+    <summary>Resmi Duyuru Metni (Bakanlık İlanı)</summary>
+    <div class="accordion-body"><blockquote>MUŞ ili MERKEZ, BULANIK ilcesinde MUŞ ili MERKEZ, BULANIK ilcesi  ÖRENCİK VE ÇATAKLI KÖYÜ sınırları içerisinde, KİLER TEKSTİL ENERJİ YATIRIMLARI SAN. VE TİC. A.Ş. tarafından yapılması planlanan EĞRİMEÇ GÜNEŞ ENERJİSİ SANTRALİ (149,956 MWe /149,95585 MWm, 222,38 Hektar) VE ELEKTRİK DEPOLAMA TESİSİ (149,956 MWh/149,956 MWe) projesi ile ilgili olarak Bakanlığımıza sunulan ÇED Raporu İnceleme Değerlendirme Komisyonu tarafından incelenmiş ve değerlendirilmiştir. Proje ile ilgili olarak ÇED Yönetmeliğinin 14. maddesi gereğince Komisyon çalışmaları ve halkın görüşleri dikkate alınarak Bakanlığımızca &#x27;Çevresel Etki Değerlendirmesi Olumlu&#x27; Kararı verilmiş olup; MUŞ Valiliği(Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü) tarafından kararın halka duyurulması gerekmektedir. Ayrıca, söz konusu projeye ait Nihai ÇED Raporu ve eklerinde belirtilen hususlar ile 2872 sayılı Çevre Kanununa istinaden yürürlüğe giren yönetmeliklerin ilgili hükümlerine uyulması, mer&#x27;i mevzuat uyarınca ilgili kurum/kuruluşlardan gerekli izinlerin alınması gerekmektedir. İlgililere ve kamuoyuna duyurulur.</blockquote></div>
+  </details>
+  <details class="accordion">
+    <summary>Otomatik Metin Taraması (11 Deterministik Kontrol)</summary>
+    <div class="accordion-body">
+      <table class="kv" style="margin-top:0;"><tr><th scope="row">Saha veya arazi çalışması ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">Literatür taraması ifadesi</th><td><span class="badge warn">Literatür ifadesi mevcut</span></td></tr>
+<tr><th scope="row">Mevsimsel örnekleme ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">Kümülatif etki değerlendirmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">3573 sayılı Zeytincilik Kanunu veya zeytinlik ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">Yeraltı suyu, akifer veya hidrojeoloji ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">Endemik tür, IUCN veya Bern Sözleşmesi ifadesi</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">Kapasite artışı, ilave ünite veya eşik değer ifadesi</th><td><span class="badge warn">Metinde geçmektedir — parçalama / 2009/7 kontrolü</span></td></tr>
+<tr><th scope="row">2009/7 Genelgesi veya yargı kararı sonrası revizyon ifadesi</th><td><span class="badge warn">Metinde geçmektedir — parçalama / 2009/7 kontrolü</span></td></tr>
+<tr><th scope="row">Kurum görüşleri (DSİ, İl Tarım, OGM, MAPEG)</th><td><span class="badge ok">Metinde yer almaktadır</span></td></tr>
+<tr><th scope="row">Deprem, fay hattı veya jeoteknik stabilite ifadesi</th><td><span class="badge warn">Literatür ifadesi mevcut</span></td></tr></table>
+      <p class="sub">Metin katmanı (OCR) bulunmayan taranmış harita ve kurum görüşü ekleri otomatik taramaya dahil edilmemiştir.</p>
+    </div>
+  </details>
+  <details class="accordion">
+    <summary>Sayfa Kaynaklı Ham Alıntılar (8 Teknik Başlık)</summary>
+    <div class="accordion-body"><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Koordinatlar, Parsel ve Alan Büyüklüğü <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(276 sayfa: s.1, s.2, s.8, s.17, s.19, s.20, s.21, s.23, s.28, s.29, s.33, s.42, s.43, s.44 (+262 sayfa))</span></h3><div class="hit"><span class="pno">[s. 1]</span> <code>222,38 Hektar</code> — …ÖRENCİK KÖYÜ VE BULANIK İLÇESİ, ÇATAKLI KÖYÜ MEVKİİ EĞRİMEÇ GÜNEŞ ENERJİSİ SANTRALİ (149,956 MWe /149,95585 MWm – 222,38 Hektar) VE ELEKTRİK DEPOLAMA TESİSİ (149,956 MWh/149,956 MWe) ÇED RAPORU KİLER TEKSTİL ENERJİ YATIRIMLARI SAN. VE…</div>
+<div class="hit"><span class="pno">[s. 2]</span> <code>222,38 Hektar</code> — …erturk@kiler.com.tr PROJENİN ADI (…ha- MWm/MWe/MWh): EĞRİMEÇ GÜNEŞ ENERJİSİ SANTRALİ (149,956 MWe /149,95585 MWm – 222,38 Hektar) VE ELEKTRİK DEPOLAMA TESİSİ (149,956 MWh/149,956 MWe) PROJE BEDELİ (TL) 1.979.417.850 TL PROJE İÇİN SEÇİLEN YE…</div>
+<div class="hit"><span class="pno">[s. 8]</span> <code>utm</code> — …üneş enerji sisteminin nereden temin edileceği, sistemin nasıl kurulacağı, depolama yönteminin nasıl olacağı, hangi soğutma sisteminin kullanılacağı, kurulacak paneller ve depolama tesislerinin nasıl konumlandırılacağı kullanılacak paneller…</div>
+<div class="hit"><span class="pno">[s. 17]</span> <code>Koordinat</code> — …TESİSİ (149,956 MWh/149,956 MWe) NİHAİ ÇED RAPORU xvi EKLER LİSTESİ Ek.VIII.1. Proje İçin Seçilen Yerin Koordinatları Ek.VIII.2. Proje İçin Belirlenen Yer ve Alternatiflerinin Varsa; Çevre Düzeni Planı (Lejant ve Plan Hükümleri İle…</div>
+<div class="hit"><span class="pno">[s. 19]</span> <code>222,38 Hektar</code> — …Çataklı Köyü Mevkiinde kurulması ve işletilmesi planlanan “Eğrimeç Güneş Enerjisi Santrali (149,956 MWe/149,95585 MWm- 222,38 Hektar) ve Elektrik Depolama Tesisi (149,956 MWh/149,956 MWe)” faaliyetidir. “Eğrimeç Güneş Enerjisi Santrali (150 MWe / 15…</div>
+<div class="hit"><span class="pno">[s. 19]</span> <code>ada 1 no&#x27;lu mera parsel</code> — …yine komisyon üyesi olan Muş Valiliği İl Tarım ve Orman Müdürlüğü&#x27;nün E.12123480 sayılı yazısında; &quot;… projeye konu 124 ada 1 no&#x27;lu mera parselinin 19,6 hektarlık kısmında ve projeye konu alan için ihtiyaç duyulan 5,4 hektarlık kısmında yine kadimden beri mera o…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Su Kullanımı, Hidrojeoloji ve Deşarj <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(59 sayfa: s.6, s.7, s.8, s.23, s.26, s.36, s.98, s.106, s.107, s.108, s.110, s.111, s.112, s.113 (+45 sayfa))</span></h3><div class="hit"><span class="pno">[s. 6]</span> <code>yeraltı suyu</code> — …emniyeti için yapılacak işlemler, alınacak önlemler; taşkın ve heyelan riski; yüzeysel (kuru dere yatakları dahil) ve yeraltı suyu kaynaklarının etkilenme durumları ve alınacak önlemler; “Dere Yatakları ve Taşkınlar” konulu 2006/27 sayılı Başbakanl…</div>
+<div class="hit"><span class="pno">[s. 7]</span> <code>deşarj</code> — …ım amaçlarına göre miktarların ayrı ayrı belirtilmesi; oluşacak atık suların cins ve miktarları, bertaraf yöntemleri, deşarj edileceği ortamlar, çevreyi etkileyebilecek olası sorunların belirlenmesi, alıcı ortamla etkileşimi, kümülatif etkiler…</div>
+<div class="hit"><span class="pno">[s. 8]</span> <code>atıksu</code> — …; panellerin nasıl temizleneceği, kullanılacaksa suyunun nereden temin edileceği, ne kadar su kullanılacağı, oluşacak atıksu miktarı ve bertaraf yöntemi, çevreyi etkileyebilecek olası sorunların belirlenmesi, alıcı ortamla etkileşimi, kümülati…</div>
+<div class="hit"><span class="pno">[s. 23]</span> <code>dere yatağı</code> — …e etki alanında, “Orman” vasıflı alan bulunmamaktadır. Eğrimeç GES alanının içerisinden Biriskol Dere ile isimsiz bir dere yatağı geçmektedir. Parselin güneyinden parsel sınırına paralel bir şekilde Söğütlü Dere geçmektedir. ÇED alanı içerisinde g…</div>
+<div class="hit"><span class="pno">[s. 23]</span> <code>sulak alan</code> — …r. Parselin güneyinden parsel sınırına paralel bir şekilde Söğütlü Dere geçmektedir. ÇED alanı içerisinde göl, gölet, sulak alan vb. bulunmamaktadır. Bunların haricinde çevrede bir çok irili ufaklı göletler bulunmaktadır (Bkz. Şekil 47). Tamamı, m…</div>
+<div class="hit"><span class="pno">[s. 26]</span> <code>7,65 m³/gün</code> — …, anılan kurum ile protokol yapılacaktır Personellerden kaynaklı hem inşaat hem işletme aşamasında oluşacak maksimum 7,65 m³/gün evsel nitelikli sıvı atık bertarafı için; Muş İl Özel İdaresi’nden alınan yazı Ek.VIII.4.2.’de verilmiştir. Proj…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Korunan Alanlar, Orman ve Zeytinlikler <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(43 sayfa: s.4, s.5, s.23, s.24, s.42, s.110, s.127, s.128, s.132, s.133, s.134, s.135, s.136, s.138 (+29 sayfa))</span></h3><div class="hit"><span class="pno">[s. 4]</span> <code>orman alanı</code> — …k, yöredeki hayvancılık faaliyetlerinin Raporda ayrıntılı olarak değerlendirilmesi) ..... 110 II.2.7. Orman alanları (orman alanı miktarı -m2-), meşçere tipi, kapalılığı, mevcut ve planlanan koruma ve/veya kullanım amaçları, proje sahasının işaretl…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>doğal sit</code> — …t anıtları, tabiatı koruma alanları, yaban hayatı korunma alanları, biyogenetik rezerv alanları, biyosfer rezervleri, doğal sit ve anıtlar, arkeolojik, tarihi, kültürel sitler, özel çevre koruma bölgeleri, özel koruma alanları, turizm alan ve mer…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>özel çevre koruma</code> — …alanları, biyogenetik rezerv alanları, biyosfer rezervleri, doğal sit ve anıtlar, arkeolojik, tarihi, kültürel sitler, özel çevre koruma bölgeleri, özel koruma alanları, turizm alan ve merkezleri, mer&#x27;a kanunu kapsamındaki vb. alanlar, hassasiyet dereces…</div>
+<div class="hit"><span class="pno">[s. 23]</span> <code>sulak alan</code> — …r. Parselin güneyinden parsel sınırına paralel bir şekilde Söğütlü Dere geçmektedir. ÇED alanı içerisinde göl, gölet, sulak alan vb. bulunmamaktadır. Bunların haricinde çevrede bir çok irili ufaklı göletler bulunmaktadır (Bkz. Şekil 47). Tamamı, m…</div>
+<div class="hit"><span class="pno">[s. 24]</span> <code>Milli Park</code> — …onusu toz faktöründen olumsuz etkilenmelerinin önüne geçilebilecektir. Proje alanı 2873 Sayılı Milli Parklar Kanunu (Milli Park, Tabiat Parkı, Tabiat Anıtı ve Tabiatı Koruma Alanı), 4915 sayılı Kara Avcılığı Kanunu (Yaban Hayatı Koruma Sahası, Y…</div>
+<div class="hit"><span class="pno">[s. 24]</span> <code>Tabiat Parkı</code> — …ktöründen olumsuz etkilenmelerinin önüne geçilebilecektir. Proje alanı 2873 Sayılı Milli Parklar Kanunu (Milli Park, Tabiat Parkı, Tabiat Anıtı ve Tabiatı Koruma Alanı), 4915 sayılı Kara Avcılığı Kanunu (Yaban Hayatı Koruma Sahası, Yaban Hayatı Ge…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Flora, Fauna ve Saha Metodolojisi <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(109 sayfa: s.5, s.16, s.23, s.36, s.69, s.70, s.98, s.106, s.107, s.108, s.110, s.116, s.118, s.123 (+95 sayfa))</span></h3><div class="hit"><span class="pno">[s. 5]</span> <code>Flora ve Fauna</code> — …safelerinin harita üzerinde gösterimi .................................................................... 115 II.2.9. Flora ve Fauna (türlerin belirlenmesi; belirlenen türlerin tehlike kategorileri, endemiklik durumları, nispi bolluk dereceleri, Ulusl…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>Bern Sözleşmesi</code> — …i; belirlenen türlerin tehlike kategorileri, endemiklik durumları, nispi bolluk dereceleri, Uluslararası anlaşmalarla (Bern Sözleşmesi vb.) koruma altına alınan türler; nadir ve nesli tehlikeye düşmüş türler ve bunların yaşama ortamları, av hayvanları,…</div>
+<div class="hit"><span class="pno">[s. 16]</span> <code>Endemik</code> — ….......................................... 140 Fotoğraf 24. Linum flavum L. subsp. scabrinerve P.H.Davis (Kabaçimit) (Endemik-LC) . 141 Fotoğraf 25. Alanın genel vejetasyonu-1 ....................................................................…</div>
+<div class="hit"><span class="pno">[s. 23]</span> <code>flora ve fauna</code> — …ı, ağaç ve ot formasyonları temizlenir. Bu kapsamda yapılacak uygulamalar fiziksel uygulamalar olup; toprak, su, hava, flora ve fauna üzerinde zararlı etkiler yaratan herhangi bir herbisit kullanımı ile kimyasal uygulamalar yapılmayacaktır. Böylece pr…</div>
+<div class="hit"><span class="pno">[s. 23]</span> <code>mevsimsel</code> — …n vb. bulunmamaktadır. Bunların haricinde çevrede bir çok irili ufaklı göletler bulunmaktadır (Bkz. Şekil 47). Tamamı, mevsimsel akışlı kuru dere yataklarının mansabında oluşturulmuştur ve hepsi hayvancılık amaçlı kullanılmaktadır. 5,7 km kuzeyin…</div>
+<div class="hit"><span class="pno">[s. 36]</span> <code>mevsimsel</code> — …epolama Sistemleri&#x27;nin avantajları şu şekildedir; • Ayrılabilirlik: Enerji Depolama Sistemleri günlük, haftalık veya mevsimsel olarak değişen yük profiline ve talep yüküne uygun şekilde yanıt vermekte ve ihtiyaca göre çalışmaktadır. • Kesintil…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Emisyonlar, Jeokimya ve Atıklar <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(105 sayfa: s.4, s.5, s.6, s.7, s.8, s.9, s.12, s.13, s.15, s.22, s.23, s.25, s.26, s.27 (+91 sayfa))</span></h3><div class="hit"><span class="pno">[s. 4]</span> <code>deprem</code> — …, çığ, su baskını vb.), duyarlılık analizi; heyelan yağış ilişkisi, yamaç stabilitesi, kayma analizi; depremsellik ve deprem riski; heyelan risk haritası, faaliyet alanını da içine alan büyük ölçekli diri fay haritası ile Türkiye Deprem Tehlik…</div>
+<div class="hit"><span class="pno">[s. 5]</span> <code>kümülatif</code> — …te alınarak- Çevreyi etkileyebilecek olası sorunların belirlenmesi, kirleticilerin miktarı, alıcı ortamla etkileşimi, kümülatif etkileri, Projenin iklim üzerindeki etkisi (sera gazı emisyonlarının niteliği ve büyüklüğü) ve projenin iklim değişikl…</div>
+<div class="hit"><span class="pno">[s. 6]</span> <code>kümülatif</code> — …ğın hangi amaçlar için kullanılacağı, çevreyi etkileyebilecek olası sorunların belirlenmesi, alıcı ortamla etkileşimi, kümülatif etkilerin belirlenmesi, çevreye olabilecek olumsuz etkilerinin azaltılması için alınacak önlemler, düzenleme ve resto…</div>
+<div class="hit"><span class="pno">[s. 7]</span> <code>kümülatif</code> — …ullanılacakları, bertaraf yöntemleri, çevreyi etkileyebilecek olası sorunların belirlenmesi, alıcı ortamla etkileşimi, kümülatif etkilerin belirlenmesi, olabilecek olumsuz etkilerinin azaltılması için alınacak önlemler, ..........................…</div>
+<div class="hit"><span class="pno">[s. 8]</span> <code>kümülatif</code> — …atıksu miktarı ve bertaraf yöntemi, çevreyi etkileyebilecek olası sorunların belirlenmesi, alıcı ortamla etkileşimi, kümülatif etkilerin belirlenmesi, olabilecek olumsuz etkilerinin azaltılması için alınacak önlemler, ...........................…</div>
+<div class="hit"><span class="pno">[s. 8]</span> <code>gürültü</code> — …önlemler, ............................................ 300 III.2.7. Proje ünitelerinin işletilmesi sırasında oluşacak gürültü kaynakları, çevreyi etkileyebilecek olası sorunların belirlenmesi, alıcı ortamla etkileşimi, kümülatif etkilerin beli…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Proje Bedeli, Güç ve Kapasite <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(417 sayfa: s.1, s.2, s.3, s.4, s.5, s.6, s.7, s.8, s.9, s.10, s.11, s.12, s.13, s.14 (+403 sayfa))</span></h3><div class="hit"><span class="pno">[s. 1]</span> <code>149,956 MW</code> — …2026 MUŞ İLİ, MERKEZ İLÇESİ, ÖRENCİK KÖYÜ VE BULANIK İLÇESİ, ÇATAKLI KÖYÜ MEVKİİ EĞRİMEÇ GÜNEŞ ENERJİSİ SANTRALİ (149,956 MWe /149,95585 MWm – 222,38 Hektar) VE ELEKTRİK DEPOLAMA TESİSİ (149,956 MWh/149,956 MWe) ÇED RAPORU KİLER TEKS…</div>
+<div class="hit"><span class="pno">[s. 2]</span> <code>149,956 MW</code> — …C. A.Ş. EĞRİMEÇ GÜNEŞ ENERJİSİ SANTRALİ (149,956 MWe /149,95585 MWm – 222,38 Hektar) VE ELEKTRİK DEPOLAMA TESİSİ (149,956 MWh/149,956 MWe) NİHAİ ÇED RAPORU i PROJE SAHİBİNİN ADI KİLER TEKSTİL ENERJİ YATIRIMLARI SAN. VE TİC. A.Ş. AD…</div>
+<div class="hit"><span class="pno">[s. 2]</span> <code>PROJE BEDELİ</code> — …ENERJİSİ SANTRALİ (149,956 MWe /149,95585 MWm – 222,38 Hektar) VE ELEKTRİK DEPOLAMA TESİSİ (149,956 MWh/149,956 MWe) PROJE BEDELİ (TL) 1.979.417.850 TL PROJE İÇİN SEÇİLEN YERİN AÇIK ADRESİ (İLİ, İLÇESİ, MEVKİİ) MUŞ İLİ, MERKEZ İLÇESİ, ÖRENCİ…</div>
+<div class="hit"><span class="pno">[s. 2]</span> <code>1.979.417.850 TL</code> — …149,956 MWe /149,95585 MWm – 222,38 Hektar) VE ELEKTRİK DEPOLAMA TESİSİ (149,956 MWh/149,956 MWe) PROJE BEDELİ (TL) 1.979.417.850 TL PROJE İÇİN SEÇİLEN YERİN AÇIK ADRESİ (İLİ, İLÇESİ, MEVKİİ) MUŞ İLİ, MERKEZ İLÇESİ, ÖRENCİK KÖYÜ VE BULANIK İLÇE…</div>
+<div class="hit"><span class="pno">[s. 3]</span> <code>149,956 MW</code> — …C. A.Ş. EĞRİMEÇ GÜNEŞ ENERJİSİ SANTRALİ (149,956 MWe /149,95585 MWm – 222,38 Hektar) VE ELEKTRİK DEPOLAMA TESİSİ (149,956 MWh/149,956 MWe) NİHAİ ÇED RAPORU ii İÇİNDEKİLER LİSTESİ Sayfa No…</div>
+<div class="hit"><span class="pno">[s. 3]</span> <code>proje bedeli</code> — ….............................................................................. 35 I.5. Projenin ekonomik özellikleri (proje bedelinin hesaplanma şeklinin bilgi ve belgelerle güncel, açıklayıcı olması (ilgili yatırım programı, finans kaynakları, bu k…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Proje Parçalama, Kapasite Artışı ve Eşik Değerler <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(82 sayfa: s.15, s.19, s.20, s.21, s.23, s.24, s.25, s.28, s.29, s.33, s.43, s.44, s.53, s.55 (+68 sayfa))</span></h3><div class="hit"><span class="pno">[s. 15]</span> <code>ÇED Alanı</code> — ….................................................................................................... 232 Şekil 84. GES ÇED Alanı Nakliye Güzergahını ve En Yakın Karayoluna Mesafesini Gösterir Uydu Görüntüsü ........................................…</div>
+<div class="hit"><span class="pno">[s. 19]</span> <code>ÇED Alanı</code> — …ve Orman Müdürlüğü&#x27;nün görüş yazıları Ek.VIII.4.7’de verilmiştir. ÖN/11863-26/05801 lisans nolu Önlisans’a konu GES ÇED Alanı Muş İl Tarım ve Orman Müdürlüğü ve Tarım ve Orman Bakanlığı DSİ Genel Müdürlüğü’nün görüşleri kapsamında ÇED GES Alan…</div>
+<div class="hit"><span class="pno">[s. 20]</span> <code>ÇED alanı</code> — …dinatlarına göre iş bu ÇED Raporu hazırlanmıştır. Proje kapsamında toplam 222,38 hektarlık Santral sahasının tamamı ÇED alanı olarak değerlendirilecektir. Panellerin kurulacağı 212,95 hektarlık alanda, toplam 272.728 adet güneş paneli, 1 adet…</div>
+<div class="hit"><span class="pno">[s. 20]</span> <code>5403 Sayılı</code> — …i başvurusu yapılacaktır. Tarım alanlarına denk gelen kısımlar için de zeminde herhangi bir çalışmaya başlamadan önce &quot;5403 Sayılı Toprak Koruma ve Arazi Kullanımı Kanunu&quot; kapsamında tarım dışı kullanım izinleri alınacaktır. Ayrıca proje alanı v…</div>
+<div class="hit"><span class="pno">[s. 21]</span> <code>5403 sayılı</code> — …DEPOLAMA TESİSİ (149,956 MWh/149,956 MWe) NİHAİ ÇED RAPORU 3 Çalışma yapılacak tarım ve hazine alanları için, 5403 sayılı Toprak Koruma ve Arazi Kullanımı Kanunu gereğince “Tarım Dışı Amaçlı Arazi Kullanım İzni” alınacak olup gerekli izinl…</div>
+<div class="hit"><span class="pno">[s. 23]</span> <code>ÇED alanı</code> — …isimsiz bir dere yatağı geçmektedir. Parselin güneyinden parsel sınırına paralel bir şekilde Söğütlü Dere geçmektedir. ÇED alanı içerisinde göl, gölet, sulak alan vb. bulunmamaktadır. Bunların haricinde çevrede bir çok irili ufaklı göletler bulun…</div></div><div style="margin-bottom:14px;"><h3 style="margin-top:4px;">Kurum Görüşleri (DSİ, İl Tarım, OGM, MAPEG, SİT) <span style="color:var(--muted);font-weight:400;font-size:0.83rem">(61 sayfa: s.18, s.19, s.20, s.21, s.54, s.66, s.98, s.99, s.107, s.111, s.118, s.119, s.122, s.123 (+47 sayfa))</span></h3><div class="hit"><span class="pno">[s. 18]</span> <code>Kültür Varlıklarını Koruma</code> — …,38 Hektar) VE ELEKTRİK DEPOLAMA TESİSİ (149,956 MWh/149,956 MWe) NİHAİ ÇED RAPORU xvii Ek.VIII.4.4. Van Kültür Varlıklarını Koruma Bölge Kurulu Müdürlüğü İDK Görüşü Ek.VIII.4.5. Karayolları 11. Bölge Müdürlüğü Görüşü ve Karayolları Genel Müdürl…</div>
+<div class="hit"><span class="pno">[s. 18]</span> <code>DSİ</code> — …e, Şehircilik ve İklim Değişikliği Bakanlığı’nın ÇED Süreci Sonlandırılmasına ilişkin yazısı, Tarım ve Orman Bakanlığı DSİ Genel Müdürlüğü ve Muş Valiliği İl Tarım ve Orman Müdürlüğü&#x27;nün Görüşleri Ek.VIII.4.8. Resmi Kurum Görüşleri Ek.…</div>
+<div class="hit"><span class="pno">[s. 18]</span> <code>İl Tarım ve Orman</code> — …kanlığı’nın ÇED Süreci Sonlandırılmasına ilişkin yazısı, Tarım ve Orman Bakanlığı DSİ Genel Müdürlüğü ve Muş Valiliği İl Tarım ve Orman Müdürlüğü&#x27;nün Görüşleri Ek.VIII.4.8. Resmi Kurum Görüşleri Ek.VIII.5. Halkın Bilgilendirilmesi ve Sürece Katılımı…</div>
+<div class="hit"><span class="pno">[s. 19]</span> <code>DSİ</code> — …rçekleştirilmiştir. Projeye ilişkin olarak İnceleme ve Değerlendirme Komisyonu üyesi olan Tarım ve Orman Bakanlığı DSİ Genel Müdürlüğü&#x27;nün 09.11.2023 tarih ve E.4013481 sayılı yazısında; &quot;.....söz konusu projenin yapılacağı taşınmazın Ku…</div>
+<div class="hit"><span class="pno">[s. 19]</span> <code>İl Tarım ve Orman</code> — …geldiğinin tespit edilmesi nedeniyle projenin yapılmasının uygun görülmediği&quot;, yine komisyon üyesi olan Muş Valiliği İl Tarım ve Orman Müdürlüğü&#x27;nün E.12123480 sayılı yazısında; &quot;… projeye konu 124 ada 1 no&#x27;lu mera parselinin 19,6 hektarlık kısmında ve p…</div>
+<div class="hit"><span class="pno">[s. 20]</span> <code>İl Tarım ve Orman</code> — …omisyon tarafından farklı bir sağlık koruma mesafesi belirlenecek olursa, belirlenen yeni mesafeye uyulacaktır. Muş İl Tarım ve Orman Müdürlüğü’nün 06.07.2026 Tarih ve 25566565 Sayılı görüşünde belirtildiği üzere; Projenin uygulanacağı alan Mera vasıfl…</div></div></div>
+  </details>
+  <details class="accordion">
+    <summary>Belge Bölüm Haritası (13 başlık)</summary>
+    <div class="accordion-body"><ul style="margin:0;padding-left:20px;"><li><span class="pno">[s. 3]</span> BÖLÜM II: PROJE YERİ VE ETKİ ALANININ MEVCUT ÇEVRESEL ÖZELLİKLERİ</li>
+<li><span class="pno">[s. 5]</span> BÖLÜM III: PROJENİN İNŞAAT ÖNCESİ, İNŞAAT VE İŞLETME AŞAMASINDA</li>
+<li><span class="pno">[s. 10]</span> BÖLÜM VI: HALKIN BİLGİLENDİRİLMESİ VE SÜRECE KATILIMI İLE</li>
+<li><span class="pno">[s. 19]</span> PROJENİN TEKNİK OLMAYAN ÖZETİ</li>
+<li><span class="pno">[s. 28]</span> BÖLÜM I: PROJENİN TANIMI, KONUMU VE ÖZELLİKLERİ</li>
+<li><span class="pno">[s. 62]</span> BÖLÜM II: PROJE YERİ VE ETKİ ALANININ MEVCUT ÇEVRESEL</li>
+<li><span class="pno">[s. 239]</span> BÖLÜM III:</li>
+<li><span class="pno">[s. 342]</span> BÖLÜM IV: KÜMÜLATİF ÇEVRESEL ETKİ DEĞERLENDİRME</li>
+<li><span class="pno">[s. 344]</span> BÖLÜM V: ÇEVRESEL VE SOSYAL EYLEM PLANI</li>
+<li><span class="pno">[s. 371]</span> BÖLÜM VII: SONUÇLAR</li>
+<li><span class="pno">[s. 384]</span> BÖLÜM VIII: NOTLAR, KAYNAKLAR VE EKLER</li>
+<li><span class="pno">[s. 462]</span> ÇEVRESEL VE SOSYAL YÖNETİM PLANI</li>
+<li><span class="pno">[s. 463]</span> ÇEVRESEL VE SOSYAL</li></ul></div>
+  </details>
+
+  <footer class="notice">
+    Bu sayfa, T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın kamuya açık <code translate="no">eced-duyuru.csb.gov.tr</code> duyuru portalındaki kayıtlar esas alınarak bilgilendirme amacıyla hazırlanmıştır. Alıntıların tamamı 1 tabanlı PDF sayfa numarasıyla (<code translate="no">[s. N]</code>) gösterilmektedir. Yasal sürelerin ve hukuki başvuru yollarının yetkili hukukçular tarafından teyit edilmesi gerekir.
+  </footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+
+(() => {
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function systemScheme() {
+    return mql && mql.matches ? 'dark' : 'light';
+  }
+  function getStored() {
+    try {
+      const v = localStorage.getItem('eced_theme');
+      return v === 'light' || v === 'dark' ? v : null;
+    } catch {
+      return null;
+    }
+  }
+  function applyScheme(stored) {
+    if (stored === 'light' || stored === 'dark') {
+      root.setAttribute('data-theme', stored);
+      if (meta) meta.setAttribute('content', stored);
+    } else {
+      root.removeAttribute('data-theme');
+      if (meta) meta.setAttribute('content', 'light dark');
+    }
+  }
+  function isDarkNow() {
+    const s = getStored();
+    return (s || systemScheme()) === 'dark';
+  }
+
+  applyScheme(getStored());
+  window.__ecedIsDark = isDarkNow;
+
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function syncLabel() {
+    const dark = isDarkNow();
+    btn.textContent = dark ? 'Açık Tema' : 'Koyu Tema';
+    btn.setAttribute('aria-label', dark ? 'Açık temaya geç' : 'Koyu temaya geç');
+  }
+  syncLabel();
+
+  btn.addEventListener('click', () => {
+    const target = isDarkNow() ? 'light' : 'dark';
+    const nextStored = target === systemScheme() ? null : target;
+    try {
+      if (nextStored) localStorage.setItem('eced_theme', nextStored);
+      else localStorage.removeItem('eced_theme');
+    } catch {}
+    applyScheme(nextStored);
+    syncLabel();
+    window.dispatchEvent(new CustomEvent('eced-theme-change', { detail: { dark: target === 'dark' } }));
+  });
+
+  if (mql && mql.addEventListener) {
+    mql.addEventListener('change', syncLabel);
+  }
+  window.addEventListener('storage', (ev) => {
+    if (ev.key === 'eced_theme') {
+      applyScheme(getStored());
+      syncLabel();
+    }
+  });
+})();
+
+
+(() => {
+  const host = window.location.hostname || '';
+  const isAutomated = Boolean(navigator.webdriver)
+    || document.visibilityState === 'prerender';
+  const enabled = !isAutomated
+    && window.location.protocol !== 'file:'
+    && host !== ''
+    && host !== 'localhost'
+    && host !== '127.0.0.1'
+    && !host.endsWith('.github.io')
+    && !host.endsWith('.workers.dev');
+
+  function refHost() {
+    try {
+      if (!document.referrer) return 'direct';
+      const u = new URL(document.referrer);
+      return u.hostname && u.hostname !== host ? u.hostname : 'direct';
+    } catch {
+      return 'direct';
+    }
+  }
+
+  const initialRef = refHost();
+
+  window.__ecedTrack = function(event, props) {
+    if (!enabled || !event) return;
+    try {
+      const p = props || {};
+      const body = JSON.stringify({
+        event: String(event),
+        page: p.page || '',
+        filing_id: p.filing_id || '',
+        province: p.province || '',
+        stage: p.stage || '',
+        detail: p.detail || '',
+        ref_host: p.ref_host || initialRef,
+        value: typeof p.value === 'number' ? p.value : 0
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/event', new Blob([body], { type: 'text/plain' }));
+      } else {
+        fetch('/api/event', { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+      }
+    } catch {}
+  };
+
+  document.addEventListener('click', (ev) => {
+    const el = ev.target && ev.target.closest ? ev.target.closest('[data-track-event]') : null;
+    if (!el) return;
+    window.__ecedTrack(el.dataset.trackEvent, {
+      page: el.dataset.trackPage || document.body.dataset.page || '',
+      filing_id: el.dataset.trackFid || '',
+      province: el.dataset.trackProv || '',
+      stage: el.dataset.trackStage || '',
+      detail: el.dataset.trackDetail || ''
+    });
+  });
+})();
+
+
+function createOsmTileLayer() {
+  return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap katkıda bulunanları'
+  });
+}
+
+(() => {
+  const trackBase = {"page": "digest", "filing_id": "59619", "province": "MUŞ", "stage": "iyuk_20a"};
+  window.__ecedTrack('page_view', trackBase);
+  let printTracked = false;
+  window.addEventListener('beforeprint', () => {
+    if (printTracked) return;
+    printTracked = true;
+    window.__ecedTrack('digest_printed', trackBase);
+  });
+  const copyBtn = document.getElementById('copy-qs-btn');
+  const copyStatus = document.getElementById('copy-qs-status');
+  const qsTxt = document.getElementById('qs-plain');
+  if (copyBtn && qsTxt) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(qsTxt.value);
+        copyBtn.textContent = 'Kopyalandı';
+        if (copyStatus) copyStatus.textContent = 'Teknik sorular panoya kopyalandı.';
+        window.__ecedTrack('copy_action', Object.assign({}, trackBase, { detail: 'hkt_questions' }));
+        setTimeout(() => (copyBtn.textContent = 'Soruları Kopyala'), 2200);
+      } catch (e) {
+        copyBtn.textContent = 'Kopyalanamadı';
+        if (copyStatus) copyStatus.textContent = 'Panoya kopyalama başarısız oldu.';
+      }
+    });
+  }
+  if (typeof L === 'undefined') return;
+  const g = {"lat": 38.95877, "lon": 41.86868, "zoom": 12, "precision": "exact_pdf", "points": [[38.95192, 41.84832], [38.95438, 41.85127], [38.95513, 41.8524], [38.9555, 41.8523], [38.95615, 41.85262], [38.95657, 41.85312], [38.95674, 41.85338], [38.95685, 41.85357], [38.95736, 41.85467], [38.95776, 41.85596], [38.95806, 41.85835], [38.95686, 41.8599], [38.95668, 41.8643], [38.96153, 41.86344], [38.96218, 41.86709], [38.95903, 41.86786], [38.95789, 41.86929], [38.95835, 41.87102], [38.95776, 41.87197], [38.9582, 41.87267], [38.95979, 41.8747], [38.9607, 41.87675], [38.96085, 41.87751], [38.96125, 41.87824], [38.96157, 41.87866], [38.9614, 41.87907], [38.96142, 41.87932], [38.96159, 41.87941], [38.96189, 41.87936], [38.96219, 41.87936], [38.96218, 41.87974], [38.96288, 41.88003], [38.96265, 41.88262], [38.9607, 41.88118], [38.96042, 41.8802], [38.96011, 41.88014], [38.95984, 41.88051], [38.95923, 41.8804], [38.95804, 41.87906], [38.95783, 41.87777]], "gis_markers": [{"lat": 38.95822, "lon": 41.85052, "color": "#3B4954", "label": "Köy: Örencik (~1571 m)"}, {"lat": 38.94939, "lon": 41.88864, "color": "#3B4954", "label": "Mezra: Adsız (~2017 m)"}], "label": "MUŞ / BULANIK,MERKEZ — EĞRİMEÇ GÜNEŞ ENERJİSİ SANTRALİ (149,956 MWe /149,95585 MWm, 222,38 Hektar) VE ELEKTRİK DE"};
+  const map = L.map('digest-map').setView([g.lat, g.lon], g.zoom);
+  createOsmTileLayer().addTo(map);
+  if (g.precision === 'exact_pdf') {
+    L.circle([g.lat, g.lon], {
+      radius: 3000,
+      color: '#0F5C6E',
+      weight: 1.5,
+      dashArray: '6 5',
+      fillColor: '#0F5C6E',
+      fillOpacity: 0.04
+    }).bindTooltip('3 km yasal referans çemberi (3573 m.20)').addTo(map);
+    for (const gm of (g.gis_markers || [])) {
+      L.circleMarker([gm.lat, gm.lon], {
+        radius: 5,
+        color: '#ffffff',
+        fillColor: gm.color,
+        fillOpacity: 0.9,
+        weight: 1.5
+      }).bindPopup(gm.label).on('popupopen', () => {
+        window.__ecedTrack('map_interacted', Object.assign({}, trackBase, { detail: 'digest_gis_popup' }));
+      }).addTo(map);
+    }
+  }
+  if (g.precision === 'exact_pdf' && g.points.length > 1) {
+    const latlngs = g.points.map(p => [p[0], p[1]]);
+    const poly = L.polyline(latlngs, { color: '#0F5C6E', weight: 3, opacity: 0.88 }).addTo(map);
+    for (const ll of latlngs.slice(0, 30)) {
+      L.circleMarker(ll, { radius: 4, color: '#ffffff', fillColor: '#B91C1C', fillOpacity: 0.92, weight: 1 }).addTo(map);
+    }
+    map.fitBounds(poly.getBounds().pad(0.25));
+  } else {
+    L.circleMarker([g.lat, g.lon], {
+      radius: g.precision === 'exact_pdf' ? 8 : 11,
+      color: '#ffffff',
+      fillColor: g.precision === 'exact_pdf' ? '#B91C1C' : '#0F5C6E',
+      fillOpacity: g.precision === 'exact_pdf' ? 0.92 : 0.45,
+      weight: 2
+    }).bindPopup(g.label).addTo(map).openPopup();
+  }
+})();
+</script>
+</body>
+</html>

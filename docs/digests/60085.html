@@ -1133,7 +1133,7 @@ details.accordion[open] summary {
       <span class="badge">ÇED Gerekli Değil/ÇED Olumlu</span>
       <span class="badge muted">İYUK 20/A · Süresi doldu</span>
       
-      
+      <span class="badge urgent">3 km Mekânsal Uyarı</span>
     </div>
     <div class="actions no-print" style="border-top:none;padding-top:6px;">
       <a class="btn-primary" href="http://eced.csb.gov.tr/jsp/dosya/dosyaGoster.htm?tempAd=sign6440568334513395276.pdf&amp;orjinalAd=e-imza.pdf&amp;yuklemeTarihi=2026-10-09" target="_blank" rel="noopener" data-track-event="official_pdf_clicked" data-track-fid="60085" data-track-prov="MANİSA" data-track-stage="iyuk_20a" data-track-detail="digest">Resmi PDF Dosyası ↗</a>
@@ -1195,7 +1195,7 @@ details.accordion[open] summary {
     <div id="digest-map" role="region" aria-label="Proje konum haritası"></div>
     <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (10 nokta, datum: UTM-Z35/ED50, sayfa: s.70).</span></div>
   </div>
-  
+  <h3>Bağımsız Mekânsal Doğrulama (3 km · OpenStreetMap)</h3><div class="callout urgent" style="margin-top:10px;"><div class="hit"><span class="badge urgent">YÜKSEK</span> <strong>PDF&#x27;te geçmeyen 3 km içi meyve bahçesi / dikili tarım alanı (4 kayıt, en yakın ~707 m)</strong> — OpenStreetMap verisinde proje koordinatlarının 3 km çevresinde 4 meyve bahçesi / dikili tarım alanı kaydı görünmektedir; ancak PDF metninde 3573 sayılı Kanun veya &#x27;zeytinlik&#x27; ifadesi tespit edilemedi. Uydu görüntüsü ve İlçe Tarım kayıtlarıyla doğrulayınız.</div><div class="hit"><span class="badge info">BİLGİ</span> <strong>1 km içinde yerleşim yeri (~251 m (Kemer Damları))</strong> — Yakın mahalle/köy sakinleri İYUK m.2 uyarınca doğrudan ve en güçlü dava ehliyetine sahiptir.</div></div><table class="kv"><tr><th scope="row">Zeytinlik / Meyve Bahçesi (3573 m.20)</th><td><strong>4 kayıt</strong> · en yakın <code>~707 m</code> — Meyve bahçesi / dikili alan (~707 m), Meyve bahçesi / dikili alan (~2490 m), Meyve bahçesi / dikili alan (~2619 m)</td></tr><tr><th scope="row">Akarsu / Sulak Alan / Su Kaynağı</th><td><strong>1 kayıt</strong> · en yakın <code>~1724 m</code> — Dere / Akarsu (~1724 m)</td></tr><tr><th scope="row">Korunan Alan / Orman</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th scope="row">En Yakın Yerleşimler (Yöre Sakinleri)</th><td><strong>1 kayıt</strong> · en yakın <code>~251 m</code> — Kemer Damları (~251 m)</td></tr><tr><th scope="row">Okul / Sağlık Tesisleri</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr></table><p class="sub"><em>Not:</em> OpenStreetMap gönüllü harita verisidir; haritada eksik veya eski kayıtlar olabilir. Kesin mesafe ve zeytinlik/korunan alan tespiti için uydu görüntüsü, İlçe Tarım kayıtları ve mahallinde keşif esas alınmalıdır.</p>
 
   <h2>Ham Kayıt ve Derin Teknik Ekler</h2>
   <details class="accordion">
@@ -1427,7 +1427,7 @@ function createOsmTileLayer() {
     });
   }
   if (typeof L === 'undefined') return;
-  const g = {"lat": 38.63632, "lon": 28.10511, "zoom": 12, "precision": "exact_pdf", "points": [[38.63621, 28.10539], [38.63613, 28.10519], [38.63614, 28.10514], [38.63632, 28.10499], [38.63638, 28.10495], [38.63644, 28.10491], [38.63652, 28.1049], [38.63623, 28.10543], [38.63629, 28.10535], [38.63658, 28.10489]], "gis_markers": [], "label": "MANİSA / SALİHLİ — Zeytinyağı Üretim Tesisi (140 ton/gün zeytin işleme, 28 ton/gün zeytinyağı üretimi"};
+  const g = {"lat": 38.63632, "lon": 28.10511, "zoom": 12, "precision": "exact_pdf", "points": [[38.63621, 28.10539], [38.63613, 28.10519], [38.63614, 28.10514], [38.63632, 28.10499], [38.63638, 28.10495], [38.63644, 28.10491], [38.63652, 28.1049], [38.63623, 28.10543], [38.63629, 28.10535], [38.63658, 28.10489]], "gis_markers": [{"lat": 38.63735, "lon": 28.11314, "color": "#B91C1C", "label": "Meyve bahçesi / dikili alan: Adsız (~707 m)"}, {"lat": 38.64902, "lon": 28.12871, "color": "#B91C1C", "label": "Meyve bahçesi / dikili alan: Adsız (~2490 m)"}, {"lat": 38.62188, "lon": 28.11233, "color": "#0F5C6E", "label": "Dere / Akarsu: Adsız (~1724 m)"}, {"lat": 38.63495, "lon": 28.10282, "color": "#3B4954", "label": "Köy: Kemer Damları (~251 m)"}], "label": "MANİSA / SALİHLİ — Zeytinyağı Üretim Tesisi (140 ton/gün zeytin işleme, 28 ton/gün zeytinyağı üretimi"};
   const map = L.map('digest-map').setView([g.lat, g.lon], g.zoom);
   createOsmTileLayer().addTo(map);
   if (g.precision === 'exact_pdf') {
