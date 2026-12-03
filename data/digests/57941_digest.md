@@ -16,7 +16,7 @@
 | **Announcement Date** | `13.11.2026` (uploaded `10/04/2026 07:36:10`) |
 
 **Statutory Deadlines (informational aid — verify with legal counsel):**
-- **İYUK Madde 20/A iptal davası süresi (30 takvim günü; İYUK 11 süreyi durdurmaz):** `2026-12-13` (`11 days remaining`)
+- **İYUK Madde 20/A iptal davası süresi (30 takvim günü; İYUK 11 süreyi durdurmaz):** `2026-12-13` (`10 days remaining`)
 
 ## 2. AI-Assisted Scientific Synthesis (`gemini-3.5-flash-lite`)
 

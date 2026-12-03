@@ -16,7 +16,7 @@
 | **Announcement Date** | `30.11.2026` (uploaded `28/01/2025 04:11:29`) |
 
 **Statutory Deadlines (informational aid — verify with legal counsel):**
-- **ÇED Yönetmeliği Madde 14 kapsamındaki 10 takvim günlük nihai askı ve görüş süresi:** `2026-12-10` (`8 days remaining`)
+- **ÇED Yönetmeliği Madde 14 kapsamındaki 10 takvim günlük nihai askı ve görüş süresi:** `2026-12-10` (`7 days remaining`)
 
 ## 2. AI-Assisted Scientific Synthesis (`gemini-4-hydrogen`)
 

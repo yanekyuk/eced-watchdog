@@ -1194,7 +1194,7 @@ details.accordion[open] summary {
     <div id="digest-map" role="region" aria-label="Proje konum haritası"></div>
     <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (11 nokta, datum: UTM-Z35/ED50, sayfa: s.16).</span></div>
   </div>
-  
+  <h3>Bağımsız Mekânsal Doğrulama (3 km · OpenStreetMap)</h3><table class="kv"><tr><th scope="row">Zeytinlik / Meyve Bahçesi (3573 m.20)</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th scope="row">Akarsu / Sulak Alan / Su Kaynağı</th><td><strong>11 kayıt</strong> · en yakın <code>~2427 m</code> — Su kütlesi / gölet (~2427 m), Su kütlesi / gölet (~2482 m), Su kütlesi / gölet (~2529 m)</td></tr><tr><th scope="row">Korunan Alan / Orman</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th scope="row">En Yakın Yerleşimler (Yöre Sakinleri)</th><td><strong>3 kayıt</strong> · en yakın <code>~1946 m</code> — Mustafa Kemal Atatürk Mah. (~1946 m), Villakent Mah. (~2145 m), 75.Yıl Cumhuriyet Mah. (~2262 m)</td></tr><tr><th scope="row">Okul / Sağlık Tesisleri</th><td><strong>1 kayıt</strong> · en yakın <code>~1986 m</code> — Okul (~1986 m)</td></tr></table><p class="sub"><em>Not:</em> OpenStreetMap gönüllü harita verisidir; haritada eksik veya eski kayıtlar olabilir. Kesin mesafe ve zeytinlik/korunan alan tespiti için uydu görüntüsü, İlçe Tarım kayıtları ve mahallinde keşif esas alınmalıdır.</p>
 
   <h2>Ham Kayıt ve Derin Teknik Ekler</h2>
   <details class="accordion">
@@ -1443,7 +1443,7 @@ function createOsmTileLayer() {
     });
   }
   if (typeof L === 'undefined') return;
-  const g = {"lat": 38.62056, "lon": 26.9333, "zoom": 12, "precision": "exact_pdf", "points": [[38.61996, 26.93338], [38.61994, 26.93343], [38.61994, 26.93402], [38.62053, 26.93402], [38.62052, 26.93335], [38.62073, 26.93276], [38.62069, 26.9328], [38.62067, 26.93285], [38.62067, 26.93344], [38.62126, 26.93344], [38.62125, 26.93277]], "gis_markers": [], "label": "İZMİR / MENEMEN — KÜÇÜKBAŞ YAŞ HAM DERİ İŞLEME (1.113,75 TON/YIL)"};
+  const g = {"lat": 38.62056, "lon": 26.9333, "zoom": 12, "precision": "exact_pdf", "points": [[38.61996, 26.93338], [38.61994, 26.93343], [38.61994, 26.93402], [38.62053, 26.93402], [38.62052, 26.93335], [38.62073, 26.93276], [38.62069, 26.9328], [38.62067, 26.93285], [38.62067, 26.93344], [38.62126, 26.93344], [38.62125, 26.93277]], "gis_markers": [{"lat": 38.60073, "lon": 26.92163, "color": "#0F5C6E", "label": "Su kütlesi / gölet: Adsız (~2427 m)"}, {"lat": 38.59891, "lon": 26.92636, "color": "#0F5C6E", "label": "Su kütlesi / gölet: Adsız (~2482 m)"}, {"lat": 38.6301, "lon": 26.91452, "color": "#3B4954", "label": "Semt: Mustafa Kemal Atatürk Mah. (~1946 m)"}, {"lat": 38.60453, "lon": 26.91957, "color": "#3B4954", "label": "Semt: Villakent Mah. (~2145 m)"}, {"lat": 38.60288, "lon": 26.9365, "color": "#924D07", "label": "Okul: Adsız (~1986 m)"}], "label": "İZMİR / MENEMEN — KÜÇÜKBAŞ YAŞ HAM DERİ İŞLEME (1.113,75 TON/YIL)"};
   const map = L.map('digest-map').setView([g.lat, g.lon], g.zoom);
   createOsmTileLayer().addTo(map);
   if (g.precision === 'exact_pdf') {
