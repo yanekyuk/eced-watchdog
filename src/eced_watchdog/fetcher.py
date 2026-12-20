@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 import ssl
 import time
@@ -28,9 +29,23 @@ AJAX_HEADERS = {
 
 
 def build_ssl_context(cert_path: Path | None) -> ssl.SSLContext:
-    ctx = ssl.create_default_context(cafile=certifi.where())
-    if cert_path and cert_path.exists():
-        ctx.load_verify_locations(str(cert_path))
+    ctx = ssl.create_default_context()
+    seen: set[Path] = set()
+
+    def _load(path: Path) -> None:
+        resolved = path.resolve()
+        if resolved in seen or not resolved.is_file():
+            return
+        ctx.load_verify_locations(cafile=str(resolved))
+        seen.add(resolved)
+
+    _load(Path(certifi.where()))
+    for env_var in ("SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE"):
+        raw = os.environ.get(env_var)
+        if raw:
+            _load(Path(raw))
+    if cert_path:
+        _load(cert_path)
     return ctx
 
 
