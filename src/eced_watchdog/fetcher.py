@@ -49,8 +49,193 @@ def build_ssl_context(cert_path: Path | None) -> ssl.SSLContext:
     return ctx
 
 
+MAX_UNFILTERED_SCAN_ROWS = 2000
+
+_DEFAULT_START_INPUT = "form:duyuru-arama-fieldset:j_idt23_input"
+_DEFAULT_END_INPUT = "form:duyuru-arama-fieldset:j_idt24_input"
+_DEFAULT_PROVINCE_BASE = "form:duyuru-arama-fieldset:j_idt26"
+_DEFAULT_SEARCH_BUTTON = "form:duyuru-arama-fieldset:j_idt44"
+
+_FALLBACK_BASE_FIELDS = {
+    "form": "form",
+    "form:duyuru-arama-fieldset:j_idt20": "",
+    _DEFAULT_START_INPUT: "",
+    _DEFAULT_END_INPUT: "",
+    f"{_DEFAULT_PROVINCE_BASE}_input": "",
+    f"{_DEFAULT_PROVINCE_BASE}_hinput": "",
+    "form:duyuru-arama-fieldset:j_idt28_input": "",
+    "form:duyuru-arama-fieldset:j_idt28_hinput": "",
+    "form:duyuru-arama-fieldset:duyuru-ilce_input": "",
+    "form:duyuru-arama-fieldset:duyuru-ilce_hinput": "",
+    "form:duyuru-arama-fieldset:alt-sektor_input": "",
+    "form:duyuru-arama-fieldset:alt-sektor_hinput": "",
+    "form:duyuru-arama-fieldset:j_idt32": "",
+    "form:duyuru-arama-fieldset:j_idt34_focus": "",
+    "form:duyuru-arama-fieldset:j_idt34_input": "",
+    "form:duyuru-arama-fieldset:j_idt39": "",
+    "form:duyuru-arama-fieldset:j_idt41_focus": "",
+    "form:duyuru-arama-fieldset:j_idt41_input": "",
+    "form:duyuru-arama-fieldset_active": "0",
+    "form:duyurTable_rppDD": "10",
+}
+
+
 def normalize_tr_upper(text: str) -> str:
     return text.replace("i", "İ").replace("ı", "I").upper().strip()
+
+
+def _normalize_tr_lower(text: str) -> str:
+    return text.replace("İ", "i").replace("I", "ı").lower().strip()
+
+
+def _parse_tr_date(date_str: str) -> date | None:
+    try:
+        return datetime.strptime((date_str or "").strip(), "%d.%m.%Y").date()
+    except ValueError:
+        return None
+
+
+def _discover_search_form(soup: BeautifulSoup) -> dict[str, Any]:
+    """Dynamically extract JSF/PrimeFaces search form fields and shifted j_idt IDs."""
+    form_el = soup.find("form", id="form")
+    scope = form_el or soup
+    fieldset = scope.find(id="form:duyuru-arama-fieldset") or scope
+
+    if form_el is not None:
+        base_fields: dict[str, str] = {"form": "form"}
+        for el in form_el.find_all(["input", "select", "textarea"]):
+            name = el.get("name")
+            if not name or name == "javax.faces.ViewState":
+                continue
+            tag = el.name
+            if tag == "input":
+                itype = (el.get("type") or "text").lower()
+                if itype in {"submit", "button", "image", "reset"}:
+                    continue
+                if itype in {"radio", "checkbox"} and not el.has_attr("checked"):
+                    continue
+                base_fields[name] = el.get("value", "")
+            elif tag == "select":
+                opt = el.find("option", selected=True)
+                if opt is not None:
+                    base_fields[name] = opt.get("value", opt.get_text(strip=True))
+                else:
+                    base_fields[name] = ""
+            elif tag == "textarea":
+                base_fields[name] = el.get_text()
+    else:
+        base_fields = dict(_FALLBACK_BASE_FIELDS)
+
+    start_input: str | None = None
+    end_input: str | None = None
+    province_base: str | None = None
+
+    def _resolve_input_name(target_id: str) -> str | None:
+        if not target_id:
+            return None
+        el = fieldset.find(id=target_id)
+        if el is not None and el.name == "input" and el.get("name"):
+            return el["name"]
+        alt = fieldset.find(id=f"{target_id}_input")
+        if alt is not None and alt.name == "input" and alt.get("name"):
+            return alt["name"]
+        return None
+
+    def _resolve_hinput_base(target_id: str) -> str | None:
+        if not target_id:
+            return None
+        if target_id.endswith("_hinput"):
+            return target_id[: -len("_hinput")]
+        base = target_id[: -len("_input")] if target_id.endswith("_input") else target_id
+        if fieldset.find("input", attrs={"name": f"{base}_hinput"}) is not None:
+            return base
+        return None
+
+    for lbl in fieldset.find_all("label"):
+        ltext = _normalize_tr_lower(lbl.get_text(" ", strip=True))
+        target_id = lbl.get("for") or ""
+        if start_input is None and ("başlangıç" in ltext or "baslangic" in ltext):
+            start_input = _resolve_input_name(target_id)
+        elif end_input is None and ("bitiş" in ltext or "bitis" in ltext):
+            end_input = _resolve_input_name(target_id)
+        elif province_base is None and re.search(r"\bil\b", ltext) and "ilçe" not in ltext and "ilce" not in ltext:
+            province_base = _resolve_hinput_base(target_id)
+
+    if start_input is None or end_input is None:
+        cal_inputs: list[str] = []
+        for inp in fieldset.find_all("input"):
+            name = inp.get("name")
+            if not name:
+                continue
+            classes = inp.get("class") or []
+            in_cal = inp.find_parent(class_="ui-calendar") is not None
+            if in_cal or "hasDatepicker" in classes:
+                if name not in cal_inputs:
+                    cal_inputs.append(name)
+        if start_input is None and len(cal_inputs) >= 1:
+            start_input = cal_inputs[0]
+        if end_input is None and len(cal_inputs) >= 2:
+            end_input = cal_inputs[1]
+
+    if province_base is None:
+        for inp in fieldset.find_all("input"):
+            name = inp.get("name") or ""
+            if not name.endswith("_hinput"):
+                continue
+            if name.endswith(("duyuru-ilce_hinput", "alt-sektor_hinput")):
+                continue
+            province_base = name[: -len("_hinput")]
+            break
+
+    search_button: str | None = None
+    first_fieldset_btn: str | None = None
+    for btn in fieldset.find_all("button"):
+        bid = btn.get("id") or btn.get("name")
+        if not bid:
+            continue
+        btype = (btn.get("type") or "submit").lower()
+        if btype == "reset":
+            continue
+        btext = _normalize_tr_lower(btn.get_text(" ", strip=True))
+        if "temizle" in btext or "clear" in btext:
+            continue
+        if first_fieldset_btn is None and bid.startswith("form:duyuru-arama-fieldset:"):
+            first_fieldset_btn = bid
+        if "ara" in btext or "sorgula" in btext:
+            search_button = bid
+            break
+    if search_button is None:
+        search_button = first_fieldset_btn
+
+    return {
+        "base_fields": base_fields,
+        "start_input": start_input or _DEFAULT_START_INPUT,
+        "end_input": end_input or _DEFAULT_END_INPUT,
+        "province_base": province_base or _DEFAULT_PROVINCE_BASE,
+        "search_button": search_button or _DEFAULT_SEARCH_BUTTON,
+    }
+
+
+def _filter_page_rows(
+    page_rows: list[dict[str, Any]],
+    start_date: date,
+) -> tuple[list[dict[str, Any]], bool]:
+    """Filter rows to >= start_date and report whether all parseable dates on the page are older."""
+    in_window: list[dict[str, Any]] = []
+    parsed_count = 0
+    older_count = 0
+    for row in page_rows:
+        d = _parse_tr_date(row.get("announcement_date_tr", ""))
+        if d is None:
+            in_window.append(row)
+            continue
+        parsed_count += 1
+        if d >= start_date:
+            in_window.append(row)
+        else:
+            older_count += 1
+    page_all_older = parsed_count > 0 and older_count == parsed_count
+    return in_window, page_all_older
 
 
 def _extract_meeting_date(detail_text: str, ann_date: date) -> date | None:
@@ -193,7 +378,7 @@ def _parse_table_rows(html_fragment: str) -> list[dict[str, Any]]:
         tds = tr.find_all("td")
         if len(tds) < 9:
             continue
-        btn = tr.find("button", id=re.compile(r"form:duyurTable:\d+:j_idt67"))
+        btn = tr.find("button", id=re.compile(r"form:duyurTable:\d+:"))
         btn_id = btn["id"] if btn else f"form:duyurTable:{ri}:j_idt67"
         records.append(
             {
@@ -316,20 +501,26 @@ def fetch_announcements(
             raise RuntimeError("Could not locate javax.faces.ViewState on e-ÇED landing page")
         vs = vs_input["value"]
 
+        form_info = _discover_search_form(soup0)
+        province_base = form_info["province_base"]
+        start_input = form_info["start_input"]
+        end_input = form_info["end_input"]
+        search_button = form_info["search_button"]
+
         if province_code and province_label:
             r_sel = client.post(
                 BASE_URL,
                 headers=AJAX_HEADERS,
                 data={
                     "javax.faces.partial.ajax": "true",
-                    "javax.faces.source": "form:duyuru-arama-fieldset:j_idt26",
-                    "javax.faces.partial.execute": "form:duyuru-arama-fieldset:j_idt26",
+                    "javax.faces.source": province_base,
+                    "javax.faces.partial.execute": province_base,
                     "javax.faces.partial.render": "form:duyuru-arama-fieldset:duyuru-ilce",
                     "javax.faces.behavior.event": "itemSelect",
                     "javax.faces.partial.event": "itemSelect",
-                    "form:duyuru-arama-fieldset:j_idt26_itemSelect": province_code,
-                    "form:duyuru-arama-fieldset:j_idt26_input": province_label,
-                    "form:duyuru-arama-fieldset:j_idt26_hinput": province_code,
+                    f"{province_base}_itemSelect": province_code,
+                    f"{province_base}_input": province_label,
+                    f"{province_base}_hinput": province_code,
                     "form": "form",
                     "javax.faces.ViewState": vs,
                 },
@@ -338,26 +529,16 @@ def fetch_announcements(
             vs = _extract_viewstate(r_sel.text) or vs
 
         base_form = {
+            **form_info["base_fields"],
             "form": "form",
-            "form:duyuru-arama-fieldset:j_idt20": "",
-            "form:duyuru-arama-fieldset:j_idt23_input": start_str,
-            "form:duyuru-arama-fieldset:j_idt24_input": end_str,
-            "form:duyuru-arama-fieldset:j_idt26_input": province_label or "",
-            "form:duyuru-arama-fieldset:j_idt26_hinput": province_code or "",
-            "form:duyuru-arama-fieldset:j_idt28_input": "",
-            "form:duyuru-arama-fieldset:j_idt28_hinput": "",
-            "form:duyuru-arama-fieldset:duyuru-ilce_input": "",
-            "form:duyuru-arama-fieldset:duyuru-ilce_hinput": "",
-            "form:duyuru-arama-fieldset:alt-sektor_input": "",
-            "form:duyuru-arama-fieldset:alt-sektor_hinput": "",
-            "form:duyuru-arama-fieldset:j_idt32": "",
-            "form:duyuru-arama-fieldset:j_idt34_focus": "",
-            "form:duyuru-arama-fieldset:j_idt34_input": "",
-            "form:duyuru-arama-fieldset:j_idt39": "",
-            "form:duyuru-arama-fieldset:j_idt41_focus": "",
-            "form:duyuru-arama-fieldset:j_idt41_input": "",
-            "form:duyuru-arama-fieldset_active": "0",
-            "form:duyurTable_rppDD": "10",
+            start_input: start_str,
+            end_input: end_str,
+            f"{province_base}_input": province_label or "",
+            f"{province_base}_hinput": province_code or "",
+            "form:duyuru-arama-fieldset_active": form_info["base_fields"].get(
+                "form:duyuru-arama-fieldset_active", "0"
+            ),
+            "form:duyurTable_rppDD": form_info["base_fields"].get("form:duyurTable_rppDD", "10"),
         }
 
         r_search = client.post(
@@ -366,10 +547,10 @@ def fetch_announcements(
             data={
                 **base_form,
                 "javax.faces.partial.ajax": "true",
-                "javax.faces.source": "form:duyuru-arama-fieldset:j_idt44",
+                "javax.faces.source": search_button,
                 "javax.faces.partial.execute": "@all",
                 "javax.faces.partial.render": "form:duyurTable",
-                "form:duyuru-arama-fieldset:j_idt44": "form:duyuru-arama-fieldset:j_idt44",
+                search_button: search_button,
                 "javax.faces.ViewState": vs,
             },
         )
@@ -377,12 +558,23 @@ def fetch_announcements(
         vs = _extract_viewstate(r_search.text) or vs
 
         total_records = _parse_total_records(r_search.text) or 0
-        limit = min(total_records, max_records) if max_records else total_records
+        if max_records is None and total_records > 5000:
+            print(
+                f"WARN: [{scope_name}] portal reported {total_records} records for {days}d window "
+                f"({start_str}..{end_str}); applying client-side date cutoff and "
+                f"{MAX_UNFILTERED_SCAN_ROWS}-row scan cap"
+            )
+            scan_limit = MAX_UNFILTERED_SCAN_ROWS
+        else:
+            scan_limit = min(total_records, max_records) if max_records else total_records
+
         table_html = _extract_update_cdata(r_search.text, "form:duyurTable") or r_search.text
         first_page_rows = _parse_table_rows(table_html)
         page_size = len(first_page_rows) or 10
+        if scan_limit and len(first_page_rows) > scan_limit:
+            first_page_rows = first_page_rows[:scan_limit]
 
-        print(f"[{scope_name}] {start_str}..{end_str}: reported={total_records} (fetching up to {limit})")
+        print(f"[{scope_name}] {start_str}..{end_str}: reported={total_records} (scan_limit={scan_limit})")
 
         def enrich_row(row: dict[str, Any]) -> dict[str, Any]:
             nonlocal vs
@@ -465,10 +657,13 @@ def fetch_announcements(
             row.pop("button_id", None)
             return row
 
-        all_rows: list[dict[str, Any]] = [enrich_row(r) for r in first_page_rows]
+        in_window, page_all_older = _filter_page_rows(first_page_rows, start_date)
+        scanned = len(first_page_rows)
+        stale_pages = 1 if page_all_older else 0
+        all_rows: list[dict[str, Any]] = [enrich_row(r) for r in in_window]
 
         first_offset = page_size
-        while limit and len(all_rows) < limit:
+        while scan_limit and scanned < scan_limit and stale_pages < 2:
             time.sleep(delay_sec)
             r_page = client.post(
                 BASE_URL,
@@ -494,12 +689,16 @@ def fetch_announcements(
             page_rows = _parse_table_rows(chunk_html)
             if not page_rows:
                 break
-            for r in page_rows:
-                if len(all_rows) >= limit:
-                    break
+            remaining = scan_limit - scanned
+            if len(page_rows) > remaining:
+                page_rows = page_rows[:remaining]
+            scanned += len(page_rows)
+            in_window, page_all_older = _filter_page_rows(page_rows, start_date)
+            stale_pages = stale_pages + 1 if page_all_older else 0
+            for r in in_window:
                 all_rows.append(enrich_row(r))
             first_offset += len(page_rows)
-            print(f"  [{scope_name}] {len(all_rows)}/{limit}...")
+            print(f"  [{scope_name}] kept={len(all_rows)} (scanned {scanned}/{scan_limit})...")
 
         return all_rows
     finally:
