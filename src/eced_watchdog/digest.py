@@ -110,12 +110,14 @@ def download_pdf(
         }
 
     ctx = build_ssl_context(cert_path)
-    timeout = httpx.Timeout(connect=30.0, read=180.0, write=30.0, pool=60.0)
+    # `read` is per-chunk idle timeout: allows huge healthy PDFs to stream as long as needed,
+    # while failing fast when eced.csb.gov.tr stalls mid-stream on a broken backend file.
+    timeout = httpx.Timeout(connect=20.0, read=45.0, write=20.0, pool=60.0)
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = dest.with_name(f"{dest.name}.{threading.get_ident()}.part")
 
     last_err: Exception | None = None
-    for attempt, backoff in enumerate((3, 8, 0), start=1):
+    for attempt, backoff in enumerate((4, 0), start=1):
         try:
             with _DOWNLOAD_SEMAPHORE:
                 with httpx.Client(
@@ -126,7 +128,7 @@ def download_pdf(
                     follow_redirects=True,
                 ) as client:
                     with client.stream("GET", pdf_url) as resp:
-                        if resp.status_code >= 500 and attempt < 3:
+                        if resp.status_code >= 500 and attempt < 2:
                             raise httpx.HTTPStatusError(
                                 f"HTTP {resp.status_code}", request=resp.request, response=resp
                             )
@@ -160,7 +162,7 @@ def download_pdf(
         except (httpx.TimeoutException, httpx.TransportError, httpx.HTTPStatusError) as exc:
             tmp_path.unlink(missing_ok=True)
             last_err = exc
-            if attempt < 3:
+            if attempt < 2:
                 time.sleep(backoff)
                 continue
             raise RuntimeError(f"PDF download failed after {attempt} attempts: {exc}") from exc
