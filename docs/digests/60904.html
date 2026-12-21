@@ -1131,7 +1131,7 @@ details.accordion[open] summary {
     <p class="sub">Özlem Ramat Ve Kuyumculuk Sanayi Ticaret Limited Şirketi</p>
     <div class="badges" style="margin-top:10px;">
       <span class="badge">Nihai Karar</span>
-      <span class="badge warn">Madde 14 Askı · 8 gün kaldı (2026-12-11)</span>
+      <span class="badge muted">Madde 14 Askı · Süresi doldu</span>
       <span class="badge rev">1 İlişkili</span>
       
     </div>
@@ -1199,7 +1199,7 @@ details.accordion[open] summary {
     <div id="digest-map" role="region" aria-label="Proje konum haritası"></div>
     <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (4 nokta, datum: UTM-Z35/ED50, sayfa: s.83).</span></div>
   </div>
-  
+  <h3>Bağımsız Mekânsal Doğrulama (3 km · OpenStreetMap)</h3><div class="callout rev" style="margin-top:10px;"><div class="hit"><span class="badge warn">ORTA</span> <strong>1,5 km içinde sağlık tesisi (~280 m (improgen))</strong> — Toz, gürültü ve trafik güvenliği açısından hassas alıcı mesafesi doğrudan keşif konusu yapılabilir.</div></div><table class="kv"><tr><th scope="row">Zeytinlik / Meyve Bahçesi (3573 m.20)</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th scope="row">Akarsu / Sulak Alan / Su Kaynağı</th><td><strong>85 kayıt</strong> · en yakın <code>~690 m</code> — Ayamama Deresi (~690 m), Su kütlesi / gölet (~866 m), Ayamama Deresi (~897 m)</td></tr><tr><th scope="row">Korunan Alan / Orman</th><td><strong>5 kayıt</strong> · en yakın <code>~2206 m</code> — Orman / ağaçlık alan (~2206 m), Orman / ağaçlık alan (~2233 m), Orman / ağaçlık alan (~2396 m)</td></tr><tr><th scope="row">En Yakın Yerleşimler (Yöre Sakinleri)</th><td><strong>8 kayıt</strong> · en yakın <code>~1301 m</code> — Başakşehir (~1301 m), Başakşehir (~1426 m), Başak (~1441 m)</td></tr><tr><th scope="row">Okul / Sağlık Tesisleri</th><td><strong>47 kayıt</strong> · en yakın <code>~280 m</code> — improgen (~280 m), Cahit Zarifoğlu İlkokulu (~651 m), Mehmet Emin Saraç Anadolu İmam Hatip Lisesi (~839 m)</td></tr></table><p class="sub"><em>Not:</em> OpenStreetMap gönüllü harita verisidir; haritada eksik veya eski kayıtlar olabilir. Kesin mesafe ve zeytinlik/korunan alan tespiti için uydu görüntüsü, İlçe Tarım kayıtları ve mahallinde keşif esas alınmalıdır.</p>
 
   <h2>Ham Kayıt ve Derin Teknik Ekler</h2>
   <details class="accordion">
@@ -1455,7 +1455,7 @@ function createOsmTileLayer() {
     });
   }
   if (typeof L === 'undefined') return;
-  const g = {"lat": 41.09476, "lon": 28.7946, "zoom": 12, "precision": "exact_pdf", "points": [[41.09486, 28.79441], [41.09491, 28.7947], [41.09466, 28.7948], [41.0946, 28.79451]], "gis_markers": [], "label": "İSTANBUL / BAŞAKŞEHİR — Değerli Metal Geri Kazanım Tesisi"};
+  const g = {"lat": 41.09476, "lon": 28.7946, "zoom": 12, "precision": "exact_pdf", "points": [[41.09486, 28.79441], [41.09491, 28.7947], [41.09466, 28.7948], [41.0946, 28.79451]], "gis_markers": [{"lat": 41.09805, "lon": 28.80157, "color": "#0F5C6E", "label": "Dere / Akarsu: Ayamama Deresi (~690 m)"}, {"lat": 41.09697, "lon": 28.80451, "color": "#0F5C6E", "label": "Su kütlesi / gölet: Adsız (~866 m)"}, {"lat": 41.0912, "lon": 28.76871, "color": "#146340", "label": "Orman / ağaçlık alan: Adsız (~2206 m)"}, {"lat": 41.1027, "lon": 28.81908, "color": "#146340", "label": "Orman / ağaçlık alan: Adsız (~2233 m)"}, {"lat": 41.1061, "lon": 28.79077, "color": "#3B4954", "label": "Semt: Başakşehir (~1301 m)"}, {"lat": 41.10758, "lon": 28.79507, "color": "#3B4954", "label": "İlçe / belde: Başakşehir (~1426 m)"}, {"lat": 41.09274, "lon": 28.7926, "color": "#924D07", "label": "Sağlık tesisi: improgen (~280 m)"}, {"lat": 41.10014, "lon": 28.79155, "color": "#924D07", "label": "Okul: Cahit Zarifoğlu İlkokulu (~651 m)"}], "label": "İSTANBUL / BAŞAKŞEHİR — Değerli Metal Geri Kazanım Tesisi"};
   const map = L.map('digest-map').setView([g.lat, g.lon], g.zoom);
   createOsmTileLayer().addTo(map);
   if (g.precision === 'exact_pdf') {

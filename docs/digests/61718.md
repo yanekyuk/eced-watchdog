@@ -1,8 +1,8 @@
 # e-ÇED Pre-Digest — #61718 (KALE(DEMRE) / ANTALYA)
 
 > **Official Portal:** http://eced.csb.gov.tr/jsp/ek1/61718
-> **Direct PDF:** http://eced.csb.gov.tr/jsp/dosya/dosyaGoster.htm?tempAd=sign3410074410049567359.pdf&orjinalAd=CEDBASDOSYASI..pdf&yuklemeTarihi=2026-11-09
-> **PDF SHA-256:** `b0e1416778c60c36…` (89.46 MB · 267 pages · 231 text / 36 scanned-or-image)
+> **Direct PDF:** http://eced.csb.gov.tr/jsp/dosya/dosyaGoster.htm?tempAd=sign885729246826922255.pdf&orjinalAd=CBDCTM.pdf&yuklemeTarihi=2026-12-08
+> **PDF SHA-256:** `ddf254b74379b166…` (89.21 MB · 267 pages · 231 text / 36 scanned-or-image)
 
 ## 1. Filing Metadata & Statutory Clocks
 
@@ -12,63 +12,66 @@
 | **Owner** | Ctm Mermer İç Ve  Dış Ticaret Limited Şirketi |
 | **Consulting Firm** | ÖZDEMİR ÇEVRE ARIT. MÜH. MÜŞ. ORM. MAD. İNŞ. TAŞ. TEM. HİZ. TUR. SAN. VE TİC. LTD. ŞTİ. |
 | **District / Sector** | KALE(DEMRE) · I., II. ve V. Grup Madenler / II. Grup Madenler |
-| **Stage / Annex** | `ÇED Süreci Başlayan` · `Ek-1` |
-| **Announcement Date** | `13.11.2026` (uploaded `09/11/2026 01:08:51`) |
+| **Stage / Annex** | `HKT` · `Ek-1` |
+| **Announcement Date** | `17.12.2026` (uploaded `08/12/2026 03:19:08`) |
 
 **Statutory Deadlines (informational aid — verify with legal counsel):**
-- **Karar öncesi inceleme süreci (ÇED Yönetmeliği m. 8/16; süreç boyunca yazılı görüş verilebilir):** `see text` 
+- **Halkın Katılımı Toplantısı (HKT — ÇED Yönetmeliği m. 9):** `2027-01-14` (`24 days remaining`)
 
 ## 2. AI-Assisted Scientific Synthesis (`gemini-4-hydrogen`)
 
-> *Generated from 20 excerpted PDF pages (s.1, s.2, s.3, s.5, s.6, s.7, s.8, s.9, s.10, s.11, s.12, s.13, s.14, s.15, s.20, s.23, s.37, s.38, s.39, s.50). Verify every figure against `[s. N]` in the official PDF.*
+> *Generated from 23 excerpted PDF pages (s.1, s.2, s.3, s.5, s.6, s.7, s.8, s.9, s.10, s.11, s.12, s.13, s.14, s.15, s.20, s.22, s.23, s.37, s.38, s.39, s.48, s.50, s.52). Verify every figure against `[s. N]` in the official PDF.*
 
-**Özet (TR):** CTM Mermer İç ve Dış Ticaret Limited Şirketi tarafından Antalya ili, Demre (Kale) ilçesi, Belören Mahallesi mevkiindeki 201700280 (ER:3339342) ruhsat numaralı sahada mevcut mermer ocağı için kapasite ve alan artışı planlanmaktadır [s. 1, 3, 10]. ÇED Başvuru Dosyası aşamasındaki projede, 27.07.2026 tarihinde ÇED Olumlu kararı alınan 24,95 hektarlık ÇED alanının 53,72 hektara çıkarılması ve yıllık üretim kapasitesinin 250.000 m³'ten 300.000 m³'e yükseltilmesi öngörülmektedir [s. 10, 12]. Üretimin %85'inin (255.000 m³/yıl) pasa malzemeden oluşması planlanmakta olup, 53,72 hektarlık ÇED alanının tamamı ormanlık alan içinde kalmakta, mevcut sahanın 1.388,33 m²'si Doğal Sit alanıyla çakışmakta ve kuzeydoğu-kuzey sınırı 1. Derece Arkeolojik Sit sınırına komşuluk etmektedir [s. 11, 12, 13, 15]. Batı Akdeniz Havzası Demre-Akçay Alt Havzası'nda yer alan sahanın en yakın meskene kuşuçumu uzaklığı 540 metre olup, güneybatı-güney sınırında aynı şirkete ait yeni bir ruhsat müracaatı bulunduğu gerekçesiyle sağlık koruma bandı bırakılmamıştır [s. 13, 14, 50].
+**Özet (TR):** Antalya İli, Demre İlçesi, Belören Mahallesi Mevkii'nde CTM Mermer İç ve Dış Ticaret Limited Şirketi tarafından işletilen 201700280 (ER:3339342) ruhsat numaralı mermer ocağı için ÇED alanının 24,95 hektardan 53,72 hektara, yıllık üretim kapasitesinin ise 250.000 m3'ten 300.000 m3'e (810.000 ton/yıl) çıkarılması planlanmaktadır [s. 1, 12, 22]. ÇED Başvuru Dosyası aşamasındaki (HKT) projenin 53,72 hektarlık alanının tamamı ormanlık araziden oluşmakta olup, mevcut ÇED alanının 1.388,33 m2'si Doğal Sit alanı ile çakışmakta, kuzeydoğu-kuzey sınırı 1. Derece Arkeolojik Sit sınırına bitişmekte ve en yakın konut Belören Mahallesi sınırında kuş uçumu 540 m mesafede yer almaktadır [s. 11, 13, 14, 15]. Yıllık üretimin %85'ini oluşturan 255.000 m3 (688.500 ton) pasa malzemenin karstik kireçtaşı birimlerinin bulunduğu sahada 24,37 hektarlık alanda depolanması öngörülmekte, ayrıca güneybatı-güney sınırında aynı şirkete ait yeni bir ruhsat müracaatı bulunmaktadır [s. 13, 15, 22, 39]. Raporun 2026-11-09 tarihli ilk sürümünden 2026-12-08 tarihli v2 sürümüne sayfa sayısı ve koordinat değişmeksizin yalnızca dosya özetinin (SHA-256) güncellendiği görülmektedir; incelenen sayfalarda saha ölçekli flora-fauna envanteri, hidrojeolojik analizler ve kümülatif etki değerlendirmesi henüz tamamlanmamış veya alıntı dışı kalmıştır [s. 37, 38, 48, 50].
 
-**Summary (EN):** CTM Mermer İç ve Dış Ticaret Limited Şirketi proposes an area and capacity expansion for its existing marble quarry under license 201700280 (ER:3339342) in Belören Mahallesi, Demre (Kale) district, Antalya [s. 1, 3, 10]. At this EIA Application File stage, the project seeks to expand the EIA footprint from 24.95 hectares—which received a positive EIA decision on 27.07.2026—to 53.72 hectares and raise annual production from 250,000 m³ to 300,000 m³ [s. 10, 12]. Approximately 85% of extracted volume (255,000 m³/year) will constitute waste rock (pasa), while the entire 53.72 ha EIA area is forest land, 1,388.33 m² of the existing footprint overlaps a Natural Protected Area (Doğal Sit), and the northeast-north perimeter borders a 1st Degree Archaeological Site [s. 11, 12, 13, 15]. Located in the Demre-Akçay Sub-basin of the Western Mediterranean Basin, the quarry lies 540 m from the nearest dwelling and omits a health protection buffer along its southwest-south border due to another pending license application by the same company [s. 13, 14, 50].
+**Summary (EN):** CTM Mermer İç ve Dış Ticaret Limited Şirketi proposes to expand its marble quarry under license 201700280 (ER:3339342) in Belören Mahallesi, Demre District, Antalya, increasing the EIA footprint from 24.95 ha to 53.72 ha and annual extraction capacity from 250,000 m3 to 300,000 m3 (810,000 tons/year) [s. 1, 12, 22]. The entire 53.72 ha proposed EIA area consists of forest land, while 1,388.33 m2 of the existing 24.95 ha footprint overlaps with a Natural Protected Site (Doğal Sit), the northeastern-northern border adjoins a 1st Degree Archaeological Site, and the nearest residence in Belören Mahallesi lies 540 m away [s. 11, 13, 14, 15]. Roughly 85% of output (255,000 m3 or 688,500 tons/year) will be waste rock (pasa) dumped across 24.37 ha atop karstifiable carbonate formations, alongside an adjacent new license application by the same company on the southwestern-southern border without a health protection buffer [s. 13, 15, 22, 39]. Although a v2 file upload occurred on 2026-12-08 with zero page delta or coordinate shift, the excerpted HKT application pages lack completed field flora-fauna inventories, site-specific hydrogeological investigations, and cumulative impact analysis [s. 37, 38, 48, 50].
 
 ### Key Extracted Figures
 
-- **Ruhsat Alanı ve Numarası:** 99,98 ha (201700280 / ER:3339342, geçerlilik: 17.07.2019 - 17.07.2029) (`[s. 10]`)
-- **Proje Bedeli:** 64.216.348,16 (tabloda para birimi belirtilmemiş; makine-teçhizat toplamı ayrıca 37.900.000 TL) (`[s. 3]`)
-- **Mevcut ve Planlanan ÇED Alanı:** 24,95 ha'dan 53,72 ha'ya artış (+28,77 ha: Talep ÇED 1: 8,57 ha, Talep ÇED 2: 20,20 ha) (`[s. 15]`)
-- **Mevcut ve Planlanan Üretim Kapasitesi:** 250.000 m³/yıl'dan 300.000 m³/yıl'a artış (+50.000 m³/yıl) (`[s. 12]`)
-- **Blok, Moloz ve Pasa Oranları:** %10 blok mermer (30.000 m³/yıl), %5 moloz (15.000 m³/yıl), %85 pasa (255.000 m³/yıl) (`[s. 12]`)
-- **Ocak ve Pasa Döküm Alanları:** 251.735,19 m² ocak alanı, 243.658,19 m² pasa döküm alanı, 24.917,43 m² bitkisel toprak depolama alanı (`[s. 15]`)
-- **Ormanlık Alan Kapsamı:** 53,72 hektarlık ÇED alanının tamamı ormanlık alan (`[s. 15]`)
-- **Orman Ağaçlandırma Bedeli:** 316.584,33 m² maden işletme izni için 10.247.834,76 TL (`[s. 23]`)
-- **Doğal Sit Alanı Çakışması:** Mevcut 24,95 ha ÇED alanının 1.388,33 m²'si Doğal Sit alanında (çalışma yapılmayacak alan) (`[s. 11]`)
-- **En Yakın Mesken ve Çalışma Düzeni:** Belören Mahallesi sınırlarında kuşuçumu 540 m; 12 ay/yıl, 25 gün/ay, 8 saat/gün, 30 personel (`[s. 14]`)
+- **Proje Bedeli:** 64.234.592,70 TL (`[s. 3]`)
+- **Maden İşletme Ruhsatı:** 99,98 ha (17.07.2019 - 17.07.2029) (`[s. 10]`)
+- **ÇED Alanı Artışı:** 24,95 ha'dan 53,72 ha'ya (+28,77 ha) (`[s. 12]`)
+- **Yıllık Üretim Kapasitesi:** 250.000 m3/yıl'dan 300.000 m3/yıl'a (810.000 ton/yıl) (`[s. 22]`)
+- **Ocak Verimi ve Pasa Oranı:** %10 blok (30.000 m3/yıl), %5 moloz (15.000 m3/yıl), %85 pasa (255.000 m3/yıl / 688.500 ton/yıl) (`[s. 22]`)
+- **Ocak ve Pasa Döküm Alanı:** 251.735,19 m2 ocak alanı, 243.658,19 m2 pasa döküm alanı (tamamı ormanlık alan) (`[s. 15]`)
+- **En Yakın Mesken Mesafesi:** Belören Mahallesi sınırlarında kuş uçumu 540 m (`[s. 14]`)
+- **Doğal Sit Çakışması:** Mevcut 24,95 ha ÇED alanının 1.388,33 m2'si Doğal Sit alanında (çalışma yapılmayacak alan) (`[s. 11]`)
+- **Çalışma Düzeni ve İstihdam:** 12 ay/yıl, 25 gün/ay, 8 saat/gün (1 vardiya), 30 personel (`[s. 14]`)
+- **Ağaçlandırma Bedeli Hesabı:** 316.854,33 m2 üzerinden 10.256.574,66 TL (`[s. 23]`)
 
 ### Baseline & Methodology Assessment
 
-- **Field survey:** `not_found`
+- **Field survey:** `mixed_or_unclear`
 - **Seasonal sampling:** `not_found`
 - **Cumulative impact:** `omitted_or_not_found`
-- **Olive Law / protected areas:** Sunulan sayfalarda zeytinliklere (3573 sayılı Kanun) ve ÖÇK veya sulak alan statüsüne ilişkin bir bilgi yer almamaktadır. Proje alanının 53,72 hektarlık kısmının tamamı ormanlık alandır [s. 15, 23]. Mevcut 24,95 hektarlık ÇED alanının 1.388,33 m²'si Doğal Sit alanında kalmakta olup çalışma yapılmayacak alan olarak ayrılmıştır [s. 11, 15]; ayrıca sahanın kuzeydoğu-kuzey sınırında 1. Derece Arkeolojik Sit sınırı bulunmaktadır [s. 13]. İnceleme alanı Batı Akdeniz Havzası Demre-Akçay Alt Havzası içinde yer almakta olup sahadaki derelerin çoğunlukla mevsimsel akışlı kuru dereler olduğu belirtilmiştir [s. 50].
-- **Assessment:** İncelenen Bölüm II.2 kapsamında proje sahasına ait tamamlanmış bir arazi çalışması veya flora-fauna tür listesi sunulmamış; bitki ve hayvan tür listelerinin kapsamlaştırma sonrasında hazırlanacak ÇED Raporu'nda yer alacağı ifade edilmiştir [s. 37, 38]. Mevsimsel örnekleme verilerine de sunulan sayfalarda rastlanmamıştır [s. 37, 38]. Kümülatif etki değerlendirmesi açısından s. 13'te ÇED Yönetmeliği Madde 20(2) hükmüne yer verilmiş olmakla birlikte, içindekiler dizininde raporun 105. sayfasında göründüğü belirtilen Bölüm IV Kümülatif Çevresel Etki Değerlendirme kısmı sunulan sayfalarda yer almamaktadır [s. 5, 13].
+- **Olive Law / protected areas:** İncelenen sayfalarda 3573 sayılı Zeytincilik Kanunu ve 5403 sayılı Kanun kapsamında arazi kullanım/zeytinlik verisi (Bölüm II.6) yer almamaktadır. Buna karşın 53,72 ha'lık ÇED alanının tamamının ormanlık alan olduğu [s. 15], mevcut 24,95 ha'lık alanın 1.388,33 m2'sinin Doğal Sit alanında kaldığı [s. 11, 15] ve sahanın kuzeydoğu-kuzey sınırında 1. Derece Arkeolojik Sit Sınırı bulunduğu [s. 13] belirtilmektedir.
+- **Assessment:** Bölüm II.2'de flora ve fauna listelerinin Davis C3 karesi literatürü ve arazi çalışmalarıyla ileride hazırlanacağı gelecek zaman kipiyle belirtilmiş olmasına rağmen, herhangi bir tür listesi sunulmadan etkilerin tahripkâr olmadığı ileri sürülmüştür [s. 37, 38]. İncelenen sayfalarda proje öncesi tamamlanmış çok mevsimli biyolojik örnekleme veya saha ölçekli su/toprak başlangıç analizine rastlanmamıştır. Hidrojeoloji bölümü ise yalnızca Antalya ili ve Batı Akdeniz/Demre-Akçay alt havzasına ait genel DSİ istatistiklerinden oluşmaktadır [s. 48, 50, 52].
 
 ### Scientific Audit Red Flags
 
-- **[HIGH] Flora-Fauna Envanteri Sunulmadan Etki Yokluğu Sonucuna Varılması** (`s.37, s.38`): Bölüm II.2'de arazi çalışmasının, literatür taramasının ve endemik türler ile fauna listelerinin kapsamlaştırma sonrası hazırlanacak ÇED Raporu'nda yer alacağı gelecek zaman kipiyle belirtilmesine karşın [s. 37, 38], herhangi bir tür envanteri veya saha verisi sunulmadan aynı bölümde mevcut flora üzerindeki etkinin 'tahripkâr düzeyde olmayacağının tespit edildiği' sonucuna varılmıştır [s. 38].
-- **[HIGH] Güneybatı-Güney Sınırında Sağlık Koruma Bandı Bırakılmaması** (`s.13`): Sahanın güneybatı-güney sınırında aynı firmaya ait yeni bir ruhsat müracaatı bulunduğu belirtilerek 'ilerde tehlikeye neden olmaması' gerekçesiyle bu yönde sağlık koruma bandı bırakılmadığı, kuzeydoğu-kuzeydeki 1. Derece Arkeolojik Sit sınırına ise önceden mesafe bırakıldığı için yeniden bant belirlenmediği ifade edilmiştir [s. 13]. Bitişik ruhsat müracaatına doğru koruma bandının kaldırılması ve mesafe değerlerinin sayısal olarak verilmemesi kümülatif genişleme ve koruma sınırı belirsizliği yaratmaktadır [s. 13].
-- **[HIGH] ÇED Alanının Tamamının Ormanlık Olması ve Sit Alanlarına Komşuluk** (`s.11, s.13, s.15, s.23, s.38`): 53,72 hektarlık nihai ÇED alanının tamamı ormanlık alan niteliğindedir [s. 15, 23]. Ayrıca mevcut alanın 1.388,33 m²'si Doğal Sit alanı içinde kalmakta [s. 11, 15] ve saha kuzeydoğu-kuzeyden 1. Derece Arkeolojik Sit sınırına bitişmektedir [s. 13]; buna karşın orman parçalanması, toz çökelmesi veya titreşim/kazı etkilerine yönelik sayısal tampon analizi sunulan sayfalarda bulunmamaktadır [s. 11, 13, 15, 38].
-- **[MEDIUM] Yüksek Pasa Oranı (%85) ve 90° Dik Basamak Şevleri** (`s.12, s.14, s.15, s.39, s.50`): Yıllık 300.000 m³ üretimin %85'i (255.000 m³/yıl) pasa olarak ayrılacak ve 243.658,19 m² (24,37 ha) pasa döküm alanı kullanılacaktır [s. 12, 15]. Saha 'engebeli-çok engebeli' topografyada ve mevsimsel kuru derelerin bulunduğu bir alt havzada yer alırken, ocakta basamaklar 90° açıyla oluşturulacaktır [s. 14, 50]; sunulan sayfalarda şev stabilitesi, pasa sızıntısı ve rüsubat kontrolüne dair nicel mühendislik verisi yer almamaktadır [s. 14, 39, 50].
-- **[MEDIUM] En Yakın Meskene Yakınlık (540 m) ve Sayısal Toz/Gürültü/Su Verisi Eksikliği** (`s.14, s.20, s.38`): Belören Mahallesi sınırlarındaki en yakın mesken sahaya kuşuçumu 540 m uzaklıktadır [s. 14]. İş akım şeması ve metinde gürültü ile toz emisyonları kabul edilip sulama yapılacağı belirtilse de [s. 20, 38], sunulan sayfalarda PM10/çöken toz modellemesi, akustik hesap veya toz bastırma için gereken su miktarı ile su kaynağına ilişkin veri bulunmamaktadır [s. 14, 20, 38].
-- **[LOW] Kısa Sürede Ardışık Kapasite ve Alan Artışı Başvurusu** (`s.1, s.10, s.11, s.12`): Aynı ruhsat sahasında 21.03.2023 tarihinde 24,95 ha ve 200.000 m³/yıl için 'ÇED Gerekli Değildir', 27.07.2026 tarihinde ise 24,95 ha ve 250.000 m³/yıl için 'ÇED Olumlu' kararı alınmış olup, Kasım 2026'da ÇED alanının iki katını aşacak şekilde 53,72 hektara ve 300.000 m³/yıl'a çıkarılması için yeniden başvuru yapılmıştır [s. 1, 10, 11, 12].
+- **[HIGH] [proje_parcalama] 24,95 Hektar Eşik Altı Başlangıç, Ardışık Kapasite Artışı ve Bitişik Ruhsat Başvurusu ile Parçalama Riski** (`s.10, s.11, s.12, s.13, s.15`): 99,98 ha'lık ruhsat sahasında önce 25 ha EK-1 eşiğinin hemen altındaki 24,95 ha için 21.03.2023 tarihinde 200.000 m3/yıl kapasiteyle 'ÇED Gerekli Değildir' kararı alınmış, ardından 27.07.2026'da 250.000 m3/yıl için 'ÇED Olumlu' kararı verilmiş ve şimdi 53,72 ha alana ve 300.000 m3/yıl kapasiteye artış talep edilmektedir [s. 10, 11, 12, 15]. Ayrıca ruhsatın güneybatı-güney sınırında aynı şirkete ait yeni bir ruhsat müracaatı bulunduğu ve bu sınırı koruyacak sağlık koruma bandı bırakılmadığı beyan edilmiştir [s. 13]; bu durum eşik dolanma ve kümülatif proje parçalama riskini doğurmaktadır.
+- **[HIGH] [tarim_orman_korunan_alan] Tamamı Ormanlık Sahada Yer Alan Ocak ve Doğal/1. Derece Arkeolojik Sit Sınırına Bitişiklik** (`s.11, s.13, s.15`): Planlanan 53,72 ha'lık ÇED alanının tamamı ormanlık alandır [s. 15]. Mevcut 24,95 ha'lık alanın 1.388,33 m2'lik kısmı Doğal Sit alanında kaldığından çalışma yapılmayacak alan olarak ayrılmış, ayrıca kuzeydoğu-kuzey sınırına 1. Derece Arkeolojik Sit Sınırının bitiştiği ve ayrıca sağlık koruma bandı belirlenmediği ifade edilmiştir [s. 11, 13, 15]. İncelenen sayfalarda yeni genişleme sahasına ilişkin Kültür Varlıkları Koruma Kurulu, Tabiat Varlıkları ve OGM görüşleri sunulmamıştır.
+- **[HIGH] [flora_fauna_mevsimsel] Tür Envanteri Sunulmadan Flora ve Fauna Etkilerinin Tahripkâr Olmadığı Sonucuna Varılması** (`s.37, s.38`): Bölüm II.2'de flora ve fauna türlerinin Latince/Türkçe adları, endemizm, tehlike ve Bern Sözleşmesi kategorilerinin ÇED Raporu aşamasında belirleneceği gelecek zaman kipiyle yazılmış olmasına karşın [s. 37, 38], herhangi bir saha envanteri ve mevsimsel örnekleme sonucu sunulmadan etkilerin 'tahripkâr olmadığı' ve bitki dağılımının çevreyle benzerlik gösterdiğinin 'tespit edildiği' iddia edilmiştir [s. 38].
+- **[MEDIUM] [izleme_olcum_celiskisi] Rezerv, Proje Ömrü, Verim Oranı ve Orman Ağaçlandırma Alanında İç Çelişkiler** (`s.12, s.14, s.15, s.22, s.23, s.48`): Ocak verimi %10 blok (30.000 m3/yıl) ve %85 pasa (255.000 m3/yıl) olarak beyan edilmesine rağmen [s. 12, 22], proje ömrü hesabında %30 blok verimi (34.810.560 ton) esas alınmış ve bu tonaj yıllık hacim değeriyle bölünerek '34.810.560 ton / 300.000 ton/yıl = 116,6 yıl' şeklinde hatalı birim hesabı yapılmıştır (yıllık toplam üretim 810.000 ton/yıl'dır) [s. 22]. Ayrıca 53,72 ha'nın tamamı ormanlık olduğu halde Tablo 10'da ağaçlandırma bedeli 316.854,33 m2 üzerinden hesaplanmış [s. 15, 23] ve 90 derece basamak açısı [s. 14] ile 10 m basamak yüksekliğine [s. 48] ilişkin kaya mekaniği stabilite hesabı incelenen sayfalarda yer almamıştır.
+- **[MEDIUM] [su_hidrojeoloji] Karstik Kireçtaşı Formasyonunda Saha Ölçekli Hidrojeolojik Etüt Eksikliği** (`s.15, s.22, s.39, s.48, s.50, s.52`): Faaliyet alanı Nummulites'li kireçtaşlarından oluşan Susuzdağ Formasyonu [s. 39] ve Mesozoyik-Kuvaterner karbonatlı seviyeler [s. 50] üzerinde yer almakta, yılda 688.500 ton pasa üretimi [s. 22] ve 24,37 ha pasa döküm alanı [s. 15] planlanmaktadır. Ancak Bölüm II.4'ün incelenen sayfalarında yalnızca Antalya ili ve Demre-Akçay alt havzası ölçeğinde genel DSİ verileri sunulmuş [s. 48, 50, 52], sahaya özgü karstik yeraltı suyu, düden/çatlak bağlantısı ve pasa sızıntısı analizi yer almamıştır.
+- **[MEDIUM] [kumulatif_etki] Mevcut Ocak, Kapasite Artışı ve Bitişik Ruhsat Başvurusuna Yönelik Kümülatif Değerlendirme Eksikliği** (`s.5, s.13, s.14`): En yakın konutun (Belören Mahallesi) 540 m mesafede bulunduğu sahada [s. 14] hem mevcut 250.000 m3/yıl üretimin 300.000 m3/yıl'a çıkarılması hem de güneybatı-güney sınırındaki aynı şirkete ait yeni ruhsat müracaatının toz, gürültü ve trafik üzerindeki birikimli etkilerini değerlendiren Bölüm IV (rapor s. 105) incelenen sayfalarda bulunmamaktadır [s. 5, 13, 14].
+
+### Keşif ve Bilirkişi Heyeti İçin Önerilen Uzmanlık Alanları
+
+- Çevre Mühendisi, Maden Mühendisi, Jeoloji / Hidrojeoloji Mühendisi, Orman Mühendisi, Biyolog (Flora ve Fauna Uzmanı), Arkeolog / Sanat Tarihçisi, Ziraat Mühendisi, Şehir ve Bölge Plancısı
 
 ### Draft Technical Questions (HKT / İYUK 20/A)
 
-- Bölüm II.2'de flora-fauna arazi çalışması ve tür listelerinin kapsamlaştırma sonrası hazırlanacak ÇED Raporu'nda sunulacağı belirtilmesine rağmen, herhangi bir tür listesi verilmeden mevcut flora üzerindeki etkinin 'tahripkâr düzeyde olmayacağının tespit edildiği' sonucuna hangi bilimsel saha verilerine dayanılarak ulaşılmıştır? (`s.37, s.38`)
-- Güneybatı-güney sınırında aynı şirkete ait yeni ruhsat müracaatı bulunduğu gerekçesiyle sağlık koruma bandı bırakılmamasının yasal ve teknik dayanağı nedir; kuzeydoğu-kuzeydeki 1. Derece Arkeolojik Sit sınırı ile mevcut alandaki 1.388,33 m²'lik Doğal Sit alanına bırakılan tampon mesafeler metre cinsinden nedir? (`s.11, s.13, s.15`)
-- 27.07.2026 tarihli 'ÇED Olumlu' kararının hemen ardından ÇED alanının 24,95 hektardan 53,72 hektara çıkarılması ve güneybatı-güney sınırındaki yeni ruhsat müracaatı birlikte değerlendirildiğinde, tamamen ormanlık olan bölgedeki kümülatif orman kaybı, habitat bütünlüğü ve toz-gürültü etkileri nasıl modellenecektir? (`s.10, s.12, s.13, s.15`)
-- Engebeli-çok engebeli topografyada açılacak 90° basamak şevleri ile yıllık 255.000 m³ (%85) pasa malzemenin depolanacağı 243.658,19 m²'lik alanın duraylılığı ve Demre-Akçay Alt Havzası'ndaki mevsimsel derelere yağış dönemlerinde olası pasa/rüsubat taşınımı hangi hesaplamalarla önlenecektir? (`s.12, s.14, s.15, s.50`)
-- Kuşuçumu 540 metre mesafedeki Belören Mahallesi'ne bağlı en yakın mesken açısından; toz bastırma sulaması dâhil işletmede kullanılacak suyun miktarı ve temin kaynağı ne olacak, mevcut ve yeni eklenecek iş makinelerinin kümülatif toz ve gürültü emisyonları sınır değerler kapsamında nasıl ölçülecektir? (`s.14, s.23, s.38`)
+- 99,98 ha'lık ruhsat sahasında önce 25 ha eşiğinin altındaki 24,95 ha için ÇED Gerekli Değildir (2023), ardından ÇED Olumlu (2026) kararı alındıktan sonra şimdi 53,72 ha'ya genişletilmesi ve aynı şirketin güneybatı-güney sınırında sağlık koruma bandı bırakmadan yeni bir ruhsat müracaatı daha yapması karşısında, bu projelerin neden tek bir bütüncül ÇED sürecinde değerlendirilmediği açıklanacak mıdır? (`s.10, s.11, s.12, s.13, s.15`)
+- Mevcut ÇED alanının 1.388,33 m2'sinin Doğal Sit alanında kaldığı ve sahanın kuzeydoğu-kuzey sınırının 1. Derece Arkeolojik Sit Sınırına bitiştiği belirtilmesine rağmen neden sağlık koruma bandı bırakılmamıştır; tel kesme, blok devirme, ağır vasıta titreşimi ve toz emisyonlarının sit alanlarına zarar vermeyeceğine dair hangi bilimsel tampon mesafe ve koruma kurulu görüşü esas alınmıştır? (`s.11, s.13, s.15`)
+- Yıllık 300.000 m3 (810.000 ton) üretimin %85'ini oluşturan 255.000 m3/yıl (688.500 ton/yıl) pasa malzemenin 24,37 ha alanda depolanmasında karstik Susuzdağ Formasyonu kireçtaşlarına sızıntı ve şev stabilitesi riskleri nasıl modellenmiştir; ayrıca Tablo 7'deki %10 blok verimi ve 810.000 ton/yıl toplam üretim ile proje ömrü hesabındaki %30 verim ve 300.000 ton/yıl bölme hatası arasındaki çelişki nasıl düzeltilecektir? (`s.12, s.15, s.22, s.39, s.50`)
+- 53,72 ha'lık ÇED alanının tamamı ormanlık alan olduğu ve en yakın konut Belören Mahallesi'nde kuş uçumu 540 m mesafede yer aldığı halde, Tablo 10'da ağaçlandırma bedelinin neden yalnızca 316.854,33 m2 üzerinden hesaplandığı ve saha flora-fauna tür listesi henüz oluşturulmadan etkilerin 'tahripkâr olmadığı' sonucuna hangi arazi ölçümüyle varıldığı açıklanacak mıdır? (`s.14, s.15, s.23, s.37, s.38`)
 
-*Limitations:* Toplam 267 sayfalık dosyanın 231 sayfası metin, 36 sayfası taralı/görüntü niteliğinde olup bu incelemede yalnızca 20 sayfa ([1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 23, 37, 38, 39, 50]) sağlanmıştır. İçindekiler dizininde yer alan Bölüm II.1 Nüfus, Bölüm II.4-II.12 (hidrojeoloji devamı, doğal afet, toprak ve arazi kullanımı, su özellikleri, mülkiyet, sit ve duyarlı yöreler), Bölüm III Çevresel Etkiler ve Su Miktarı (Tablo 56), Bölüm IV Kümülatif Çevresel Etki Değerlendirme, Bölüm V Çevre İzleme/Sürdürülebilirlik Planları ile Ek-1..Ek-8 belgeleri (koordinatlar, haritalar, Ek-4 yer inceleme raporu) inceleme kapsamı dışındadır; bu nedenle zeytinlik varlığı, su bütçesi ve kümülatif etki analizleri doğrulanamamıştır.
+*Limitations:* Toplam 267 sayfalık (231 sayfası metin çıkarılabilir, 36 sayfası taranmış/görüntü) PDF dosyasının yalnızca 23 sayfası [s. 1-3, 5-15, 20, 22-23, 37-39, 48, 50, 52] incelemeye sunulmuştur. Başvuru dosyasının doğal afet/depremsellik (II.5), toprak ve arazi kullanımı (II.6), su/hava kalitesi (II.7-8), kültür varlıkları ve duyarlı yöreler (II.11-12), çevresel etkiler ve azaltım önlemleri (Bölüm III), kümülatif etki değerlendirmesi (Bölüm IV, rapor s. 105), çevre izleme planı (V-1) ve taranmış 36 sayfayı da içeren Ek-1 ile Ek-8 arasındaki tüm resmi yazışma/harita ekleri alıntı dışı kaldığından incelenememiştir; ayrıca 2026-11-09 tarihli v1 sürümünden 2026-12-08 tarihli v2 sürümüne yapılan içerik değişikliği metin karşılaştırması bulunmadığından doğrulanamamıştır.
 
 ## Official Announcement Text
 
-> ANTALYA ili KALE(DEMRE) ,  ilcesinde ANTALYA il KALE(DEMRE) ,  ilce Belören Mahallesi mevkiinde Ctm Mermer İç Ve  Dış Ticaret Limited Şirketi tarafından yapılması planlanan 201700280 (ER:3339342) Ruhsat Numaralı Mermer Ocağı Kapasite Artışı projesi ile ilgili olarak Bakanlığımıza sunulan ÇED Başvuru Dosyası Çevresel Etki Değerlendirmesi Yönetmeliği'nin 8. maddesi doğrultusunda incelenmiş ve başvurunun ÇED Genel Formatına uygun hazırlandığı anlaşılmış olup, projeye ilişkin ÇED Süreci başlatılmıştır. Çevresel Etki Değerlendirmesi süreci tamamlanana kadar, süreç ile ilgili her türlü bilgiler ve projeye ilişkin görüş, soru ve öneriler ANTALYA Valiliğine (Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü) veya Çevre, Şehircilik ve İklim Değişikliği Bakanlığına gönderilebilir.İlgililere ve kamuoyuna duyurulur.
+> ANTALYA ili KALE(DEMRE) ,  ilcesinde ANTALYA ili KALE(DEMRE)  ilçesi sınırları içerisinde Ctm Mermer İç Ve  Dış Ticaret Limited Şirketi tarafından yapılması planlanan 201700280 (ER:3339342) Ruhsat Numaralı Mermer Ocağı Kapasite Artışı projesi ile ilgili Çevresel Etki Değerlendirme süreci başlamış ve Çevresel Etki Değerlendirmesi Başvuru Dosyası halkın görüşüne açılmıştır.Söz konusu projeye ilişkin, halkı proje hakkında bilgilendirmek, görüş ve önerilerini almak amacıyla ÇED Yönetmeliğinin 9. maddesi gereğince 14/01/2027 tarihinde Halkın Katılım Toplantısı düzenlenecektir.ÇED Başvuru Dosyasını İncelemek isteyenler Bakanlık Merkezinde veya ANTALYA Çevre ve Şehircilik İl Müdürlüklerinde duyuru tarihinden itibaren raporu inceleyerek, zamanlama takvimi içerisinde proje hakkında Bakanlığa veya Valiliğe görüş bildirebilirler. Halkın Katılımı Toplantısı yeri ve saati ile ilgili ÇED İzin Denetim Genel Müdürlüğü ve ANTALYA Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğünden bilgi alınabilir. İlgililere ve kamuoyuna duyurulur.
 
 ## Deterministic Baseline & Red-Flag Scan
 
@@ -81,10 +84,10 @@
 | Olive Law / groves (*3573 / zeytinlik*) | **NOT FOUND (check manually)** |
 | Groundwater / hydrogeology (*akifer / yeraltı suyu*) | Present |
 | Endemic / IUCN / Bern Convention | Present |
-| Capacity expansion / splitting cues (*kapasite artışı / eşik değer*) | Not found |
+| Capacity expansion / splitting cues (*kapasite artışı / eşik değer*) | Present |
 | Circular 2009/7 or post-annulment revision cues (*2009/7 / mahkeme kararı*) | Not found |
-| Agency opinions referenced (*DSİ / İl Tarım / OGM / MAPEG*) | **NOT FOUND (check manually)** |
-| Seismic / fault-line / geotechnical stability | Not found |
+| Agency opinions referenced (*DSİ / İl Tarım / OGM / MAPEG*) | Present |
+| Seismic / fault-line / geotechnical stability | Present |
 
 *(Scanned annex maps/appendices without OCR are excluded from text scan; see scanned-page count above.)*
 
@@ -125,12 +128,26 @@
 - **[s. 20]** `Gürültü` — 11 201700280 (ER:3339342) RUHSAT NUMARALI MERMER OCAĞI KAPASİTE ARTIŞI CTM MERMER İÇ VE DIŞ TİCARET LİMİTED ŞİRKETİ Gürültü Gürültü Gürültü Dış Mekân: Mermerlerin dış mekânlarda kullanımlarını sınırlayan en önemli parametreler, kristal boyutla…
 - **[s. 46]** `Deprem` — …yük oranda CaCO3 (kalsiyum karbonat) olup daha düşük oranda ise MgCO3 (magnezyum karbonat) tır. a) Depremsellik Türkiye Deprem Tehlike Haritasına göre Antalya, batı ve güney kesiminde en büyük yer ivmesi 0,4 civarında yer almaktadır. Doğu ve kuze…
 
-### Project Cost, Power & Capacity (163 pages: s.1, s.3, s.5, s.6, s.7, s.8, s.9, s.10, s.11, s.12, s.13, s.14 (+151 more))
-- **[s. 1]** `KAPASİTE` — KASIM-2026 201700280 (ER:3339342) RUHSAT NUMARALI MERMER OCAĞI KAPASİTE ARTIŞI PROJESİ ANTALYA İLİ, DEMRE İLÇESİ, BELÖREN MAHALLESİ MEVKİİ RAPORU HAZIRLAYAN KURULUŞUN ADI: ÖZDEMİR ÇEVRE ARITM…
-- **[s. 3]** `Kapasite` — …1 14 59 0 242 424 83 14 E - POSTA arge@cetinmarble.com PROJENİN ADI 201700280 (ER:3339342) Ruhsat Numaralı Mermer Ocağı Kapasite Artışı PROJE BEDELİ 64.216.348,16 PROJE İÇİN SEÇİLEN YERİN AÇIK ADRESİ: (İLİ, İLÇESİ, MEVKİİ) Belören Mahallesi, Demre/…
-- **[s. 3]** `PROJE BEDELİ` — …4 83 14 E - POSTA arge@cetinmarble.com PROJENİN ADI 201700280 (ER:3339342) Ruhsat Numaralı Mermer Ocağı Kapasite Artışı PROJE BEDELİ 64.216.348,16 PROJE İÇİN SEÇİLEN YERİN AÇIK ADRESİ: (İLİ, İLÇESİ, MEVKİİ) Belören Mahallesi, Demre/Antalya PROJENİN ÇED…
+### Proje Bedeli, Güç ve Kapasite (162 pages: s.3, s.5, s.6, s.7, s.8, s.9, s.10, s.11, s.12, s.13, s.14, s.15 (+150 more))
+- **[s. 3]** `Kapasite` — …1 14 59 0 242 424 83 14 E - POSTA arge@cetinmarble.com PROJENİN ADI 201700280 (ER:3339342) Ruhsat Numaralı Mermer Ocağı Kapasite Artışı PROJE BEDELİ 64.234.592,70 ₺ PROJE İÇİN SEÇİLEN YERİN AÇIK ADRESİ: (İLİ, İLÇESİ, MEVKİİ) Belören Mahallesi, Demr…
+- **[s. 3]** `PROJE BEDELİ` — …4 83 14 E - POSTA arge@cetinmarble.com PROJENİN ADI 201700280 (ER:3339342) Ruhsat Numaralı Mermer Ocağı Kapasite Artışı PROJE BEDELİ 64.234.592,70 ₺ PROJE İÇİN SEÇİLEN YERİN AÇIK ADRESİ: (İLİ, İLÇESİ, MEVKİİ) Belören Mahallesi, Demre/Antalya PROJENİN Ç…
 - **[s. 5]** `KAPASİTE` — I 201700280 (ER:3339342) RUHSAT NUMARALI MERMER OCAĞI KAPASİTE ARTIŞI CTM MERMER İÇ VE DIŞ TİCARET LİMİTED ŞİRKETİ TABLOLAR LİSTESİ ..................................................…
 - **[s. 6]** `KAPASİTE` — II 201700280 (ER:3339342) RUHSAT NUMARALI MERMER OCAĞI KAPASİTE ARTIŞI CTM MERMER İÇ VE DIŞ TİCARET LİMİTED ŞİRKETİ BÖLÜM VI HALKIN BİLGİLENDİRİLMESİ VE SÜRECE KATILIMI İLE PAYDAŞ KAT…
+- **[s. 7]** `KAPASİTE` — III 201700280 (ER:3339342) RUHSAT NUMARALI MERMER OCAĞI KAPASİTE ARTIŞI CTM MERMER İÇ VE DIŞ TİCARET LİMİTED ŞİRKETİ Tablo 43: Maksimum Kar Kalınlığı Tablosu ..........................…
+
+### Proje Parçalama, Kapasite Artışı ve Eşik Değerler (160 pages: s.3, s.5, s.6, s.7, s.8, s.9, s.10, s.11, s.12, s.13, s.14, s.15 (+148 more))
+- **[s. 3]** `Kapasite Artışı` — …1 14 59 0 242 424 83 14 E - POSTA arge@cetinmarble.com PROJENİN ADI 201700280 (ER:3339342) Ruhsat Numaralı Mermer Ocağı Kapasite Artışı PROJE BEDELİ 64.234.592,70 ₺ PROJE İÇİN SEÇİLEN YERİN AÇIK ADRESİ: (İLİ, İLÇESİ, MEVKİİ) Belören Mahallesi, Demre/Antal…
+- **[s. 5]** `KAPASİTE ARTIŞI` — I 201700280 (ER:3339342) RUHSAT NUMARALI MERMER OCAĞI KAPASİTE ARTIŞI CTM MERMER İÇ VE DIŞ TİCARET LİMİTED ŞİRKETİ TABLOLAR LİSTESİ .........................................................…
+- **[s. 6]** `KAPASİTE ARTIŞI` — II 201700280 (ER:3339342) RUHSAT NUMARALI MERMER OCAĞI KAPASİTE ARTIŞI CTM MERMER İÇ VE DIŞ TİCARET LİMİTED ŞİRKETİ BÖLÜM VI HALKIN BİLGİLENDİRİLMESİ VE SÜRECE KATILIMI İLE PAYDAŞ KATILIM PL…
+- **[s. 7]** `KAPASİTE ARTIŞI` — III 201700280 (ER:3339342) RUHSAT NUMARALI MERMER OCAĞI KAPASİTE ARTIŞI CTM MERMER İÇ VE DIŞ TİCARET LİMİTED ŞİRKETİ Tablo 43: Maksimum Kar Kalınlığı Tablosu .................................…
+- **[s. 8]** `KAPASİTE ARTIŞI` — IV 201700280 (ER:3339342) RUHSAT NUMARALI MERMER OCAĞI KAPASİTE ARTIŞI CTM MERMER İÇ VE DIŞ TİCARET LİMİTED ŞİRKETİ Grafik 1: Antalya İli Arazi Kullanım Durumu...............................…
+
+### Kurum Görüşleri (DSİ, İl Tarım, OGM, MAPEG, Kültür Varlıkları) (16 pages: s.9, s.22, s.48, s.52, s.53, s.55, s.56, s.65, s.66, s.71, s.72, s.74 (+4 more))
+- **[s. 9]** `DSİ` — …esi ÇDP :Çevre Düzeni Planı ÇGDYY:Çevresel Gürültünün Değerlendirilmesi ve Yönetimi Yönetmeliği dBA:A-ağırlıklı desibel DSİ:Devlet Su İşleri DİE:Devlet İstatistik Enstitüsü E:doğu ENE:doğu-kuzeydoğu ESE:doğu-güneydoğu EW :Doğada Tükenmiş Ha:he…
+- **[s. 9]** `Devlet Su İşleri` — …ÇDP :Çevre Düzeni Planı ÇGDYY:Çevresel Gürültünün Değerlendirilmesi ve Yönetimi Yönetmeliği dBA:A-ağırlıklı desibel DSİ:Devlet Su İşleri DİE:Devlet İstatistik Enstitüsü E:doğu ENE:doğu-kuzeydoğu ESE:doğu-güneydoğu EW :Doğada Tükenmiş Ha:hektar HKKD:Hava Ki…
+- **[s. 9]** `MAPEG` — …e Katkı Değeri İR:İşletme Ruhsatı İSG :İş Sağlığı ve Güvenliği km:kilometre lt:litre m:metre m2:metre kare m3:metre küp MAPEG:Maden ve Petrol İşleri Genel Müdürlüğü N:kuzey NE:kuzeydoğu NNE:kuzey-kuzeydoğu NNW :kuzey-kuzeybatı NW:kuzeybatı ÖTL :…
+- **[s. 22]** `MAPEG` — …temdit ruhsat dönemlerinde de sahada faaliyetlere devam edilecektir. Üretim miktarına göre hazırlanacak işletme projesi MAPEG’e verilecek olup, ÇED projesinde beyan edilen bilgiler ile uyumlu olacaktır. Ayrıca, ÇED Olumlu Kararının alınmasının a…
+- **[s. 48]** `DSİ` — …jik etüt yapılarak 17.605,11 hm3 yerüstü suyu ve 2.486,86 hm3 emniyetli yeraltısuyu rezervi tespit edilmiştir. (Kaynak:(DSİ 13. Bölge Müdürlüğü, 2023) Antalya bölgesi ülke su potansiyelinin % 7,7’sine sahiptir. (Kaynak: Antalya İl Çevre Durum…
 
 ## Document Navigation Map (Detected Headings)
 
@@ -158,6 +175,9 @@
 | Version | Observed | Stage | Upload Date | Pages | SHA-256 |
 |---|---|---|---|---|---|
 | `v1` | `2026-11-20T09:02:28` | ÇED Süreci Başlayan | `2026-11-09` | 267 | `b0e1416778c60c36…` |
+| `v2` | `2026-12-21T08:51:16` | HKT | `2026-12-08` | 267 | `ddf254b74379b166…` |
+
+**Detected Revision Diff (`v1 -> v2`):** PDF dosya özeti (SHA-256) değişti
 
 ## Scientist Audit Notes (1–2h Async Review Template)
 
