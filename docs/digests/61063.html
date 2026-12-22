@@ -1193,7 +1193,7 @@ details.accordion[open] summary {
     <div id="digest-map" role="region" aria-label="Proje konum haritası"></div>
     <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (14 nokta, datum: WGS84, sayfa: s.63).</span></div>
   </div>
-  
+  <h3>Bağımsız Mekânsal Doğrulama (3 km · OpenStreetMap)</h3><table class="kv"><tr><th scope="row">Zeytinlik / Meyve Bahçesi (3573 m.20)</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th scope="row">Akarsu / Sulak Alan / Su Kaynağı</th><td><strong>7 kayıt</strong> · en yakın <code>~729 m</code> — Dere / Akarsu (~729 m), Dere / Akarsu (~1489 m), Dere / Akarsu (~2053 m)</td></tr><tr><th scope="row">Korunan Alan / Orman</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th scope="row">En Yakın Yerleşimler (Yöre Sakinleri)</th><td><strong>2 kayıt</strong> · en yakın <code>~2520 m</code> — Hürriyet (~2520 m), 85. Yıl Cumhuriyet (~2587 m)</td></tr><tr><th scope="row">Okul / Sağlık Tesisleri</th><td><strong>2 kayıt</strong> · en yakın <code>~2381 m</code> — Armutlu İlkokulu (~2381 m), Armutlu Ortaokulu (~2389 m)</td></tr></table><p class="sub"><em>Not:</em> OpenStreetMap gönüllü harita verisidir; haritada eksik veya eski kayıtlar olabilir. Kesin mesafe ve zeytinlik/korunan alan tespiti için uydu görüntüsü, İlçe Tarım kayıtları ve mahallinde keşif esas alınmalıdır.</p>
 
   <h2>Ham Kayıt ve Derin Teknik Ekler</h2>
   <details class="accordion">
@@ -1437,7 +1437,7 @@ function createOsmTileLayer() {
     });
   }
   if (typeof L === 'undefined') return;
-  const g = {"lat": 38.42805, "lon": 27.54044, "zoom": 12, "precision": "exact_pdf", "points": [[38.4276, 27.5399], [38.4275, 27.5404], [38.4275, 27.5405], [38.4274, 27.5411], [38.4279, 27.5413], [38.428, 27.5405], [38.4288, 27.5408], [38.4288, 27.5407], [38.4288, 27.5403], [38.4288, 27.5402], [38.42809, 27.54008], [38.42807, 27.54026], [38.4277, 27.54015], [38.42773, 27.53998]], "gis_markers": [], "label": "İZMİR / KEMALPAŞA — Bitkisel Ve Hayvansal Ham Yağların İşlenerek Nötr Yağ Üretimi (14.131,2 Ton/Yıl)"};
+  const g = {"lat": 38.42805, "lon": 27.54044, "zoom": 12, "precision": "exact_pdf", "points": [[38.4276, 27.5399], [38.4275, 27.5404], [38.4275, 27.5405], [38.4274, 27.5411], [38.4279, 27.5413], [38.428, 27.5405], [38.4288, 27.5408], [38.4288, 27.5407], [38.4288, 27.5403], [38.4288, 27.5402], [38.42809, 27.54008], [38.42807, 27.54026], [38.4277, 27.54015], [38.42773, 27.53998]], "gis_markers": [{"lat": 38.43441, "lon": 27.54248, "color": "#0F5C6E", "label": "Dere / Akarsu: Adsız (~729 m)"}, {"lat": 38.41485, "lon": 27.53753, "color": "#0F5C6E", "label": "Dere / Akarsu: Adsız (~1489 m)"}, {"lat": 38.40556, "lon": 27.53692, "color": "#3B4954", "label": "Semt: Hürriyet (~2520 m)"}, {"lat": 38.40646, "lon": 27.52938, "color": "#3B4954", "label": "Semt: 85. Yıl Cumhuriyet (~2587 m)"}, {"lat": 38.40736, "lon": 27.53338, "color": "#924D07", "label": "Okul: Armutlu İlkokulu (~2381 m)"}, {"lat": 38.40714, "lon": 27.53413, "color": "#924D07", "label": "Okul: Armutlu Ortaokulu (~2389 m)"}], "label": "İZMİR / KEMALPAŞA — Bitkisel Ve Hayvansal Ham Yağların İşlenerek Nötr Yağ Üretimi (14.131,2 Ton/Yıl)"};
   const map = L.map('digest-map').setView([g.lat, g.lon], g.zoom);
   createOsmTileLayer().addTo(map);
   if (g.precision === 'exact_pdf') {

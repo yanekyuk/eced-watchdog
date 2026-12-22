@@ -1197,7 +1197,7 @@ details.accordion[open] summary {
     <div id="digest-map" role="region" aria-label="Proje konum haritası"></div>
     <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (10 nokta, datum: UTM-Z36/ED50, sayfa: s.17).</span></div>
   </div>
-  
+  <h3>Bağımsız Mekânsal Doğrulama (3 km · OpenStreetMap)</h3><table class="kv"><tr><th scope="row">Zeytinlik / Meyve Bahçesi (3573 m.20)</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th scope="row">Akarsu / Sulak Alan / Su Kaynağı</th><td><strong>4 kayıt</strong> · en yakın <code>~2069 m</code> — Kanlıpınar Göleti (~2069 m), Porsuk Çayı (~2478 m)</td></tr><tr><th scope="row">Korunan Alan / Orman</th><td><strong>3 kayıt</strong> · en yakın <code>~1647 m</code> — Orman / ağaçlık alan (~1647 m), Orman / ağaçlık alan (~2500 m), Orman / ağaçlık alan (~2778 m)</td></tr><tr><th scope="row">En Yakın Yerleşimler (Yöre Sakinleri)</th><td><strong>1 kayıt</strong> · en yakın <code>~1458 m</code> — Kanlıpınar (~1458 m)</td></tr><tr><th scope="row">Okul / Sağlık Tesisleri</th><td><strong>3 kayıt</strong> · en yakın <code>~2148 m</code> — 112 İstasyonu (~2148 m), Türk Telekom Teknik ve Endüstri Meslek Lisesi (~2854 m), Mesleki Eğitim Kampüsü (~2856 m)</td></tr></table><p class="sub"><em>Not:</em> OpenStreetMap gönüllü harita verisidir; haritada eksik veya eski kayıtlar olabilir. Kesin mesafe ve zeytinlik/korunan alan tespiti için uydu görüntüsü, İlçe Tarım kayıtları ve mahallinde keşif esas alınmalıdır.</p>
 
   <h2>Ham Kayıt ve Derin Teknik Ekler</h2>
   <details class="accordion">
@@ -1444,7 +1444,7 @@ function createOsmTileLayer() {
     });
   }
   if (typeof L === 'undefined') return;
-  const g = {"lat": 39.73077, "lon": 30.65081, "zoom": 12, "precision": "exact_pdf", "points": [[39.73129, 30.65092], [39.73059, 30.65132], [39.73036, 30.65065], [39.73106, 30.65025], [39.73087, 30.65045], [39.73105, 30.65094], [39.7306, 30.65121], [39.73042, 30.65071], [39.73095, 30.65067], [39.73051, 30.65095]], "gis_markers": [], "label": "ESKİŞEHİR / ODUNPAZARI — Visko Yastık Üretim Tesisi"};
+  const g = {"lat": 39.73077, "lon": 30.65081, "zoom": 12, "precision": "exact_pdf", "points": [[39.73129, 30.65092], [39.73059, 30.65132], [39.73036, 30.65065], [39.73106, 30.65025], [39.73087, 30.65045], [39.73105, 30.65094], [39.7306, 30.65121], [39.73042, 30.65071], [39.73095, 30.65067], [39.73051, 30.65095]], "gis_markers": [{"lat": 39.71915, "lon": 30.6697, "color": "#0F5C6E", "label": "Su kütlesi / gölet: Kanlıpınar Göleti (~2069 m)"}, {"lat": 39.74942, "lon": 30.63494, "color": "#0F5C6E", "label": "Su kanalı: Porsuk Çayı (~2478 m)"}, {"lat": 39.74416, "lon": 30.65906, "color": "#146340", "label": "Orman / ağaçlık alan: Adsız (~1647 m)"}, {"lat": 39.71257, "lon": 30.66797, "color": "#146340", "label": "Orman / ağaçlık alan: Adsız (~2500 m)"}, {"lat": 39.72335, "lon": 30.66487, "color": "#3B4954", "label": "Köy: Kanlıpınar (~1458 m)"}, {"lat": 39.73902, "lon": 30.6281, "color": "#924D07", "label": "Sağlık tesisi: 112 İstasyonu (~2148 m)"}, {"lat": 39.73728, "lon": 30.61853, "color": "#924D07", "label": "Okul: Türk Telekom Teknik ve Endüstri Meslek Lisesi (~2854 m)"}], "label": "ESKİŞEHİR / ODUNPAZARI — Visko Yastık Üretim Tesisi"};
   const map = L.map('digest-map').setView([g.lat, g.lon], g.zoom);
   createOsmTileLayer().addTo(map);
   if (g.precision === 'exact_pdf') {

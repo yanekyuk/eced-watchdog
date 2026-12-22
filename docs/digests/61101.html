@@ -1193,7 +1193,7 @@ details.accordion[open] summary {
     <div id="digest-map" role="region" aria-label="Proje konum haritası"></div>
     <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (8 nokta, datum: WGS84, sayfa: s.66).</span></div>
   </div>
-  
+  <h3>Bağımsız Mekânsal Doğrulama (3 km · OpenStreetMap)</h3><div class="callout rev" style="margin-top:10px;"><div class="hit"><span class="badge warn">ORTA</span> <strong>3 km içinde kayıtlı zeytinlik (~1986 m)</strong> — OpenStreetMap&#x27;te 3 km sınırında 1 zeytinlik kaydı mevcut. 3573 m.20 mesafesinin kırma-eleme, pasa sahası ve nakliye yollarından ölçülüp ölçülmediğini kontrol ediniz.</div></div><table class="kv"><tr><th scope="row">Zeytinlik / Meyve Bahçesi (3573 m.20)</th><td><strong>2 kayıt</strong> · en yakın <code>~1986 m</code> — Meyve bahçesi / dikili alan (~1986 m), Zeytinliova (~2416 m)</td></tr><tr><th scope="row">Akarsu / Sulak Alan / Su Kaynağı</th><td><strong>6 kayıt</strong> · en yakın <code>~1812 m</code> — Dere / Akarsu (~1812 m), Dere / Akarsu (~1904 m), Dere / Akarsu (~1939 m)</td></tr><tr><th scope="row">Korunan Alan / Orman</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th scope="row">En Yakın Yerleşimler (Yöre Sakinleri)</th><td><strong>1 kayıt</strong> · en yakın <code>~2128 m</code> — Bünyan Osmaniye (~2128 m)</td></tr><tr><th scope="row">Okul / Sağlık Tesisleri</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr></table><p class="sub"><em>Not:</em> OpenStreetMap gönüllü harita verisidir; haritada eksik veya eski kayıtlar olabilir. Kesin mesafe ve zeytinlik/korunan alan tespiti için uydu görüntüsü, İlçe Tarım kayıtları ve mahallinde keşif esas alınmalıdır.</p>
 
   <h2>Ham Kayıt ve Derin Teknik Ekler</h2>
   <details class="accordion">
@@ -1446,7 +1446,7 @@ function createOsmTileLayer() {
     });
   }
   if (typeof L === 'undefined') return;
-  const g = {"lat": 38.97687, "lon": 27.69761, "zoom": 12, "precision": "exact_pdf", "points": [[38.9761, 27.6981], [38.9773, 27.698], [38.9773, 27.6978], [38.9773, 27.6975], [38.9774, 27.697], [38.9771, 27.697], [38.9767, 27.6974], [38.9758, 27.6981]], "gis_markers": [], "label": "MANİSA / AKHİSAR — 2 Fazlı Kontinü Sistem Zeytinyağı Üretimi (130 ton/gün Zeytin İşleme, 32,5 ton/gün Zeytiny"};
+  const g = {"lat": 38.97687, "lon": 27.69761, "zoom": 12, "precision": "exact_pdf", "points": [[38.9761, 27.6981], [38.9773, 27.698], [38.9773, 27.6978], [38.9773, 27.6975], [38.9774, 27.697], [38.9771, 27.697], [38.9767, 27.6974], [38.9758, 27.6981]], "gis_markers": [{"lat": 38.98831, "lon": 27.67997, "color": "#B91C1C", "label": "Meyve bahçesi / dikili alan: Adsız (~1986 m)"}, {"lat": 38.99179, "lon": 27.6773, "color": "#B91C1C", "label": "Zeytinlik: Zeytinliova (~2416 m)"}, {"lat": 38.98721, "lon": 27.68141, "color": "#0F5C6E", "label": "Dere / Akarsu: Adsız (~1812 m)"}, {"lat": 38.98846, "lon": 27.68139, "color": "#0F5C6E", "label": "Dere / Akarsu: Adsız (~1904 m)"}, {"lat": 38.96036, "lon": 27.71006, "color": "#3B4954", "label": "Köy: Bünyan Osmaniye (~2128 m)"}], "label": "MANİSA / AKHİSAR — 2 Fazlı Kontinü Sistem Zeytinyağı Üretimi (130 ton/gün Zeytin İşleme, 32,5 ton/gün Zeytiny"};
   const map = L.map('digest-map').setView([g.lat, g.lon], g.zoom);
   createOsmTileLayer().addTo(map);
   if (g.precision === 'exact_pdf') {
