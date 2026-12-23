@@ -1194,7 +1194,7 @@ details.accordion[open] summary {
     <div id="digest-map" role="region" aria-label="Proje konum haritası"></div>
     <div class="map-bar"><span>PDF metninden çıkarılan kesin proje koordinatları (5 nokta, datum: WGS84, sayfa: s.30).</span></div>
   </div>
-  
+  <h3>Bağımsız Mekânsal Doğrulama (3 km · OpenStreetMap)</h3><table class="kv"><tr><th scope="row">Zeytinlik / Meyve Bahçesi (3573 m.20)</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th scope="row">Akarsu / Sulak Alan / Su Kaynağı</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th scope="row">Korunan Alan / Orman</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr><tr><th scope="row">En Yakın Yerleşimler (Yöre Sakinleri)</th><td><strong>2 kayıt</strong> · en yakın <code>~2345 m</code> — Örnekköy (~2345 m), Hacılı (~2571 m)</td></tr><tr><th scope="row">Okul / Sağlık Tesisleri</th><td><span style="color:var(--muted)">3 km içinde kayıt tespit edilmedi</span></td></tr></table><p class="sub"><em>Not:</em> OpenStreetMap gönüllü harita verisidir; haritada eksik veya eski kayıtlar olabilir. Kesin mesafe ve zeytinlik/korunan alan tespiti için uydu görüntüsü, İlçe Tarım kayıtları ve mahallinde keşif esas alınmalıdır.</p>
 
   <h2>Ham Kayıt ve Derin Teknik Ekler</h2>
   <details class="accordion">
@@ -1433,7 +1433,7 @@ function createOsmTileLayer() {
     });
   }
   if (typeof L === 'undefined') return;
-  const g = {"lat": 38.4444, "lon": 28.36558, "zoom": 12, "precision": "exact_pdf", "points": [[38.4446, 28.3662], [38.4448, 28.3656], [38.4448, 28.3655], [38.444, 28.365], [38.4438, 28.3656]], "gis_markers": [], "label": "MANİSA / ALAŞEHİR — SİRKE, NAR EKŞİSİ, SALATA SOSU VE SALAMURA ASMA YAPRAĞI İLE TURŞU YAP SUYU ÜRETİMİ TESİSİ"};
+  const g = {"lat": 38.4444, "lon": 28.36558, "zoom": 12, "precision": "exact_pdf", "points": [[38.4446, 28.3662], [38.4448, 28.3656], [38.4448, 28.3655], [38.444, 28.365], [38.4438, 28.3656]], "gis_markers": [{"lat": 38.42523, "lon": 28.3768, "color": "#3B4954", "label": "Köy: Örnekköy (~2345 m)"}, {"lat": 38.46752, "lon": 28.36558, "color": "#3B4954", "label": "Köy: Hacılı (~2571 m)"}], "label": "MANİSA / ALAŞEHİR — SİRKE, NAR EKŞİSİ, SALATA SOSU VE SALAMURA ASMA YAPRAĞI İLE TURŞU YAP SUYU ÜRETİMİ TESİSİ"};
   const map = L.map('digest-map').setView([g.lat, g.lon], g.zoom);
   createOsmTileLayer().addTo(map);
   if (g.precision === 'exact_pdf') {
