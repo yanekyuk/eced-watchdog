@@ -1,8 +1,8 @@
 # e-ÇED Pre-Digest — #61334 (ALAŞEHİR / MANİSA)
 
 > **Official Portal:** http://eced.csb.gov.tr/jsp/ek1/61334
-> **Direct PDF:** http://eced.csb.gov.tr/jsp/dosya/dosyaGoster.htm?tempAd=sign6352894860505750980.pdf&orjinalAd=e-imza.pdf&yuklemeTarihi=2026-10-26
-> **PDF SHA-256:** `a1bcf006cfa4a0a2…` (47.54 MB · 227 pages · 180 text / 47 scanned-or-image)
+> **Direct PDF:** http://eced.csb.gov.tr/jsp/dosya/dosyaGoster.htm?tempAd=sign776191406205316758.pdf&orjinalAd=e-imza.pdf&yuklemeTarihi=2026-12-23
+> **PDF SHA-256:** `aa8f69db1b795b0f…` (45.26 MB · 238 pages · 181 text / 57 scanned-or-image)
 
 ## 1. Filing Metadata & Statutory Clocks
 
@@ -12,62 +12,62 @@
 | **Owner** | FERLİVA GIDA TARIM ÜRÜNLERİ SAN. VE TİC. A.Ş. |
 | **Consulting Firm** | REEL ÇEVRE MÜHENDİSLİK  DANIŞMANLIK İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRKETİ |
 | **District / Sector** | ALAŞEHİR · Gıda / Şekerleme ve/veya Şeker Şurubu Ürün Üretimi |
-| **Stage / Annex** | `ÇED Süreci Başlayan` · `Ek-2` |
-| **Announcement Date** | `06.11.2026` (uploaded `26/10/2026 07:43:19`) |
+| **Stage / Annex** | `ÇED Gerekli Değil/ÇED Olumlu` · `Ek-2` |
+| **Announcement Date** | `24.12.2026` (uploaded `26/10/2026 07:43:19`) |
 
 **Statutory Deadlines (informational aid — verify with legal counsel):**
-- **Karar öncesi inceleme süreci (ÇED Yönetmeliği m. 8/16; süreç boyunca yazılı görüş verilebilir):** `see text` 
+- **İYUK Madde 20/A iptal davası süresi (30 takvim günü; İYUK 11 süreyi durdurmaz):** `2027-01-23` (`29 days remaining`)
 
 ## 2. AI-Assisted Scientific Synthesis (`gemini-3.5-flash-lite`)
 
-> *Generated from 26 excerpted PDF pages (s.1, s.2, s.3, s.4, s.5, s.6, s.7, s.8, s.10, s.13, s.31, s.36, s.54, s.55, s.60, s.66, s.67, s.68, s.73, s.74, s.83, s.84, s.187, s.188, s.210, s.211). Verify every figure against `[s. N]` in the official PDF.*
+> *Generated from 26 excerpted PDF pages (s.1, s.2, s.3, s.4, s.5, s.6, s.7, s.10, s.13, s.31, s.54, s.55, s.59, s.60, s.66, s.67, s.68, s.73, s.74, s.83, s.84, s.198, s.199, s.221, s.222, s.225). Verify every figure against `[s. N]` in the official PDF.*
 
-**Özet (TR):** Manisa ili Alaşehir ilçesi Kavaklıdere/Cumhuriyet Mahallesi sınırları içerisinde planlanan Ferliva Gıda tesisinde sirke, nar ekşisi, salata sosu, salamura asma yaprağı ve turşu yap suyu üretimi gerçekleştirilecektir. Toplam 6.058 m2 yüzölçümlü parsel üzerinde 2.100 m2 kapalı alanda kurulacak olan tesiste yılda 80.000 ton sirke ve çeşitli gıda ürünleri üretimi planlanmaktadır. Proje alanı 1/100.000 ölçekli Çevre Düzeni Planında Tarım Arazisi ve 1/1.000 ölçekli imar planında Tarımsal Sanayi Alanı olarak yer almakta olup, yoğun su tüketimi ve endüstriyel atıksu deşarjı nedeniyle hidrolojik riskler taşımaktadır.
+**Özet (TR):** Ferliva Gıda Tarım Ürünleri San. ve Tic. A.Ş. tarafından Manisa ili, Alaşehir ilçesi, Kavaklıdere/Cumhuriyet Mahallesi, Balkan Mevkii, 383 ada, 1 parsel üzerinde 6.058,39 m² tapulu alan üzerinde 2.100 m² kapalı alanda gerçekleştirilmesi planlanan sirke, nar ekşisi, salata sosu, salamura asma yaprağı ve turşu yapma suyu üretim tesisi için Manisa Valiliğince ÇED Olumlu (Ek-2) kararı verilmiştir. Yatırım bedeli 91.853.700 TL olan tesiste yıllık 80.000 ton sirke, 5.000 ton nar ekşisi, 5.000 ton salata sosu, 8.000 ton turşu yap suyu ve 8.000 ton asma yaprağı üretimi öngörülmektedir. Proje sahası 1/100.000 ölçekli Çevre Düzeni Planı'na göre "Tarım Arazisi", imar planına göre ise "Tarımsal Sanayi Alanı" sınırları içerisinde kalmaktadır.
 
-**Summary (EN):** Ferliva Gıda plans to construct and operate a food processing facility in Alaşehir, Manisa, producing vinegar, pomegranate molasses, salad dressings, pickled grapevine leaves, and pickle brine with an annual vinegar capacity of 80,000 tons. The facility will occupy a 2,100 m2 indoor area on a 6,058 m2 plot designated as Agricultural Land and Agricultural Industrial Area. The project entails substantial water consumption and industrial wastewater generation, posing significant regional hydrogeological and environmental pressures.
+**Summary (EN):** Ferliva Gıda Tarım Ürünleri San. ve Tic. A.Ş. has obtained an EIA Positive (Annex-2) decision from the Manisa Governorate for the proposed vinegar, pomegranate molasses, salad dressing, pickled grapevine leaves, and pickle brine production facility located in Manisa province, Alaşehir district, Kavaklıdere/Cumhuriyet neighborhood, plot 383, parcel 1, covering a total area of 6,058.39 m² with 2,100 m² of closed space. The investment cost is 91,853,700 TRY, with annual production capacities planned at 80,000 tons of vinegar, 5,000 tons of pomegranate molasses, 5,000 tons of salad dressings, 8,000 tons of pickle brine, and 8,000 tons of grapevine leaves. The project site is designated as "Agricultural Land" in the 1/100,000 scale Environmental Plan and as an "Agricultural Industrial Area" in local zoning plans.
 
 ### Key Extracted Figures
 
-- **Proje Bedeli:** 91.853.700 TL (`[s. 2]`)
-- **Toplam Parsel Alanı:** 6.058,39 m2 (`[s. 31]`)
-- **Kapalı İnşaat Alanı:** 2.100 m2 (`[s. 31]`)
-- **Sirke Üretim Kapasitesi:** 80.000 ton/yıl (`[s. 5]`)
-- **Nar Ekşisi Kapasitesi:** 5.000 ton/yıl (`[s. 5]`)
-- **Salata Sosu Kapasitesi:** 5.000 ton/yıl (`[s. 5]`)
-- **Turşu Yap Suyu Kapasitesi:** 8.000 ton/yıl (`[s. 5]`)
-- **Salamura Yaprak Kapasitesi:** 8.000 ton/yıl (`[s. 5]`)
+- **Toplam Parsel Alanı:** 6.058,39 m² (`[s. 31]`)
+- **Kapalı İnşaat Alanı:** 2.100 m² (`[s. 31]`)
+- **Proje Yatırım Bedeli:** 91.853.700 TL (`[s. 2]`)
+- **Yıllık Sirke Üretim Kapasitesi:** 80.000 ton/yıl (`[s. 5]`)
+- **Yıllık Nar Ekşisi Üretim Kapasitesi:** 5.000 ton/yıl (`[s. 5]`)
+- **Yıllık Salata Sosu Üretim Kapasitesi:** 5.000 ton/yıl (`[s. 5]`)
+- **Yıllık Turşu Yap Suyu Kapasitesi:** 8.000 ton/yıl (`[s. 5]`)
+- **Yıllık Asma Yaprağı Kapasitesi:** 8.000 ton/yıl (`[s. 5]`)
 - **En Yakın Yerleşim Yeri (Kavaklıdere):** 1,21 km (`[s. 31]`)
-- **Paket Arıtma Tesisi Kapasitesi:** 20 m3/gün (`[s. 36]`)
+- **Paket Arıtma Tesisi Kapasitesi:** 20 m³/gün (`[s. 73]`)
 
 ### Baseline & Methodology Assessment
 
 - **Field survey:** `literature_only`
 - **Seasonal sampling:** `not_found`
 - **Cumulative impact:** `omitted_or_not_found`
-- **Olive Law / protected areas:** Faaliyet sahasının 2 km'lik etki alanında milli park, tabiat parkı, ÖÇK veya sit alanı bulunmadığı, en yakın korunan alanın 38,83 km mesafedeki Emir Kaplıcaları Tabiat Parkı olduğu belirtilmiştir [s. 5, 54].
-- **Assessment:** Dosyadaki flora ve fauna değerlendirmeleri tamamen literatür taramasına ve Grid sistemine dayandırılmış olup [s. 62], herhangi bir mevsimsel saha çalışması veya orijinal ekolojik envanter yürütülmemiştir. Bölgedeki yoğun tarımsal faaliyetler ve yeraltı suyu kullanımları göz önüne alınmasına rağmen kümülatif çevresel etki analizi yapılmamıştır [s. 60].
+- **Olive Law / protected areas:** Proje sahasının 2 km'lik etki alanı içerisinde milli parklar, tabiat parkları, tabiat koruma alanları, özel çevre koruma bölgeleri ve sit alanları bulunmamaktadır [s. 5]. En yakın korunan alan 38,83 km mesafedeki Emir Kaplıcaları Tabiat Parkı'dır [s. 54].
+- **Assessment:** Dosyadaki flora ve fauna değerlendirmeleri tamamen literatür verilerine ve Davis (1965) grid sistemine dayandırılmış olup [s. 66], arazi üzerinde herhangi bir mevsimsel saha çalışması veya örnekleme gerçekleştirilmemiştir. Bölgedeki kümülatif endüstriyel etkiler ve tarım havzası üzerindeki yükler raporda irdelenmemiştir.
 
 ### Scientific Audit Red Flags
 
-- **[HIGH] [flora_fauna_mevsimsel] Tek Mevsim veya Literatür Bazlı Flora-Fauna Envanteri** (`s.62, s.64, s.65`): Proje tanıtım dosyasındaki flora ve fauna listeleri, arazide gerçekleştirilen gerçek saha gözlemlerine dayanmayıp tamamen literatür verileri ve Davis Grid sistemine dayalı olarak hazırlanmıştır [s. 62].
-- **[MEDIUM] [su_hidrojeoloji] Endüstriyel Atıksu Arıtımı ve Kanalizasyon Deşarj Belgesi Eksikliği** (`s.36, s.73`): Tesiste oluşacak 3.636 m3/yıl endüstriyel nitelikli atıksuyun paket arıtma tesisinde arıtıldıktan sonra belediye kanalizasyonuna deşarj edileceği belirtilmiş, ancak henüz alınmış resmi bir DSİ veya kanal bağlantı izin belgesi sunulmamıştır [s. 36, 73].
-- **[HIGH] [kumulatif_etki] Bölgesel Kümülatif Etki Değerlendirmesinin Bulunmaması** (`s.60`): Alaşehir Ovası genelindeki yoğun tarımsal sulama, yeraltı suyu çekimleri ve çevredeki diğer gıda/sanayi tesislerinin oluşturacağı kümülatif hidrolojik ve çevresel baskılar dosyada sayısal olarak modellenmemiş ve değerlendirilmemiştir [s. 60].
+- **[HIGH] [flora_fauna_mevsimsel] Tek Mevsim veya Saha Çalışması Olmaksızın Literatür Verileriyle Flora-Fauna Envanteri Oluşturulması** (`s.66, s.68`): Proje tanıtım dosyasındaki flora ve fauna listeleri, yerinde mevsimsel gözlem ve saha örneklemeleri yapılmaksızın yalnızca ikincil literatür kaynaklarına dayandırılmıştır [s. 66]. Bu durum Danıştay içtihatlarına göre ekolojik değerlendirmenin eksik yapıldığını göstermektedir.
+- **[MEDIUM] [su_hidrojeoloji] Endüstriyel Atıksuların Paket Arıtma Sonrası Kanalizasyona Deşarj Edileceği Taahhüdü ve Altyapı Kapasitesi Belirsizliği** (`s.73`): Tesiste oluşacak endüstriyel atıksuların 20 m³/gün kapasiteli paket arıtma tesisinde arıtıldıktan sonra Alaşehir Belediyesi kanalizasyonuna verileceği belirtilmekte [s. 73], ancak MASKİ/Alaşehir Belediyesinin bu debiyi ve kirlilik yükünü kabul ettiğine dair resmi kanal bağlantı izni veya altyapı uygunluk görüşü dosyada sunulmamaktadır.
+- **[MEDIUM] [kumulatif_etki] Bölgesel ve Kümülatif Etki Değerlendirmesinin Yetersizliği** (`s.59, s.60`): Alaşehir Ovası'nın yoğun tarımsal ve endüstriyel kullanım baskısı altında olmasına rağmen, tesisin bölgedeki yeraltı suyu ve tarım toprakları üzerindeki kümülatif etkileri somut nicel modellere dayanmaksızın geçiştirilmiştir.
 
 ### Keşif ve Bilirkişi Heyeti İçin Önerilen Uzmanlık Alanları
 
-- Çevre Mühendisi, Hidrojeoloji Mühendisi, Ziraat Mühendisi, Biyolog, Şehir ve Bölge Plancısı
+- Çevre Mühendisi, Hidrojeoloji Mühendisi, Ziraat Mühendisi (Toprak/Bitki Besleme), Biyolog (Ekoloji Uzmanı), Şehir ve Bölge Plancısı
 
 ### Draft Technical Questions (HKT / İYUK 20/A)
 
-- Tesiste üretimi gerçekleştirilecek 80.000 ton/yıl sirke ve diğer gıda proseslerinden kaynaklanacak endüstriyel atıksuların karakterizasyonu (KOİ, AKM vb.) tam olarak nedir ve 20 m3/gün kapasiteli Ardışık Kesikli Reaktör (SBR) paket arıtma tesisinin bu kirletici yükünü ilgili deşarj standartlarına getireceğine dair hesaplamalar hangi verilere dayanmaktadır? (`s.36, s.73`)
-- Alaşehir Ovası'nın mevcut yeraltı suyu seviyeleri ve tarımsal sulama amaçlı aşırı çekim baskısı göz önüne alındığında, tesisin üretim ve temizlik süreçlerinde kullanacağı su miktarının bölge hidrolojik dengesine ve yer altı suyu akiferlerine olan kümülatif etkisi nasıl hesaplanmıştır? (`s.30, s.36, s.60`)
-- Proje alanının tarım arazisi ve tarımsal sanayi sınırları içerisinde yer alması nedeniyle, bitkisel toprak sıyırma ve hafriyat işlemlerinin tarım toprakları üzerindeki kalıcı etkilerine karşı 5403 sayılı Toprak Koruma ve Arazi Kullanımı Kanunu kapsamında hangi koruyucu önlemler alınacaktır? (`s.31, s.74`)
+- Tesiste gerçekleştirilecek yıllık 80.000 ton sirke ve diğer gıda üretimleri sonucunda oluşacak endüstriyel atıksu karakterizasyonu (KOİ, AKM vb.) için 20 m³/gün kapasiteli paket arıtma tesisinin yeterli olacağı hangi arıtma fizibilitesine ve eşdeğer nüfus hesaplamalarına dayandırılmıştır? (`s.73`)
+- Faaliyet alanının 1/100.000 ölçekli Çevre Düzeni Planı'nda tarım arazisi niteliği taşıması göz önüne alındığında, 5403 sayılı Toprak Koruma ve Arazi Kullanımı Kanunu kapsamında alınmış kesin tarım dışı kullanım izin belgesi dosya eklerinde mevcut mudur? (`s.5, s.31`)
+- Flora ve fauna değerlendirmesinin yalnızca literatür taramasına dayandırılması yerine, proje alanında ve 2 km'lik etki alanında hangi tarihlerde arazi ve gözlem çalışmaları yürütülmüştür? (`s.66`)
 
-*Limitations:* İnceleme, sağlanan 26 adet PDF sayfa içeriği (1, 2, 3, 4, 5, 6, 7, 8, 10, 13, 31, 36, 54, 55, 60, 66, 67, 68, 73, 74, 83, 84, 187, 188, 210, 211) ile sınırlı kalmış olup, dosya ekinde yer alan tapu belgeleri, imar planları, taahhütnameler ve harita eklerinin tam metinleri bu raporda doğrudan tetkik edilememiştir.
+*Limitations:* İncelenen PDF dosyası 238 sayfa olup, metin ayıklanabilen 181 sayfanın dışındaki tarama/görsel ağırlıklı ekler (haritalar, tapular, kurum yazışmaları ve taahhütnameler) metin tabanlı aramalarda sınırlı düzeyde okunabilmiştir.
 
 ## Official Announcement Text
 
-> MANİSA ili ALAŞEHİR,  ilcesinde MANİSA ili ALAŞEHİR,  ilçesi KAVAKLIDERE/CUMHURİYET MAHALLESİ, BALKAN MEVKİİ, 383 ADA, 1 PARSEL mevkiindeki FERLİVA GIDA TARIM ÜRÜNLERİ SAN. VE TİC. A.Ş.  tarafından yapılması planlanan SİRKE, NAR EKŞİSİ, SALATA SOSU VE SALAMURA ASMA YAPRAĞI İLE TURŞU YAP SUYU ÜRETİMİ TESİSİ  projesi ile ilgili olarak MANİSA Valiliğimize sunulan P.T.D. Dosyası Çevresel Etki Değerlendirmesi Yönetmeliği'nin 16. maddesi doğrultusunda incelenmiş ve projeye ilişkin ÇED Süreci başlamıştır. İlgililere ve kamuoyuna duyurulur.
+> MANİSA ili ALAŞEHİR,  ilcesinde MANİSA ili ALAŞEHİR,  ilcesi KAVAKLIDERE/CUMHURİYET MAHALLESİ, BALKAN MEVKİİ, 383 ADA, 1 PARSEL mevkiindeki FERLİVA GIDA TARIM ÜRÜNLERİ SAN. VE TİC. A.Ş.  tarafından yapılması planlanan SİRKE, NAR EKŞİSİ, SALATA SOSU VE SALAMURA ASMA YAPRAĞI İLE TURŞU YAP SUYU ÜRETİMİ TESİSİ  projesi ile ilgili olarak Bakanlığımıza sunulan PTD Dosyası incelenmiş ve değerlendirilmiştir  ÇED Yönetmeliği'nin 17. maddesi gereğince SİRKE, NAR EKŞİSİ, SALATA SOSU VE SALAMURA ASMA YAPRAĞI İLE TURŞU YAP SUYU ÜRETİMİ TESİSİ  projesi'ne Valiliğimizce 'ÇED Olumlu (Kapsam Ek-2)' kararı verilmiştir.
 
 ## Deterministic Baseline & Red-Flag Scan
 
@@ -82,14 +82,14 @@
 | Endemic / IUCN / Bern Convention | Present |
 | Capacity expansion / splitting cues (*kapasite artışı / eşik değer*) | Not found |
 | Circular 2009/7 or post-annulment revision cues (*2009/7 / mahkeme kararı*) | Not found |
-| Agency opinions referenced (*DSİ / İl Tarım / OGM / MAPEG*) | **NOT FOUND (check manually)** |
-| Seismic / fault-line / geotechnical stability | Not found |
+| Agency opinions referenced (*DSİ / İl Tarım / OGM / MAPEG*) | Present |
+| Seismic / fault-line / geotechnical stability | Present |
 
 *(Scanned annex maps/appendices without OCR are excluded from text scan; see scanned-page count above.)*
 
 ## Page-Cited Extracted Evidence
 
-### Coordinates, Parcel & Footprint (19 pages: s.5, s.27, s.28, s.29, s.30, s.31, s.38, s.45, s.49, s.54, s.56, s.87 (+7 more))
+### Coordinates, Parcel & Footprint (20 pages: s.5, s.27, s.28, s.29, s.30, s.31, s.38, s.45, s.49, s.54, s.56, s.87 (+8 more))
 - **[s. 5]** `koordinat` — …00.000 ölçekli Çevre Düzeni Planına göre “Tarım Arazisi” sınırları içerisinde kalmaktadır. İşletmenin bulunduğu alanın koordinatları (Bkz.Ek.1), tesisin yerini ve durumunu gösterir Alaşehir Belediyesi’nden alınan 1/1.000 ölçekli İmar Planı (Bkz.Ek…
 - **[s. 27]** `utm` — …si 1 Cibreli Fermentasyon Tankı 4 Karıştırıcı Tank 2 Ahşap Fıçı 10 Su tankı 3 Ara Tank 4 Dolum Tankı 4 Soğutma Suyu Tankı 2 SALAMURA YAPRAK Varil 100 Vakumlu Paketleme 1 DİĞER Osmos Sistemi 1 Paket Arıtma Sistemi 1 Je…
 - **[s. 28]** `2.100 m2` — …geçilecektir. Dolayısıyla, işletmenin inşaatla ilgili harcama bedeli olacaktır. İşletme, arazi üzerine kapalı alanı 2.100 m2 olacak olan fabrika binası inşa etmeyi planlamaktadır. 03.02.2026 tarih ve 33157 sayılı Resmi Gazetede yayımlanara…
@@ -103,14 +103,14 @@
 - **[s. 10]** `Atıksu` — …ur Filtre Karıştırıcı Tank Su Sodyum Meta Bisülfit Dolum Tehlikesiz Atık Ambalajlama Sevkiyat Tehlikesiz Atık Atıksu
 - **[s. 13]** `Atıksu` — …ğlanır. Kizelgur Filtre Tehlikesiz Atık Dolum Tankı Sodyum Meta Bisülfit Su Dolum Ambalajlama Sevkiyat Atıksu
 
-### Protected Zones, Forests & Olive Groves (11 pages: s.3, s.5, s.31, s.54, s.71, s.72, s.82, s.107, s.191, s.213, s.214)
+### Protected Zones, Forests & Olive Groves (11 pages: s.3, s.5, s.31, s.54, s.71, s.72, s.82, s.118, s.202, s.224, s.225)
 - **[s. 3]** `Orman Alanı` — …ENİN YERİ VE ETKİ ALANININ MEVCUT ÇEVRESEL ÖZELLİKLERİ .................... 50 a) Mevcut Arazi Kullanımı (Tarım Alanı, Orman Alanı, Planlı Alan, Su Yüzeyi ve benzeri) ve Kalitesi, Jeolojik ve Hidrojeolojik Özellikleri ...............................…
 - **[s. 5]** `özel çevre koruma` — ….Ek.7.3) Faaliyet sahasının 2 km’lik etki alanı içerisinde milli parklar, tabiat parkları, tabiat koruma parkları, özel çevre koruma alanları ve sit alanları bulunmamaktadır. (Bkz Ek.7.5) Tesiste atık olarak, atıksu, katı atık, ambalaj atığı, tehlik…
 - **[s. 31]** `özel çevre koruma` — …aktadır. Faaliyet sahasının 2 km’lik etki alanı içerisinde milli parklar, tabiat parkları, tabiat koruma parkları, özel çevre koruma alanları ve sit alanları bulunmamaktadır. (Bkz Ek.7.5) Kurulacak olan tesis alanının güney kısmında, demiryolu hatta…
 - **[s. 54]** `Orman Alanı` — …50 BÖLÜM II: PROJENİN YERİ VE ETKİ ALANININ MEVCUT ÇEVRESEL ÖZELLİKLERİ a) Mevcut Arazi Kullanımı (Tarım Alanı, Orman Alanı, Planlı Alan, Su Yüzeyi ve benzeri) ve Kalitesi, Jeolojik ve Hidrojeolojik Özellikleri Söz konusu faaliyet; Man…
 - **[s. 54]** `özel çevre koruma` — …aktadır. Faaliyet sahasının 2 km’lik etki alanı içerisinde milli parklar, tabiat parkları, tabiat koruma parkları, özel çevre koruma alanları ve sit alanları bulunmamaktadır. (Bkz Ek.7.5) Tesise en yakın korunan alan, 38,83 km mesafede yer alan, Emir…
 
-### Flora, Fauna & Baseline Methodology (9 pages: s.60, s.66, s.67, s.68, s.69, s.71, s.72, s.191, s.215)
+### Flora, Fauna & Baseline Methodology (9 pages: s.60, s.66, s.67, s.68, s.69, s.71, s.72, s.202, s.226)
 - **[s. 60]** `mevsimsel` — …lojik birimlerin hidrojeolojik özellikleri ve topoğrafik koşullar tarafından belirlenmekte olup, yeraltı suyu seviyesi mevsimsel yağış miktarı, buharlaşma, tarımsal sulama ve diğer su kullanımlarına bağlı olarak değişkenlik gösterebilmektedir.…
 - **[s. 66]** `Flora ve Fauna` — …rürlüğe giren “Afet Bölgelerinde Yapılacak Yapılar Hakkında Yönetmelik’ inde belirtilen tüm hususlara uyulacaktır. Flora ve Fauna: İşletmenin gerçekleştirmekte olduğu faaliyet Manisa ili, Alaşehir ilçesinde olup, söz konusu alan “Tarım Alanı” sı…
 - **[s. 67]** `IUCN` — …erilirken alfabetik olarak ordo, familya adı, Tür İsmi ve Türkçe adı, fitocoğrafik bölgesi,yerleşimi, endemizm durumu, IUCN ve Bern Sözleşmesi Ek-1 Listesine dahil olup olmadığı belirtilmiştir. Flora ve fauna tablolarında kullanılan kısaltmal…
@@ -134,6 +134,11 @@
 ### Proje Parçalama, Kapasite Artışı ve Eşik Değerler (0 pages: none)
 - *No text matches found.*
 
+### Kurum Görüşleri (DSİ, İl Tarım, OGM, MAPEG, Kültür Varlıkları) (2 pages: s.59, s.225)
+- **[s. 59]** `DSİ` — …si önem arz etmektedir. Yeraltı Suları: Manisa ve çevresinde yeraltı sularına yönelik ilk çalışmalar 1955 yılında DSİ Genel Müdürlüğü bünyesinde kurulu Yeraltı suları Dairesince yapılmıştır. İlk çalışmalar, Bakırçay ve Gediz havzalarınd…
+- **[s. 59]** `Devlet Su İşleri` — …er olma özelliğini taşırlar. Bu etütler sonrası açılan araştırma sondaj kuyularından elde edilen verilerle ova bazında Devlet Su İşleri 2. Bölge Müdürlüğünce yine ilk rezerv raporları hazırlanarak yeraltı suyu potansiyeli bakımından önemli rezerve sahip…
+- **[s. 225]** `DSİ` — …caktır. Proje kapsamında ihtiyaç duyulan suyun yeraltı suyundan veya yerüstü suyundan temin edilmek istenmesi halinde DSİ Bölge Müdürlüğü’nden gerekli izinler alınacaktır. 9. GÜRÜLTÜ Tesiste makine ve ekipmanlardan kaynaklı gürültü oluşumu…
+
 ## Document Navigation Map (Detected Headings)
 
 - **[s. 3]** BÖLÜM III: PROJENİN İNŞAAT VE İŞLETME AŞAMASINDA ÇEVRESEL ETKİLERİ, ÖNCELİKLİ
@@ -144,14 +149,17 @@
 - **[s. 82]** BÖLÜM IV: KÜMÜLATİF ETKİ DEĞERLENDİRME
 - **[s. 83]** BÖLÜM V: ÇEVRESEL VE SOSYAL EYLEM PLANI
 - **[s. 84]** BÖLÜM VI: NOTLAR, KAYNAKLAR, EKLER:
-- **[s. 187]** ÇEVRESEL VE SOSYAL EYLEM PLANI
-- **[s. 210]** ÇEVRESEL VE SOSYAL YÖNETİM PLANI
+- **[s. 198]** ÇEVRESEL VE SOSYAL EYLEM PLANI
+- **[s. 221]** ÇEVRESEL VE SOSYAL YÖNETİM PLANI
 
 ## Revision & Document Integrity History
 
 | Version | Observed | Stage | Upload Date | Pages | SHA-256 |
 |---|---|---|---|---|---|
 | `v1` | `2026-11-22T01:19:01` | ÇED Süreci Başlayan | `2026-10-26` | 227 | `a1bcf006cfa4a0a2…` |
+| `v2` | `2026-12-25T08:52:27` | ÇED Gerekli Değil/ÇED Olumlu | `2026-12-23` | 238 | `aa8f69db1b795b0f…` |
+
+**Detected Revision Diff (`v1 -> v2`):** PDF dosya özeti (SHA-256) değişti; sayfa sayısı +11 (227→238)
 
 ## Scientist Audit Notes (1–2h Async Review Template)
 
